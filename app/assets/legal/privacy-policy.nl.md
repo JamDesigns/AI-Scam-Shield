@@ -1,6 +1,6 @@
 # Privacybeleid – AI Scam Shield
 
-Laatst bijgewerkt: 2026-11-02
+Laatst bijgewerkt: 2026-12-06
 
 AI Scam Shield analyseert tekst, URL's, afbeeldingen en korte video's om mogelijke oplichting en tekenen van manipulatie te herkennen. Dit beleid beschrijft de informatie die de app en de bijbehorende diensten verwerken.
 
@@ -13,6 +13,10 @@ U kiest de inhoud die u indient door deze te plakken, een bestand te selecteren 
 - Gebruikstellers, tijdstempels, risicobeoordelingen, tekstvoorbeelden van maximaal 160 tekens, analyseresultaten en metagegevens over mediaverwerking.
 - Abonnementsidentificaties, de status van toegangsrechten en informatie over het product, de omgeving en de vervaldatum die nodig is om aankopen te verifiëren.
 - Technische aanvraaggegevens en beveiligingslogboeken. Firebase Analytics verwerkt in de huidige app ook app- en apparaatinformatie en gebruiksgebeurtenissen.
+
+## Oorspronkelijke e-mailbestanden
+
+Na je bevestiging uploadt de app het oorspronkelijke .eml-bestand dat je selecteert of deelt, zonder toegang tot je inbox. Headers, tekst, HTML, links en bijlagemetadata (naam, type, grootte) worden verwerkt, geen bijlage-inhoud. De server verwijdert tijdelijke bestanden na de bewerking, ook bij fouten. Alleen begrensde uitgelezen inhoud en aanwijzingen gaan naar AI. De geschiedenis kan begrensde samenvattingen, headerwaarden, links, fragmenten verborgen tekst, metadata en resultaten bewaren, nooit het ruwe .eml-bestand, de volledige berichtinhoud of bijlage-inhoud. De bestaande bewaarvoorwaarden van aanbieders blijven gelden.
 
 ## Hoe informatie wordt gebruikt
 

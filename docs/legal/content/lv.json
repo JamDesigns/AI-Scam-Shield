@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Sākotnējie e-pasta faili",
+        "paragraphs": [
+          "Pēc jūsu apstiprinājuma lietotne augšupielādē atlasīto vai kopīgoto sākotnējo .eml failu, nepiekļūstot iesūtnei. Tiek apstrādātas galvenes, teksts, HTML, saites un pielikumu metadati (nosaukums, tips, lielums), nevis pielikumu saturs. Serveris pēc darbības, arī kļūmes gadījumā, noņem pagaidu failus. MI tiek nosūtīti tikai ierobežoti izvilkumi un pazīmes. Vēsturē var saglabāt ierobežotus kopsavilkumus, galvenes, saites, slēptā teksta fragmentus, metadatus un rezultātus, nekad sākotnējo .eml, visu pamattekstu vai pielikumu saturu. Pakalpojumu sniedzēju esošie glabāšanas nosacījumi joprojām ir spēkā."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kā informācija tiek izmantota",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Free plāns ļauj veikt 3 pabeigtas analīzes nedēļā. Pirmajā tiek izmantots mākslīgais intelekts, un tā var analizēt tekstu, URL adresi, attēlu vai videoklipu. Pārējās 2 analizē tekstu vai URL adreses bez mākslīgā intelekta; šīm divām analīzes reizēm attēli un videoklipi nav pieejami.",
           "Viena pilna analīze tiek skaitīta kā viena vienība neatkarīgi no satura veida vai iekšējo apstrādes darbību skaita. Derīgs rezultāts bez skaidra secinājuma tiek ieskaitīts; kļūda bez derīga rezultāta netiek ieskaitīta. Nedēļas skaitītājs tiek atiestatīts pirmdien plkst. 00:00 sesijai reģistrētajā laika joslā.",
           "Premium nodrošina neierobežotu skaitu analīžu ar mākslīgo intelektu, kamēr pārbaudītais abonements ir aktīvs. Joprojām ir spēkā tehniskie ierobežojumi failiem, videoklipu ilgumam, vienlaicīgām darbībām un pakalpojumu sniedzēju pieejamībai."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "E-pasta analīzes tvērums un ierobežojumi",
+        "paragraphs": [
+          "E-pasta analīzei nepieciešama pieejama MI analīze vai Premium, un tiek pieņemti sākotnējie .eml faili līdz 5 MiB. Analīze ir daļēja: pielikumi, ligzdoti ziņojumi, .msg faili un šifrēts vai aizsargāts saturs netiek analizēti. HTML un skripti netiek izpildīti, saites un attālie resursi netiek atvērti. Galvenes, tostarp SPF/DKIM apgalvojumi, netiek pārbaudītas. Pārbaudes negarantē visa slēptā satura atklāšanu, autentiskumu vai drošību."
         ]
       },
       {

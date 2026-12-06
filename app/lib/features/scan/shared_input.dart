@@ -1,4 +1,4 @@
-enum SharedInputKind { text, image, video }
+enum SharedInputKind { text, image, video, email }
 
 class SharedInput {
   const SharedInput({
@@ -7,6 +7,8 @@ class SharedInput {
     this.path,
     this.mimeType,
     this.errorCode,
+    this.fileName,
+    this.size,
   });
 
   final String eventId;
@@ -14,12 +16,19 @@ class SharedInput {
   final String? path;
   final String? mimeType;
   final String? errorCode;
+  final String? fileName;
+  final int? size;
 
   bool get hasMedia => path != null && mimeType != null;
 
   SharedInputKind get kind {
-    if (hasMedia && mimeType!.startsWith('image/')) return SharedInputKind.image;
-    if (hasMedia && mimeType!.startsWith('video/')) return SharedInputKind.video;
+    if (hasMedia && mimeType == 'message/rfc822') return SharedInputKind.email;
+    if (hasMedia && mimeType!.startsWith('image/')) {
+      return SharedInputKind.image;
+    }
+    if (hasMedia && mimeType!.startsWith('video/')) {
+      return SharedInputKind.video;
+    }
     return SharedInputKind.text;
   }
 
@@ -33,6 +42,9 @@ class SharedInput {
       path: message['path'] is String ? message['path'] as String : null,
       mimeType:
           message['mimeType'] is String ? message['mimeType'] as String : null,
+      fileName:
+          message['fileName'] is String ? message['fileName'] as String : null,
+      size: message['size'] is num ? (message['size'] as num).toInt() : null,
       errorCode: message['errorCode'] is String
           ? message['errorCode'] as String
           : null,

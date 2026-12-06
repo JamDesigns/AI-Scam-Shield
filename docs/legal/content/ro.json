@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Fișiere e-mail originale",
+        "paragraphs": [
+          "După confirmarea ta, aplicația încarcă fișierul .eml original selectat sau distribuit, fără acces la căsuța poștală. Sunt procesate antetele, textul, HTML, linkurile și metadatele atașamentelor (nume, tip, dimensiune), nu conținutul lor. Serverul elimină fișierele temporare după operație, inclusiv în caz de eroare. Către IA sunt trimise doar conținut extras și indicii limitate. Istoricul poate păstra rezumate limitate, valori ale antetelor, linkuri, fragmente de text ascuns, metadate și rezultate, niciodată fișierul .eml original, corpul complet sau conținutul atașamentelor. Condițiile existente de păstrare ale furnizorilor rămân aplicabile."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Cum sunt utilizate informațiile",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Planul Free permite 3 analize finalizate pe săptămână. Prima utilizează IA și poate analiza text, un URL, o imagine sau un videoclip. Celelalte 2 analizează text sau URL-uri fără IA; imaginile și videoclipurile nu sunt disponibile pentru aceste două analize.",
           "O analiză finalizată se contabilizează ca o unitate, indiferent de tipul conținutului sau de numărul etapelor interne de prelucrare. Un rezultat valid, dar neconcludent, se contabilizează; o eroare fără un rezultat valid nu se contabilizează. Limita săptămânală se resetează luni la 00:00 în fusul orar înregistrat pentru sesiune.",
           "Premium oferă analize nelimitate cu IA cât timp abonamentul verificat este activ. Limitele tehnice privind fișierele, durata videoclipurilor, operațiunile simultane și disponibilitatea furnizorilor continuă să se aplice."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Domeniul și limitele e-mailului",
+        "paragraphs": [
+          "Analiza e-mailului necesită o analiză IA disponibilă sau Premium și acceptă fișiere .eml originale de cel mult 5 MiB. Este parțială: atașamentele, mesajele imbricate, fișierele .msg și conținutul criptat sau protejat nu sunt analizate. HTML și scripturile nu sunt executate, iar linkurile sau resursele la distanță nu sunt deschise. Antetele, inclusiv afirmațiile SPF/DKIM, nu sunt verificate. Verificările nu garantează detectarea întregului conținut ascuns, autenticitatea sau siguranța."
         ]
       },
       {

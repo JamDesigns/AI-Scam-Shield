@@ -1,6 +1,6 @@
 # Pravilnik o zasebnosti – AI Scam Shield
 
-Nazadnje posodobljeno: 2026-11-02
+Nazadnje posodobljeno: 2026-12-06
 
 AI Scam Shield analizira besedilo, URL-je, slike in kratke videoposnetke, da prepozna morebitne prevare in znake manipulacije. Ta pravilnik opisuje informacije, ki jih obdelujejo aplikacija in njene storitve.
 
@@ -13,6 +13,10 @@ Vsebino za pošiljanje izberete z lepljenjem, izbiro datoteke ali deljenjem z ap
 - Števci uporabe, časovni žigi, ocene tveganja, besedilni predogledi z največ 160 znaki, rezultati analiz in metapodatki o obdelavi predstavnostnih vsebin.
 - Identifikatorji naročnine, stanje upravičenosti do dostopa ter podatki o izdelku, okolju in poteku veljavnosti, potrebni za preverjanje nakupov.
 - Tehnični podatki zahtevkov in varnostni dnevniki. Firebase Analytics v trenutni aplikaciji obdeluje tudi informacije o aplikaciji/napravi in dogodke uporabe.
+
+## Izvirne datoteke e-pošte
+
+Po vaši potrditvi aplikacija naloži izbrano ali deljeno izvirno datoteko .eml, brez dostopa do nabiralnika. Obdelajo se glave, besedilo, HTML, povezave in metapodatki prilog (ime, vrsta, velikost), ne vsebina prilog. Strežnik po postopku odstrani začasne datoteke, tudi ob napaki. Umetni inteligenci se pošljejo le omejeni izvlečki in pokazatelji. Zgodovina lahko hrani omejene povzetke, vrednosti glav, povezave, odlomke skritega besedila, metapodatke in rezultate, nikoli izvirnega .eml, celotnega telesa ali vsebine prilog. Obstoječi pogoji hrambe ponudnikov še naprej veljajo.
 
 ## Kako se informacije uporabljajo
 

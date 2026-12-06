@@ -17,6 +17,9 @@ class AppPlatform {
     }
   }
 
+  static Future<Object?> pickEmail() =>
+      channel.invokeMethod<Object?>('pickEmail');
+
   static Future<int> videoDurationMillis(String path) async {
     final duration = await channel.invokeMethod<int>(
       'getVideoDurationMillis',

@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Oorspronkelijke e-mailbestanden",
+        "paragraphs": [
+          "Na je bevestiging uploadt de app het oorspronkelijke .eml-bestand dat je selecteert of deelt, zonder toegang tot je inbox. Headers, tekst, HTML, links en bijlagemetadata (naam, type, grootte) worden verwerkt, geen bijlage-inhoud. De server verwijdert tijdelijke bestanden na de bewerking, ook bij fouten. Alleen begrensde uitgelezen inhoud en aanwijzingen gaan naar AI. De geschiedenis kan begrensde samenvattingen, headerwaarden, links, fragmenten verborgen tekst, metadata en resultaten bewaren, nooit het ruwe .eml-bestand, de volledige berichtinhoud of bijlage-inhoud. De bestaande bewaarvoorwaarden van aanbieders blijven gelden."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Hoe informatie wordt gebruikt",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Het Free-abonnement staat 3 voltooide analyses per week toe. De eerste gebruikt AI en kan tekst, een URL, een afbeelding of een video analyseren. De overige 2 analyseren tekst of URL's zonder AI; afbeeldingen en video's zijn voor die twee analysebeurten niet beschikbaar.",
           "Een volledige analyse telt als één eenheid, ongeacht het type inhoud of het aantal interne verwerkingsstappen. Een geldig resultaat zonder duidelijke conclusie telt mee; een fout zonder geldig resultaat niet. De week wordt op maandag om 00:00 gereset in de tijdzone die voor de sessie is geregistreerd.",
           "Premium biedt onbeperkte analyses met AI zolang het geverifieerde abonnement actief is. Technische limieten voor bestanden, videoduur, gelijktijdige handelingen en de beschikbaarheid van aanbieders blijven van toepassing."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Bereik en beperkingen van e-mail",
+        "paragraphs": [
+          "E-mailanalyse vereist een beschikbare AI-analyse of Premium en accepteert oorspronkelijke .eml-bestanden tot 5 MiB. De analyse is gedeeltelijk: bijlagen, geneste berichten, .msg-bestanden en versleutelde of beveiligde inhoud worden niet geanalyseerd. HTML en scripts worden niet uitgevoerd en links of externe bronnen worden niet geopend. Headers, inclusief SPF/DKIM-claims, zijn niet geverifieerd. Controles garanderen niet dat alle verborgen inhoud wordt gevonden, of dat de inhoud echt of veilig is."
         ]
       },
       {

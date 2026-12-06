@@ -73,15 +73,28 @@ class TransactionalStore {
   pool() { return this as unknown as pg.Pool; }
 }
 
-const params = (key: string, kind: "text" | "image" | "video" = "text") => ({ deviceId: "synthetic-device", idempotencyKey: key, requestHash: `hash-${key}`, kind, timeZone: "Europe/Madrid", weeklyLimit: 3 });
+const params = (key: string, kind: "text" | "image" | "video" | "email" = "text") => ({ deviceId: "synthetic-device", idempotencyKey: key, requestHash: `hash-${key}`, kind, timeZone: "Europe/Madrid", weeklyLimit: 3 });
 const event = { inputPreview: "synthetic only", finalCategory: "high_risk", finalRiskScore: 80, threatType: "unknown_suspicious", classicCategory: "high_risk", classicRiskScore: 80, aiUsed: true, isThreat: true };
-async function reserve(store: TransactionalStore, key: string, kind: "text" | "image" | "video" = "text"): Promise<ScanReservation> {
+async function reserve(store: TransactionalStore, key: string, kind: "text" | "image" | "video" | "email" = "text"): Promise<ScanReservation> {
   const result = await reserveScanOperation(store.pool(), params(key, kind));
   if (result.replay) throw new Error("Unexpected replay");
   return result.operation;
 }
 
 describe("atomic operation lifecycle", () => {
+  it("charges one email import once across retries and preserves the remaining classic quota", async () => {
+    const store = new TransactionalStore();
+    const failed = await reserve(store, "email-retry", "email");
+    await failScanOperation(store.pool(), failed);
+    expect(store.scans).toBe(0);
+    const retry = await reserve(store, "email-retry", "email");
+    const result = await completeScanOperation(store.pool(), retry, event, { email: { status: "partial_scan" } }, 3);
+    expect(store.scans).toBe(1); expect(store.aiScans).toBe(1);
+    expect(await reserveScanOperation(store.pool(), params("email-retry", "email"))).toMatchObject({ replay: true, response: result });
+    await expect(reserve(store, "another-email", "email")).rejects.toMatchObject({ code: "ai_quota_exceeded" });
+    expect((await reserve(store, "remaining-text")).aiUsed).toBe(false);
+    expect(store.events.size).toBe(1);
+  });
   it("does not debit free usage while subscription verification is pending or retrying", async () => {
     const store = new TransactionalStore(); store.syncPending = true;
     await expect(reserve(store, "waiting-for-revenuecat")).rejects.toMatchObject({ code: "subscription_sync_pending", statusCode: 503 });

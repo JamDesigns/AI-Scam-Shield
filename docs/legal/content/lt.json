@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Originalūs el. laiškų failai",
+        "paragraphs": [
+          "Po jūsų patvirtinimo programa įkelia pasirinktą ar bendrinamą originalų .eml failą, neprisijungdama prie pašto dėžutės. Apdorojamos antraštės, tekstas, HTML, nuorodos ir priedų metaduomenys (pavadinimas, tipas, dydis), ne priedų turinys. Serveris po operacijos, taip pat ir klaidos atveju, pašalina laikinuosius failus. DI siunčiamos tik ribotos ištraukos ir požymiai. Istorijoje gali būti saugomos ribotos santraukos, antraštės, nuorodos, paslėpto teksto ištraukos, metaduomenys ir rezultatai, niekada originalus .eml, visas laiškas ar priedų turinys. Esamos paslaugų teikėjų duomenų saugojimo sąlygos lieka galioti."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kaip naudojama informacija",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Free planas leidžia atlikti 3 užbaigtas analizes per savaitę. Pirmoji naudoja dirbtinį intelektą ir gali analizuoti tekstą, URL adresą, vaizdą arba vaizdo įrašą. Kitos 2 analizuoja tekstą arba URL adresus be dirbtinio intelekto; šioms dviem analizėms vaizdai ir vaizdo įrašai nepasiekiami.",
           "Viena visa analizė skaičiuojama kaip vienas vienetas, neatsižvelgiant į turinio tipą ar vidinių apdorojimo veiksmų skaičių. Galiojantis rezultatas be aiškios išvados įskaičiuojamas; klaida be galiojančio rezultato neįskaičiuojama. Savaitės skaitiklis nustatomas iš naujo pirmadienį 00:00 seansui užregistruotoje laiko juostoje.",
           "Premium suteikia neribotą analizių su dirbtiniu intelektu skaičių, kol patikrinta prenumerata yra aktyvi. Toliau taikomi techniniai failų, vaizdo įrašų trukmės, vienu metu atliekamų operacijų ir teikėjų prieinamumo apribojimai."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "El. laiškų analizės apimtis ir ribotumai",
+        "paragraphs": [
+          "El. laiškų analizei reikia prieinamos DI analizės arba Premium; priimami originalūs .eml failai iki 5 MiB. Analizė dalinė: priedai, įdėtieji pranešimai, .msg failai ir šifruotas ar apsaugotas turinys neanalizuojami. HTML ir scenarijai nevykdomi, nuorodos ir nuotoliniai ištekliai neatveriami. Antraštės, įskaitant SPF/DKIM teiginius, netikrinamos. Patikros negarantuoja viso paslėpto turinio aptikimo, autentiškumo ar saugumo."
         ]
       },
       {

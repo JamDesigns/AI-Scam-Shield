@@ -147,6 +147,10 @@ process.env.DEEPL_AUTH_KEY = "test-deepl-key";
 process.env.DEEPL_API_BASE = "https://api-free.deepl.com";
 
 const { app } = await import("./index.js");
+const emailTemporaryFiles: string[][] = [];
+app.addHook("onResponse", async req => {
+  if (req.url === "/email-analysis") emailTemporaryFiles.push([...(req.tmpUploads ?? [])]);
+});
 
 function createMultipartVideoPayload(): {
   boundary: string;
@@ -1025,6 +1029,85 @@ describe("GET /video-analysis/:analysisId", () => {
       analysisId,
       "another-video-test-device",
     );
+  });
+});
+
+describe("POST /email-analysis", () => {
+  const raw = Buffer.from('From: sender@example.org\r\nSubject: Imported email\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<p hidden>Preview</p><a href="https://evil.example.org">https://bank.example.com</a>');
+  const headers = { authorization: `Bearer ${"a".repeat(64)}`, "x-device-id": "email-route-test", "idempotency-key": "email-import-key" };
+  function payload(data = raw, filename = "sample.eml", fieldname = "email") {
+    const boundary = "----email-test-boundary";
+    return { headers: { ...headers, "content-type": `multipart/form-data; boundary=${boundary}` },
+      body: Buffer.concat([Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="outputLanguage"\r\n\r\nen-GB\r\n--${boundary}\r\nContent-Disposition: form-data; name="${fieldname}"; filename="${filename}"\r\nContent-Type: message/rfc822\r\n\r\n`), data, Buffer.from(`\r\n--${boundary}--\r\n`)]) };
+  }
+  beforeEach(() => {
+    vi.clearAllMocks();
+    emailTemporaryFiles.length = 0;
+    mocks.reserveScanOperation.mockImplementation(async (_pool, params) => ({ replay: false, operation: {
+      id: "email-operation", leaseToken: "lease", deviceId: params.deviceId, isPremium: true, aiUsed: true,
+      kind: params.kind, ordinal: null, context: { timeZone: "UTC", yearWeek: "2026-W49", asOf: "2026-12-06T12:00:00Z", resetAt: "2026-12-07T00:00:00Z" },
+    } }));
+    mocks.completeScanOperation.mockImplementation(async (_pool, _operation, _event, response) => response);
+    mocks.requestJson.mockResolvedValue({ riskScore: 80, category: "high_risk", threatType: "bank_phishing", reasons: ["Link destination differs"], explanation: "Check the sender before following the link. Attachments were not analyzed." });
+    mocks.translationBatch.mockImplementation(async (request: { texts: string[] }) => request.texts);
+  });
+  it("requires authentication before accepting uploaded email", async () => {
+    const upload = payload();
+    const response = await app.inject({ method: "POST", url: "/email-analysis", headers: { ...upload.headers, authorization: "Bearer invalid" }, payload: upload.body });
+    expect(response.statusCode).toBe(401);
+    expect(mocks.reserveScanOperation).not.toHaveBeenCalled();
+  });
+  it("uses the existing atomic scan pipeline, generic history preview and typed partial evidence", async () => {
+    const upload = payload();
+    const response = await app.inject({ method: "POST", url: "/email-analysis", headers: upload.headers, payload: upload.body });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({ category: "high_risk", email: { status: "partial_scan", headerVerification: "not_verified", hiddenText: ["Preview"], signals: ["hidden_content_present", "link_target_mismatch"] } });
+    expect(mocks.reserveScanOperation).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ kind: "email", idempotencyKey: "email-import-key" }));
+    expect(mocks.completeScanOperation).toHaveBeenCalledTimes(1);
+    expect(emailTemporaryFiles).toEqual([[]]);
+    expect(mocks.completeScanOperation.mock.calls[0][2]).toMatchObject({ inputPreview: "[email]" });
+    const persisted = JSON.stringify(mocks.completeScanOperation.mock.calls[0]);
+    expect(persisted).not.toContain("<p hidden>");
+  });
+  it("replays a completed import without parsing/AI or charging again", async () => {
+    mocks.reserveScanOperation.mockResolvedValueOnce({ replay: true, statusCode: 200, response: { operationId: "previous", email: { status: "partial_scan" } } });
+    const upload = payload();
+    const response = await app.inject({ method: "POST", url: "/email-analysis", headers: upload.headers, payload: upload.body });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().operationId).toBe("previous");
+    expect(mocks.requestJson).not.toHaveBeenCalled();
+    expect(mocks.completeScanOperation).not.toHaveBeenCalled();
+  });
+  it("releases a failed parse so retries keep their AI quota", async () => {
+    const upload = payload(Buffer.from("invalid file"));
+    const response = await app.inject({ method: "POST", url: "/email-analysis", headers: upload.headers, payload: upload.body });
+    expect(response.statusCode).toBe(422);
+    expect(response.json().error).toBe("email_invalid");
+    expect(mocks.failScanOperation).toHaveBeenCalledTimes(1);
+    expect(mocks.completeScanOperation).not.toHaveBeenCalled();
+    expect(emailTemporaryFiles).toEqual([[]]);
+  });
+  it("releases provider failures without creating successful history or usage", async () => {
+    mocks.requestJson.mockRejectedValueOnce(new Error("unavailable"));
+    const upload = payload();
+    const response = await app.inject({ method: "POST", url: "/email-analysis", headers: upload.headers, payload: upload.body });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error).toBe("ai_unavailable");
+    expect(mocks.failScanOperation).toHaveBeenCalledTimes(1);
+    expect(mocks.completeScanOperation).not.toHaveBeenCalled();
+  });
+  it.each([["sample.msg", "email", "email_unsupported_format"], ["sample.eml", "media", "invalid_file_field"]])("rejects unsupported upload %s %s", async (filename, fieldname, error) => {
+    const upload = payload(raw, filename, fieldname);
+    const response = await app.inject({ method: "POST", url: "/email-analysis", headers: upload.headers, payload: upload.body });
+    expect(response.json().error).toBe(error);
+    expect(mocks.reserveScanOperation).not.toHaveBeenCalled();
+  });
+  it("bounds upload size before reserving quota", async () => {
+    const upload = payload(Buffer.alloc(5 * 1024 * 1024 + 1));
+    const response = await app.inject({ method: "POST", url: "/email-analysis", headers: upload.headers, payload: upload.body });
+    expect(response.statusCode).toBe(413);
+    expect(response.json().error).toBe("email_too_large");
+    expect(mocks.reserveScanOperation).not.toHaveBeenCalled();
   });
 });
 

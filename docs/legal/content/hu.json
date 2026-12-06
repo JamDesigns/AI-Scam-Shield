@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Eredeti e-mail-fájlok",
+        "paragraphs": [
+          "Megerősítése után az alkalmazás feltölti a kiválasztott vagy megosztott eredeti .eml-fájlt, postaláda-hozzáférés nélkül. Fejléceket, szöveget, HTML-t, hivatkozásokat és melléklet-metaadatokat (név, típus, méret) dolgoz fel, nem a mellékletek tartalmát. A kiszolgáló a művelet után, hiba esetén is eltávolítja az ideiglenes fájlokat. Az MI csak korlátozott kivonatokat és jeleket kap. Az előzmények korlátozott összefoglalókat, fejlécértékeket, hivatkozásokat, rejtett szövegrészleteket, metaadatokat és eredményeket tárolhatnak, az eredeti .eml-fájlt, a teljes levéltörzset és mellékleteket nem. A szolgáltatók meglévő adatmegőrzési feltételei továbbra is érvényesek."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Az információk felhasználása",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "A Free csomag hetente 3 befejezett elemzést tesz lehetővé. Az első MI-t használ, és szöveget, URL-címet, képet vagy videót elemezhet. A másik 2 szöveget vagy URL-címeket elemez MI nélkül; e két elemzésnél képek és videók nem érhetők el.",
           "Egy befejezett elemzés egy egységnek számít, függetlenül a tartalom típusától vagy a belső feldolgozási lépések számától. Az érvényes, de nem egyértelmű eredmény beleszámít; az érvényes eredmény nélküli hiba nem számít bele. A heti keret hétfőn 00:00-kor áll vissza a munkamenethez regisztrált időzóna szerint.",
           "A Premium korlátlan számú, MI-vel végzett elemzést biztosít, amíg az ellenőrzött előfizetés aktív. A fájlokra, a videók hosszára, a párhuzamos műveletekre és a szolgáltatók elérhetőségére vonatkozó technikai korlátok továbbra is érvényesek."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Az e-mail-elemzés hatóköre és korlátai",
+        "paragraphs": [
+          "Az e-mail-elemzéshez elérhető MI-elemzés vagy Premium szükséges, és legfeljebb 5 MiB-os eredeti .eml-fájlokat fogad el. Részleges: mellékleteket, beágyazott üzeneteket, .msg-fájlokat, titkosított vagy védett tartalmat nem elemez. HTML-t és szkripteket nem futtat, hivatkozásokat vagy távoli erőforrásokat nem nyit meg. A fejlécek, köztük az SPF/DKIM-állítások, nem ellenőrzöttek. A vizsgálatok nem garantálják minden rejtett tartalom észlelését, a hitelességet vagy a biztonságot."
         ]
       },
       {

@@ -1,6 +1,6 @@
 # AI Scam Shield
 
-A mobile app for analysing text, URLs, images and short videos, identifying possible scams and displaying risk indicators. The client is built with Flutter and uses a Fastify API with PostgreSQL persistence.
+A mobile app for analysing text, URLs, images, short videos and original email files, identifying possible scams and displaying risk indicators. The client is built with Flutter and uses a Fastify API with PostgreSQL persistence.
 
 English is the project language for source comments, identifiers and developer documentation. User-facing app text and legal documents remain localised.
 
@@ -41,6 +41,7 @@ The stores distribute the mobile clients. The API and DB are deployed separately
 - **Free:** 3 results per week. The first uses AI and supports any input type; the other 2 are text/URL without AI. Each complete operation counts as one unit; a valid inconclusive result counts, and a failure without a valid result does not. Resets on Monday at 00:00 in the session's registered time zone.
 - **Premium:** analyses always use AI, with no commercial weekly quota. Technical and availability limits still apply.
 - Videos up to 180 seconds inclusive and 100 MiB.
+- Original `.eml` email imports up to 5 MiB, selected or shared on Android with confirmation before upload. Partial analysis inspects bounded headers/body/HTML/link evidence; attachment contents and sender authenticity are not verified. See [release 12 scope, privacy and acceptance gates](docs/email-release-12.md).
 - History and statistics for today, the week, the last 30 days and the current year, with inconclusive results shown separately.
 - Interface and legal documentation in the 24 official EU languages plus Catalan; British English.
 
@@ -59,7 +60,7 @@ privacy-policy.md    English policy generated from the shared legal source
 
 Both builds must explicitly include the remote API's HTTPS URL through `API_BASE_URL`. `https://api.example.com` is an example: replace it with server A's actual domain. Do not include `DATABASE_URL` or private provider keys in mobile builds.
 
-Before packaging, review the version/build number and configure signing for each platform. The repository version is currently `3.3.0+11`; each new upload must use a version code/build number accepted by its store. The Android version 11 AAB has been prepared and checked locally for 16 KB alignment; see [the release verification](docs/android-release-11.md).
+Before packaging, review the version/build number and configure signing for each platform. The repository version is currently `3.4.0+12`; each new upload must use a version code/build number accepted by its store. The signed version-12 AAB passed local certificate, configuration, 64-bit ELF and APK alignment checks; native-device upgrade and runtime checks remain pending. See [the email release checklist and artifact evidence](docs/email-release-12.md) and [the previous release-11 verification](docs/android-release-11.md).
 
 ### Android → Google Play
 

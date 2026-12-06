@@ -14,6 +14,7 @@ ScanActionAdviceContent buildScanActionAdviceContent({
   required ScanResult result,
   required String Function(String key) translate,
   required String Function(String reason) formatReason,
+  String? scopeNotice,
 }) {
   final actions = _buildActionTexts(result, translate);
   final translatedReasons =
@@ -21,6 +22,7 @@ ScanActionAdviceContent buildScanActionAdviceContent({
 
   final safetyAdvice = [
     translate('result.copyAdvice.header'),
+    if (scopeNotice != null && scopeNotice.isNotEmpty) scopeNotice,
     '',
     '${translate('result.riskScore')}: ${result.isInconclusive ? translate('categories.inconclusive') : '${result.riskScore}/100'}',
     '${translate('result.category')}: ${translate('categories.${result.category}')}',

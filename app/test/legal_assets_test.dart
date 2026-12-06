@@ -37,7 +37,7 @@ void main() {
         'assets/legal/privacy-policy.$locale.md',
       );
       expect(content, contains('AI Scam Shield'), reason: locale);
-      expect(content, contains('2026-11-02'), reason: locale);
+      expect(content, contains('2026-12-06'), reason: locale);
       expect(content, contains('Firebase Analytics'), reason: locale);
       expect(content, contains('mailto:joseangel.mosquera@gmail.com'),
           reason: locale);

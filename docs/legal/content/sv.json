@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Ursprungliga e-postfiler",
+        "paragraphs": [
+          "Efter din bekräftelse laddar appen upp den ursprungliga .eml-fil du väljer eller delar, utan åtkomst till inkorgen. E-posthuvuden, text, HTML, länkar och bilagemetadata (namn, typ, storlek) behandlas, inte bilagornas innehåll. Servern tar bort tillfälliga filer efter åtgärden, även vid fel. Endast begränsade utdrag och tecken skickas till AI. Historiken kan spara begränsade sammanfattningar, huvudvärden, länkar, utdrag av dold text, metadata och resultat, aldrig den ursprungliga .eml-filen, hela meddelandetexten eller bilagornas innehåll. Leverantörernas befintliga lagringsvillkor gäller fortfarande."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Så används informationen",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Free-planen tillåter 3 slutförda analyser per vecka. Den första använder AI och kan analysera text, en webbadress, en bild eller en video. De övriga 2 analyserar text eller webbadresser utan AI; bilder och videor är inte tillgängliga för dessa två analystillfällen.",
           "En fullständig analys räknas som en enhet oavsett innehållstyp eller antal interna bearbetningssteg. Ett giltigt resultat utan entydig slutsats räknas; ett fel utan giltigt resultat räknas inte. Veckan nollställs på måndag kl. 00:00 i den tidszon som registrerats för sessionen.",
           "Premium ger obegränsade analyser med AI så länge den verifierade prenumerationen är aktiv. Tekniska gränser för filer, videolängd, samtidiga åtgärder och leverantörernas tillgänglighet gäller fortfarande."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "E-postens omfattning och begränsningar",
+        "paragraphs": [
+          "E-postanalys kräver en tillgänglig AI-analys eller Premium och accepterar ursprungliga .eml-filer upp till 5 MiB. Den är delvis: bilagor, kapslade meddelanden, .msg-filer och krypterat eller skyddat innehåll analyseras inte. HTML och skript körs inte, och länkar eller fjärrresurser öppnas inte. E-posthuvuden, inklusive SPF/DKIM-påståenden, är inte verifierade. Kontroller garanterar inte att allt dolt innehåll upptäcks, eller att innehållet är äkta eller säkert."
         ]
       },
       {

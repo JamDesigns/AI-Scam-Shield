@@ -1,6 +1,6 @@
 # Integritetspolicy – AI Scam Shield
 
-Senast uppdaterad: 2026-11-02
+Senast uppdaterad: 2026-12-06
 
 AI Scam Shield analyserar text, webbadresser, bilder och korta videor för att identifiera möjliga bedrägerier och tecken på manipulation. Den här policyn beskriver den information som behandlas av appen och dess tjänster.
 
@@ -13,6 +13,10 @@ Du väljer vilket innehåll du vill skicka genom att klistra in det, välja en f
 - Användningsräknare, tidsstämplar, riskbedömningar, textförhandsvisningar på upp till 160 tecken, analysresultat och metadata om mediebearbetning.
 - Prenumerationsidentifierare, status för åtkomsträttigheter samt produkt-, miljö- och utgångsinformation som behövs för att verifiera köp.
 - Tekniska begärandedata och säkerhetsloggar. Firebase Analytics behandlar även app- och enhetsinformation samt användningshändelser i den nuvarande appen.
+
+## Ursprungliga e-postfiler
+
+Efter din bekräftelse laddar appen upp den ursprungliga .eml-fil du väljer eller delar, utan åtkomst till inkorgen. E-posthuvuden, text, HTML, länkar och bilagemetadata (namn, typ, storlek) behandlas, inte bilagornas innehåll. Servern tar bort tillfälliga filer efter åtgärden, även vid fel. Endast begränsade utdrag och tecken skickas till AI. Historiken kan spara begränsade sammanfattningar, huvudvärden, länkar, utdrag av dold text, metadata och resultat, aldrig den ursprungliga .eml-filen, hela meddelandetexten eller bilagornas innehåll. Leverantörernas befintliga lagringsvillkor gäller fortfarande.
 
 ## Så används informationen
 

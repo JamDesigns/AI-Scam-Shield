@@ -1,6 +1,6 @@
 # Política de privacitat – AI Scam Shield
 
-Darrera actualització: 2026-11-02
+Darrera actualització: 2026-12-06
 
 AI Scam Shield analitza text, URL, imatges i vídeos curts per identificar possibles estafes i indicis de manipulació. Aquesta política descriu la informació tractada per l'aplicació i els seus serveis.
 
@@ -13,6 +13,10 @@ Trieu el contingut que voleu enviar enganxant-lo, seleccionant un fitxer o compa
 - Comptadors d'ús, marques de temps, avaluacions de risc, previsualitzacions de text de fins a 160 caràcters, resultats de l'anàlisi i metadades de processament de contingut multimèdia.
 - Identificadors de subscripció, estat dels drets d'accés, producte, entorn i informació de caducitat necessària per verificar les compres.
 - Dades tècniques de les sol·licituds i registres de seguretat. Firebase Analytics també tracta informació de l'aplicació i del dispositiu, així com esdeveniments d'ús, en l'aplicació actual.
+
+## Fitxers de correu originals
+
+Després de la teva confirmació, l'app envia el .eml original que seleccionis o comparteixis, sense accedir a la bústia. Es processen capçaleres, text, HTML, enllaços i metadades dels adjunts (nom, tipus, mida), no el seu contingut. El servidor elimina els fitxers temporals quan acaba l'operació, també si falla. Només s'envien a la IA contingut extret i indicis acotats. L'historial pot conservar resums limitats, valors de capçaleres, enllaços, extractes de text ocult, metadades d'adjunts i resultats, mai el .eml original, el cos complet ni el contingut d'adjunts. Continuen aplicant-se les condicions de conservació dels proveïdors existents.
 
 ## Com s'utilitza la informació
 

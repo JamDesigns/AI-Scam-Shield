@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Originale e-mailfiler",
+        "paragraphs": [
+          "Efter din bekræftelse uploader appen den originale .eml, du vælger eller deler, uden adgang til din indbakke. Mailhoveder, tekst, HTML, links og metadata om vedhæftninger (navn, type, størrelse) behandles, ikke deres indhold. Serveren fjerner midlertidige filer efter operationen, også ved fejl. Kun begrænset udtrukket indhold og tegn sendes til AI. Historikken kan gemme begrænsede resuméer, mailhovedværdier, links, uddrag af skjult tekst, metadata og resultater, aldrig den rå .eml, hele mailteksten eller vedhæftningernes indhold. Udbydernes eksisterende opbevaringsvilkår gælder fortsat."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Sådan bruges oplysningerne",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Free-abonnementet giver mulighed for 3 gennemførte analyser om ugen. Den første bruger AI og kan analysere tekst, en URL, et billede eller en video. De andre 2 analyserer tekst eller URL'er uden AI; billeder og videoer er ikke tilgængelige i disse to analysepladser.",
           "En fuldstændig analyse tæller som én enhed uanset indholdstype eller antal interne behandlingstrin. Et gyldigt resultat uden entydig konklusion tæller; en fejl uden et gyldigt resultat tæller ikke. Ugen nulstilles mandag kl. 00:00 i den tidszone, der er registreret for sessionen.",
           "Premium giver ubegrænsede analyser med AI, mens det bekræftede abonnement er aktivt. Tekniske grænser for filer, videolængde, samtidige handlinger og udbydernes tilgængelighed gælder stadig."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "E-mailens omfang og begrænsninger",
+        "paragraphs": [
+          "E-mailanalyse kræver en tilgængelig AI-analyse eller Premium og accepterer originale .eml-filer op til 5 MiB. Analysen er delvis: vedhæftninger, indlejrede beskeder, .msg-filer og krypteret eller beskyttet indhold analyseres ikke. HTML og scripts udføres ikke, og links eller eksterne ressourcer åbnes ikke. Mailhoveder, herunder SPF/DKIM-påstande, er ikke verificeret. Kontroller garanterer ikke opdagelse af alt skjult indhold, ægthed eller sikkerhed."
         ]
       },
       {

@@ -225,6 +225,16 @@ migrations.push({
   },
 });
 
+// Additive schema change: retain operation rows, history and existing account counters.
+migrations.push({
+  id: "20261206_006_email_scan_kind",
+  up: async client => {
+    await client.query(`ALTER TABLE scan_operations DROP CONSTRAINT IF EXISTS scan_operations_input_type_check`);
+    await client.query(`ALTER TABLE scan_operations ADD CONSTRAINT scan_operations_input_type_check
+      CHECK (input_type IN ('text','image','video','image_authenticity','email'))`);
+  },
+});
+
 const MIGRATION_LOCK_ID = 741932817;
 
 export async function runMigrations(pool: pg.Pool): Promise<void> {
