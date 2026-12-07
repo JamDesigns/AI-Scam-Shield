@@ -1,0 +1,17 @@
+From: Synthetic Sender <sender@example.invalid>
+To: Synthetic Recipient <recipient@example.invalid>
+Subject: AI Scam Shield synthetic RAW fixture
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="raw-poc-fixture"
+
+--raw-poc-fixture
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Synthetic content for local tests only. No account data or real links.
+--raw-poc-fixture
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><span style="display:none">Synthetic preheader</span><p>Synthetic email.</p><a href="https://example.invalid/fixture">Synthetic link</a></body></html>
+--raw-poc-fixture--
