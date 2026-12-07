@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Alkuperäiset sähköpostitiedostot",
+        "paragraphs": [
+          "Vahvistuksesi jälkeen sovellus lähettää valitsemasi tai jakamasi alkuperäisen .eml-tiedoston ilman pääsyä postilaatikkoosi. Käsittely kattaa otsakkeet, tekstin, HTML:n, linkit ja liitteiden metatiedot (nimi, tyyppi, koko), ei liitteiden sisältöä. Palvelin poistaa väliaikaistiedostot toiminnon jälkeen, myös virhetilanteissa. Tekoälylle lähetetään vain rajattuja poimittuja sisältöjä ja havaintoja. Historia voi säilyttää rajattuja yhteenvetoja, otsaketietoja, linkkejä, piilotetun tekstin otteita, metatietoja ja tuloksia, ei alkuperäistä .eml-tiedostoa, koko viestiä tai liitteiden sisältöä. Palveluntarjoajien nykyiset säilytysehdot ovat edelleen voimassa."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Tietojen käyttö",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Free-paketti sallii 3 valmistunutta analyysiä viikossa. Ensimmäinen käyttää tekoälyä ja voi analysoida tekstiä, URL-osoitteen, kuvan tai videon. Muut 2 analysoivat tekstiä tai URL-osoitteita ilman tekoälyä; kuvat ja videot eivät ole käytettävissä näillä kahdella analyysikerralla.",
           "Yksi kokonainen analyysi lasketaan yhdeksi yksiköksi sisällön tyypistä tai sisäisten käsittelyvaiheiden määrästä riippumatta. Kelvollinen tulos, josta ei voida tehdä varmaa johtopäätöstä, lasketaan mukaan; virhettä ilman kelvollista tulosta ei lasketa. Viikkolaskenta nollautuu maanantaina klo 00:00 istunnolle rekisteröidyllä aikavyöhykkeellä.",
           "Premium tarjoaa rajattomasti tekoälyanalyysejä niin kauan kuin vahvistettu tilaus on voimassa. Tiedostoja, videoiden kestoa, samanaikaisia toimintoja ja palveluntarjoajien saatavuutta koskevat tekniset rajat ovat edelleen voimassa."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Sähköpostianalyysin laajuus ja rajoitukset",
+        "paragraphs": [
+          "Sähköpostianalyysi edellyttää käytettävissä olevaa tekoälyanalyysiä tai Premiumia ja hyväksyy alkuperäiset .eml-tiedostot enintään 5 MiB:n kokoisina. Analyysi on osittainen: liitteitä, sisäkkäisiä viestejä, .msg-tiedostoja tai salattua tai suojattua sisältöä ei analysoida. HTML:ää ja skriptejä ei suoriteta eikä linkkejä tai etäresursseja avata. Otsakkeita, myös SPF/DKIM-väitteitä, ei vahvisteta. Tarkistukset eivät takaa kaiken piilotetun sisällön löytämistä, aitoutta tai turvallisuutta."
         ]
       },
       {

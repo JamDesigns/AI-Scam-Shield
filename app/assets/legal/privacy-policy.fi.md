@@ -1,6 +1,6 @@
 # Tietosuojakäytäntö – AI Scam Shield
 
-Päivitetty viimeksi: 2026-11-02
+Päivitetty viimeksi: 2026-12-06
 
 AI Scam Shield analysoi tekstiä, URL-osoitteita, kuvia ja lyhyitä videoita tunnistaakseen mahdollisia huijauksia ja merkkejä manipuloinnista. Tässä käytännössä kuvataan sovelluksen ja sen palvelujen käsittelemät tiedot.
 
@@ -13,6 +13,10 @@ Valitset lähetettävän sisällön liittämällä sen, valitsemalla tiedoston t
 - Käyttölaskurit, aikaleimat, riskiarviot, enintään 160 merkin tekstiesikatselut, analyysitulokset ja median käsittelyn metatiedot.
 - Tilaustunnisteet, käyttöoikeuden tila sekä ostojen vahvistamiseen tarvittavat tuote-, ympäristö- ja päättymistiedot.
 - Tekniset pyyntötiedot ja tietoturvalokit. Firebase Analytics käsittelee nykyisessä sovelluksessa myös sovellus- ja laitetietoja sekä käyttötapahtumia.
+
+## Alkuperäiset sähköpostitiedostot
+
+Vahvistuksesi jälkeen sovellus lähettää valitsemasi tai jakamasi alkuperäisen .eml-tiedoston ilman pääsyä postilaatikkoosi. Käsittely kattaa otsakkeet, tekstin, HTML:n, linkit ja liitteiden metatiedot (nimi, tyyppi, koko), ei liitteiden sisältöä. Palvelin poistaa väliaikaistiedostot toiminnon jälkeen, myös virhetilanteissa. Tekoälylle lähetetään vain rajattuja poimittuja sisältöjä ja havaintoja. Historia voi säilyttää rajattuja yhteenvetoja, otsaketietoja, linkkejä, piilotetun tekstin otteita, metatietoja ja tuloksia, ei alkuperäistä .eml-tiedostoa, koko viestiä tai liitteiden sisältöä. Palveluntarjoajien nykyiset säilytysehdot ovat edelleen voimassa.
 
 ## Tietojen käyttö
 

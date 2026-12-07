@@ -1,6 +1,6 @@
 # Politique de confidentialité – AI Scam Shield
 
-Dernière mise à jour: 2026-11-02
+Dernière mise à jour: 2026-12-06
 
 AI Scam Shield analyse des textes, des URL, des images et de courtes vidéos afin de repérer d'éventuelles escroqueries et des signes de manipulation. Cette politique décrit les informations traitées par l'application et ses services.
 
@@ -13,6 +13,10 @@ Vous choisissez le contenu à envoyer en le collant, en sélectionnant un fichie
 - Compteurs d'utilisation, horodatages, évaluations des risques, aperçus de texte de 160 caractères maximum, résultats d'analyse et métadonnées de traitement des médias.
 - Identifiants d'abonnement, état des droits d'accès, produit, environnement et informations d'expiration nécessaires à la vérification des achats.
 - Données techniques des requêtes et journaux de sécurité. Firebase Analytics traite également des informations sur l'application et l'appareil ainsi que des événements d'utilisation dans l'application actuelle.
+
+## Fichiers e-mail originaux
+
+Après votre confirmation, l'app envoie le .eml original sélectionné ou partagé, sans accéder à votre boîte de réception. Sont traités les en-têtes, le texte, le HTML, les liens et les métadonnées des pièces jointes (nom, type, taille), pas leur contenu. Le serveur supprime les fichiers temporaires après l'opération, y compris en cas d'échec. Seuls des extraits et indices limités sont envoyés à l'IA. L'historique peut conserver des résumés limités, valeurs d'en-têtes, liens, extraits de texte masqué, métadonnées et résultats, jamais le .eml original, le corps complet ou le contenu des pièces jointes. Les conditions de conservation des prestataires existants restent applicables.
 
 ## Utilisation des informations
 

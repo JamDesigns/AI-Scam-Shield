@@ -1,4 +1,4 @@
-export type ScanKind = "text" | "image" | "video" | "image_authenticity";
+export type ScanKind = "text" | "image" | "video" | "image_authenticity" | "email";
 export type StatsPeriod = "today" | "week" | "month" | "year";
 
 export class ScanPolicyError extends Error {

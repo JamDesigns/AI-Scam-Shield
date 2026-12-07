@@ -36,6 +36,7 @@ import 'image_metadata_signals.dart';
 import 'image_forensics_service.dart';
 import 'analysis_request_keys.dart';
 import 'shared_input.dart';
+import 'email_analysis.dart';
 import 'scan_access_policy.dart';
 import 'video_constraints.dart';
 import 'weekly_reset_hint.dart';
@@ -81,6 +82,9 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
   bool _loading = false;
   bool _imageScanLoading = false;
   bool _videoScanLoading = false;
+  bool _emailScanLoading = false;
+  bool _emailPickerLoading = false;
+  EmailAnalysisResult? _emailAnalysisResult;
   bool _isPremium = false;
   bool _accountLinked = false;
   bool _hasInput = false;
@@ -109,6 +113,8 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       _loading ||
       _imageScanLoading ||
       _videoScanLoading ||
+      _emailScanLoading ||
+      _emailPickerLoading ||
       _subscriptionLoading;
 
   ScanAccessPolicy get _access => ScanAccessPolicy(
@@ -397,7 +403,12 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
 
   Future<void> _enqueueSharedInput(Object? message) async {
     final input = SharedInput.fromMessage(message);
-    if (input == null || !_receivedShareEvents.add(input.eventId)) return;
+    if (input == null) return;
+    if (!mounted) {
+      if (input.path != null) await AppPlatform.releaseSharedFile(input.path!);
+      return;
+    }
+    if (!_receivedShareEvents.add(input.eventId)) return;
     if (_receivedShareEvents.length > 128) {
       _receivedShareEvents.remove(_receivedShareEvents.first);
     }
@@ -423,6 +434,8 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
             final key = switch (input.errorCode) {
               'multiple_items_not_supported' => 'errors.singleSharedItem',
               'media_too_large' => 'errors.mediaTooLarge',
+              'email_too_large' => 'errors.emailTooLarge',
+              'invalid_email' => 'errors.emailInvalid',
               'shared_media_unreadable' => 'errors.sharedMediaUnreadable',
               _ => 'errors.unsupportedMedia',
             };
@@ -430,6 +443,8 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
               _errorKey = key;
               _errorMessage = null;
             });
+          } else if (input.kind == SharedInputKind.email) {
+            await _applyEmailAndScan(input);
           } else if (input.hasMedia) {
             if (input.text.length > _maxInputLength) {
               setState(() => _errorKey = 'errors.sharedTextTooLong');
@@ -520,6 +535,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       _hasInput = false;
       _lastResult = null;
       _mediaAnalysisResult = null;
+      _emailAnalysisResult = null;
       _videoAnalysisResult = null;
       _errorKey = null;
       _errorMessage = null;
@@ -536,6 +552,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       _hasInput = false;
       _lastResult = null;
       _mediaAnalysisResult = null;
+      _emailAnalysisResult = null;
       _videoAnalysisResult = null;
       _errorKey = null;
       _errorMessage = null;
@@ -594,6 +611,112 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       if (mounted) {
         setState(() => _errorKey = apiErrorKey(error));
       }
+    }
+  }
+
+  Future<void> _pickEmail() async {
+    if (_isBusy || !_canAnalyzeMedia) return;
+    setState(() => _emailPickerLoading = true);
+    Object? picked;
+    try {
+      picked = await AppPlatform.pickEmail();
+    } catch (_) {
+      if (mounted) setState(() => _errorKey = 'errors.emailInvalid');
+    } finally {
+      if (mounted) setState(() => _emailPickerLoading = false);
+    }
+    if (!mounted) {
+      final path = SharedInput.fromMessage(picked)?.path;
+      if (path != null) await AppPlatform.releaseSharedFile(path);
+      return;
+    }
+    await _enqueueSharedInput(picked);
+    unawaited(_drainSharedInputs());
+  }
+
+  Future<void> _applyEmailAndScan(SharedInput input) async {
+    if (_isBusy || !_canAnalyzeMedia) {
+      setState(() => _errorKey = _isWeeklyScanLimitReached
+          ? 'errors.weeklyLimitExceeded'
+          : 'errors.mediaAiQuota');
+      return;
+    }
+    setState(() => _emailScanLoading = true);
+    String? signature;
+    try {
+      final path = input.path!;
+      final bytes = await File(path).length();
+      if (bytes > EmailAnalysisResult.maxBytes) {
+        throw PlatformException(code: 'email_too_large');
+      }
+      if (bytes <= 0 ||
+          !(input.fileName ?? '').toLowerCase().endsWith('.eml')) {
+        throw PlatformException(code: 'invalid_email');
+      }
+      if (!mounted) return;
+      final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (_) =>
+              EmailUploadDialog(fileName: input.fileName!, size: bytes));
+      if (confirmed != true || !mounted) return;
+      setState(() {
+        _lastResult = null;
+        _mediaAnalysisResult = null;
+        _videoAnalysisResult = null;
+        _emailAnalysisResult = null;
+        _errorKey = null;
+        _errorMessage = null;
+        _noticeKey = null;
+      });
+      _syncRequestLanguage();
+      signature = await AnalysisRequestKeys.fileSignature(
+          path: path,
+          modality: 'email',
+          contextText: '',
+          language: _api.localeLanguageCode);
+      final result = await _scanService.analyzeEmail(
+          filePath: path,
+          idempotencyKey: await _requestKeys.forSignature(signature));
+      await _requestKeys.complete(signature);
+      if (!mounted) return;
+      setState(() => _emailAnalysisResult = result);
+      _revealCompletedResult();
+      await _refreshAiQuota();
+    } catch (error) {
+      await _finishRequestAfterError(signature, error);
+      final code = error is ApiException
+          ? error.errorCode
+          : error is PlatformException
+              ? error.code
+              : null;
+      if (mounted) {
+        setState(() {
+          _errorKey = switch (code) {
+            'email_too_large' => 'errors.emailTooLarge',
+            'invalid_email' ||
+            'email_required' ||
+            'email_invalid' ||
+            'email_unsupported_format' ||
+            'email_invalid_fields' ||
+            'email_structure_too_complex' ||
+            'email_encrypted' ||
+            'email_no_readable_content' =>
+              'errors.emailInvalid',
+            'quota_exceeded' => 'errors.weeklyLimitExceeded',
+            'ai_quota_exceeded' => 'errors.mediaAiQuota',
+            'scan_in_progress' ||
+            'idempotency_conflict' =>
+              'errors.scanInProgress',
+            _ => apiErrorKey(error, fallback: 'errors.emailProcessingFailed'),
+          };
+          _errorMessage = null;
+        });
+      }
+      if (signature != null) await _refreshAiQuota();
+    } finally {
+      if (mounted) setState(() => _emailScanLoading = false);
+      // The queue owns this temporary file and releases it on success, error,
+      // cancellation or disposal. Retries reuse the hash-bound request key.
     }
   }
 
@@ -656,6 +779,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       _videoScanLoading = true;
       _lastResult = null;
       _mediaAnalysisResult = null;
+      _emailAnalysisResult = null;
       _videoAnalysisResult = null;
       _errorKey = null;
       _errorMessage = null;
@@ -712,6 +836,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       setState(() {
         _lastResult = null;
         _mediaAnalysisResult = null;
+        _emailAnalysisResult = null;
         _videoAnalysisResult = result;
         _errorKey = null;
         _errorMessage = null;
@@ -728,6 +853,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       setState(() {
         _lastResult = null;
         _mediaAnalysisResult = null;
+        _emailAnalysisResult = null;
         _videoAnalysisResult = null;
         _errorKey = _analysisErrorKey(e, video: true);
         _errorMessage = kDebugMode ? e.toString() : null;
@@ -816,6 +942,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       _imageScanLoading = true;
       _lastResult = null;
       _mediaAnalysisResult = null;
+      _emailAnalysisResult = null;
       _videoAnalysisResult = null;
       _errorKey = null;
       _errorMessage = null;
@@ -906,6 +1033,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       setState(() {
         _lastResult = null;
         _mediaAnalysisResult = null;
+        _emailAnalysisResult = null;
         _errorKey = _analysisErrorKey(e, video: false);
         _errorMessage = kDebugMode ? e.toString() : null;
       });
@@ -937,6 +1065,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
     setState(() {
       _loading = true;
       _mediaAnalysisResult = null;
+      _emailAnalysisResult = null;
       _videoAnalysisResult = null;
       _errorKey = null;
       _errorMessage = null;
@@ -1093,6 +1222,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
         _restoredLastResult = null;
         _lastResult = null;
         _mediaAnalysisResult = null;
+        _emailAnalysisResult = null;
         _videoAnalysisResult = null;
       });
       _controller.clear();
@@ -1236,6 +1366,12 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _shareIntentChannel.setMethodCallHandler(null);
+    for (final input in _sharedInputs) {
+      if (input.path != null) {
+        unawaited(AppPlatform.releaseSharedFile(input.path!));
+      }
+    }
+    _sharedInputs.clear();
     _controller.dispose();
     _resultScroll.dispose();
     _textRecognizer.close();
@@ -1409,6 +1545,17 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
               padding: const EdgeInsetsDirectional.only(top: 6),
               child: Text(t.t('scan.video.maxDuration')),
             ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              key: const Key('email-pick'),
+              onPressed: (_isBusy || !_canAnalyzeMedia) ? null : _pickEmail,
+              icon: _emailScanLoading || _emailPickerLoading
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.email_outlined),
+              label: Text(t.t('email.title')),
+            ),
             if (_subscriptionPending)
               Padding(
                 padding: const EdgeInsetsDirectional.only(top: 6),
@@ -1487,7 +1634,8 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             const SizedBox(height: 6),
-            if (_videoAnalysisResult != null ||
+            if (_emailAnalysisResult != null ||
+                _videoAnalysisResult != null ||
                 _mediaAnalysisResult != null ||
                 _lastResult != null)
               KeyedSubtree(
@@ -1503,6 +1651,18 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
                     VideoAnalysisCard(result: _videoAnalysisResult!),
                   if (_mediaAnalysisResult != null)
                     MediaAnalysisCard(result: _mediaAnalysisResult!),
+                  if (_emailAnalysisResult != null) ...[
+                    EmailEvidenceCard(result: _emailAnalysisResult!),
+                    ScanResultCard(
+                      result: _emailAnalysisResult!.assessment,
+                      scopeNotice: [
+                        t.t('email.scope'),
+                        t.t('email.limitation.headers_not_verified'),
+                        t.t('email.limitation.links_not_visited'),
+                        t.t('email.limitation.attachments_not_analyzed'),
+                      ].join('\n'),
+                    ),
+                  ],
                   if (_lastResult != null) ScanResultCard(result: _lastResult!),
                 ]),
               ),
@@ -2065,9 +2225,10 @@ class MediaAnalysisCard extends StatelessWidget {
 }
 
 class ScanResultCard extends StatelessWidget {
-  const ScanResultCard({super.key, required this.result});
+  const ScanResultCard({super.key, required this.result, this.scopeNotice});
 
   final ScanResult result;
+  final String? scopeNotice;
 
   @override
   Widget build(BuildContext context) {
@@ -2270,6 +2431,7 @@ class ScanResultCard extends StatelessWidget {
   String _buildSafetyAdvice(AppLocalizations t) {
     return buildScanActionAdviceContent(
       result: result,
+      scopeNotice: scopeNotice,
       translate: (key) => t.t(key),
       formatReason: (reason) => _formatReason(t, reason),
     ).safetyAdvice;

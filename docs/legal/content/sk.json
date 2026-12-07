@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Pôvodné e-mailové súbory",
+        "paragraphs": [
+          "Po vašom potvrdení aplikácia odošle vybraný alebo zdieľaný pôvodný .eml, bez prístupu k schránke. Spracujú sa hlavičky, text, HTML, odkazy a metadáta príloh (názov, typ, veľkosť), nie ich obsah. Server po operácii odstráni dočasné súbory, aj v prípade chyby. AI dostane len obmedzený extrahovaný obsah a indície. História môže uchovávať obmedzené súhrny, hodnoty hlavičiek, odkazy, úryvky skrytého textu, metadáta a výsledky, nikdy pôvodný .eml, celé telo ani obsah príloh. Existujúce podmienky uchovávania údajov poskytovateľov naďalej platia."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Ako sa informácie používajú",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Plán Free umožňuje 3 dokončené analýzy týždenne. Prvá využíva AI a môže analyzovať text, adresu URL, obrázok alebo video. Zvyšné 2 analyzujú text alebo adresy URL bez AI; obrázky a videá pre tieto dve analýzy nie sú dostupné.",
           "Jedna dokončená analýza sa počíta ako jedna jednotka bez ohľadu na typ obsahu alebo počet interných krokov spracovania. Platný výsledok bez jednoznačného záveru sa započítava; chyba bez platného výsledku sa nezapočítava. Týždenný limit sa obnovuje v pondelok o 00:00 v časovom pásme zaregistrovanom pre reláciu.",
           "Premium poskytuje neobmedzené analýzy s AI, kým je overené predplatné aktívne. Naďalej platia technické limity súborov, dĺžky videí, súbežných operácií a dostupnosti poskytovateľov."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Rozsah a obmedzenia e-mailov",
+        "paragraphs": [
+          "Analýza e-mailov vyžaduje dostupnú analýzu AI alebo Premium a prijíma pôvodné súbory .eml do 5 MiB. Je čiastočná: prílohy, vnorené správy, súbory .msg ani šifrovaný alebo chránený obsah sa neanalyzujú. HTML ani skripty sa nespúšťajú a odkazy ani vzdialené zdroje sa neotvárajú. Hlavičky vrátane tvrdení SPF/DKIM nie sú overené. Kontroly nezaručujú odhalenie všetkého skrytého obsahu, pravosť ani bezpečnosť."
         ]
       },
       {

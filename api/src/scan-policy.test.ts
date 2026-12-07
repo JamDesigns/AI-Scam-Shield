@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { buildUsageResponse, selectScanMode, validateTimeZone } from "./scan-policy.js";
 
 describe("weekly plan policy", () => {
-  it.each(["text", "image", "video", "image_authenticity"] as const)("uses AI on the first free %s operation", (kind) => {
+  it.each(["text", "image", "video", "image_authenticity", "email"] as const)("uses AI on the first free %s operation", (kind) => {
     expect(selectScanMode({ kind, isPremium: false, completedFreeScans: 0, weeklyLimit: 3 })).toEqual({ aiUsed: true, ordinal: 1 });
   });
   it.each([1, 2])("uses classic text after %i completed scans", (completedFreeScans) => {
     expect(selectScanMode({ kind: "text", isPremium: false, completedFreeScans, weeklyLimit: 3 }).aiUsed).toBe(false);
     expect(() => selectScanMode({ kind: "image", isPremium: false, completedFreeScans, weeklyLimit: 3 })).toThrow("ai_quota_exceeded");
     expect(() => selectScanMode({ kind: "video", isPremium: false, completedFreeScans, weeklyLimit: 3 })).toThrow("ai_quota_exceeded");
+    expect(() => selectScanMode({ kind: "email", isPremium: false, completedFreeScans, weeklyLimit: 3 })).toThrow("ai_quota_exceeded");
   });
   it("refuses the fourth free scan but does not cap premium AI", () => {
     expect(() => selectScanMode({ kind: "text", isPremium: false, completedFreeScans: 3, weeklyLimit: 3 })).toThrow("quota_exceeded");

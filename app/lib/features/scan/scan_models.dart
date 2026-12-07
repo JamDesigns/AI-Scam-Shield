@@ -264,6 +264,7 @@ class ScanActivityItem {
   final String id;
 
   String? get localizedMediaLabelKey => switch (inputType) {
+        'email' => 'email.title',
         'image' => 'scan.media.image',
         'video' => 'scan.media.video',
         'image_authenticity' => 'imageAuthenticity.title',

@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Izvorne datoteke e-pošte",
+        "paragraphs": [
+          "Nakon vaše potvrde aplikacija šalje odabranu ili podijeljenu izvornu datoteku .eml, bez pristupa sandučiću. Obrađuju se zaglavlja, tekst, HTML, poveznice i metapodaci privitaka (naziv, vrsta, veličina), ne njihov sadržaj. Poslužitelj uklanja privremene datoteke nakon postupka, uključujući neuspjeh. Umjetnoj inteligenciji šalju se samo ograničeni izdvojeni sadržaj i pokazatelji. Povijest može zadržati ograničene sažetke, vrijednosti zaglavlja, poveznice, isječke skrivenog teksta, metapodatke i rezultate, nikada izvorni .eml, cijelo tijelo ili sadržaj privitaka. Postojeći uvjeti čuvanja podataka pružatelja i dalje vrijede."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kako se informacije upotrebljavaju",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Plan Free omogućuje 3 dovršene analize tjedno. Prva upotrebljava umjetnu inteligenciju i može analizirati tekst, URL, sliku ili videozapis. Ostale 2 analiziraju tekst ili URL-ove bez umjetne inteligencije; slike i videozapisi nisu dostupni za te dvije analize.",
           "Jedna dovršena analiza računa se kao jedna jedinica bez obzira na vrstu sadržaja ili broj internih koraka obrade. Valjan rezultat bez konačnog zaključka računa se; pogreška bez valjanog rezultata ne računa se. Tjedni se limit obnavlja u ponedjeljak u 00:00 u vremenskoj zoni registriranoj za sesiju.",
           "Premium pruža neograničene analize s umjetnom inteligencijom dok je provjerena pretplata aktivna. Tehnička ograničenja datoteka, trajanja videozapisa, istodobnih radnji i dostupnosti pružatelja i dalje vrijede."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Opseg i ograničenja e-pošte",
+        "paragraphs": [
+          "Analiza e-pošte zahtijeva dostupnu analizu umjetnom inteligencijom ili Premium i prihvaća izvorne datoteke .eml do 5 MiB. Djelomična je: privici, ugniježđene poruke, datoteke .msg te šifrirani ili zaštićeni sadržaj ne analiziraju se. HTML i skripte ne izvršavaju se, a poveznice i udaljeni resursi ne otvaraju se. Zaglavlja, uključujući tvrdnje SPF/DKIM, nisu provjerena. Provjere ne jamče otkrivanje svega skrivenog sadržaja, autentičnost ili sigurnost."
         ]
       },
       {

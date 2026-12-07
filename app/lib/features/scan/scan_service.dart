@@ -1,5 +1,6 @@
 import '../../core/api_client.dart';
 import 'scan_models.dart';
+import 'email_analysis.dart';
 
 class ScanService {
   ScanService(this._api);
@@ -63,6 +64,20 @@ class ScanService {
         idempotencyKey: idempotencyKey);
 
     return MediaAnalysisResult.fromJson(json);
+  }
+
+  Future<EmailAnalysisResult> analyzeEmail({
+    required String filePath,
+    required String idempotencyKey,
+  }) async {
+    final json = await _api.postMultipartFile(
+      path: '/email-analysis',
+      fieldName: 'email',
+      filePath: filePath,
+      mimeType: 'message/rfc822',
+      idempotencyKey: idempotencyKey,
+    );
+    return EmailAnalysisResult.fromJson(json);
   }
 
   Future<VideoAnalysisResult> analyzeVideo({

@@ -1,6 +1,6 @@
 # Privatlivspolitik – AI Scam Shield
 
-Senest opdateret: 2026-11-02
+Senest opdateret: 2026-12-06
 
 AI Scam Shield analyserer tekst, URL'er, billeder og korte videoer for at finde mulige svindelforsøg og tegn på manipulation. Denne politik beskriver de oplysninger, som appen og dens tjenester behandler.
 
@@ -13,6 +13,10 @@ Du vælger det indhold, du vil indsende, ved at indsætte det, vælge en fil ell
 - Brugstællere, tidsstempler, risikovurderinger, tekstvisninger på op til 160 tegn, analyseresultater og metadata om mediebehandling.
 - Abonnementsidentifikatorer, status for adgangsrettigheder samt produkt-, miljø- og udløbsoplysninger, der er nødvendige for at bekræfte køb.
 - Tekniske anmodningsdata og sikkerhedslogfiler. Firebase Analytics behandler også oplysninger om appen/enheden og brugshændelser i den nuværende app.
+
+## Originale e-mailfiler
+
+Efter din bekræftelse uploader appen den originale .eml, du vælger eller deler, uden adgang til din indbakke. Mailhoveder, tekst, HTML, links og metadata om vedhæftninger (navn, type, størrelse) behandles, ikke deres indhold. Serveren fjerner midlertidige filer efter operationen, også ved fejl. Kun begrænset udtrukket indhold og tegn sendes til AI. Historikken kan gemme begrænsede resuméer, mailhovedværdier, links, uddrag af skjult tekst, metadata og resultater, aldrig den rå .eml, hele mailteksten eller vedhæftningernes indhold. Udbydernes eksisterende opbevaringsvilkår gælder fortsat.
 
 ## Sådan bruges oplysningerne
 

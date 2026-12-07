@@ -3,6 +3,7 @@ import "dotenv/config";
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
+import { MAX_EMAIL_BYTES, parseEmail, analyzeEmailWithAI } from "./email-analysis.js";
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
 import multipart from "@fastify/multipart";
@@ -485,6 +486,44 @@ app.post("/scan", async (req, reply) => {
 
 const MAX_VIDEO_UPLOAD_BYTES = 100 * 1024 * 1024;
 const SUPPORTED_VIDEO_MIME_TYPES = new Set(["video/mp4", "video/webm", "video/x-m4v", "video/m4v", "video/quicktime", "video/x-matroska"]);
+
+app.post("/email-analysis", async (req, reply) => {
+  requireDevice(req);
+  requestTimeZone(req);
+  if (!req.isMultipart()) throw new ScanPolicyError("multipart_required", 415);
+  const deadlineAt = Date.now() + 90_000;
+  try {
+    // Keep the bounded import in memory: original mail and attachment bytes never reach disk.
+    let raw: Buffer | undefined;
+    let language: unknown;
+    for await (const part of req.parts({ limits: { fileSize: MAX_EMAIL_BYTES, files: 1, fields: 1, parts: 2, fieldSize: 64 } })) {
+      if (part.type === "file") {
+        raw = await part.toBuffer();
+        if (part.fieldname !== "email") throw new ScanPolicyError("invalid_file_field", 400, { expected: "email" });
+        if (!/\.eml$/i.test(part.filename) || !["message/rfc822", "application/octet-stream", "application/eml", "text/plain"].includes(part.mimetype)) throw new ScanPolicyError("email_unsupported_format", 415);
+      } else {
+        if (part.fieldname !== "outputLanguage" || part.fieldnameTruncated || part.valueTruncated) throw new ScanPolicyError("email_invalid_fields", 400);
+        language = part.value;
+      }
+    }
+    if (!raw) throw new ScanPolicyError("email_required", 400);
+    const outputLanguage = outputLanguageSchema.parse(language);
+    const digest = createHash("sha256").update("email").update(JSON.stringify({ outputLanguage })).update(raw).digest("hex");
+    return await executeScan(req, reply, "email", digest, async (operation, signal) => {
+      if (!operation.aiUsed || !aiProvider) throw new ScanPolicyError("ai_unavailable", 503);
+      const parsed = await parseEmail(raw, signal);
+      let analysis = await providerCall(providerSignal => analyzeEmailWithAI({ provider: aiProvider, parsed, outputLanguage, signal: providerSignal }), "ai_unavailable", signal);
+      analysis = await providerCall(providerSignal => translationService.analysis(analysis, outputLanguage, providerSignal), "translation_unavailable", signal);
+      return { event: eventForAnalysis("[email]", analysis, true), response: { riskScore: analysis.riskScore,
+        category: analysis.category, threatType: analysis.threatType, reasons: analysis.reasons,
+        aiExplanation: analysis.explanation, email: parsed.evidence } };
+    }, deadlineAt);
+  } catch (error) {
+    if (error instanceof app.multipartErrors.RequestFileTooLargeError) throw new ScanPolicyError("email_too_large", 413, { maxBytes: MAX_EMAIL_BYTES });
+    if (error instanceof app.multipartErrors.FilesLimitError || error instanceof app.multipartErrors.FieldsLimitError || error instanceof app.multipartErrors.PartsLimitError) throw new ScanPolicyError("email_invalid_fields", 400);
+    throw error;
+  } finally { await req.cleanRequestFiles(); }
+});
 
 app.post("/video-analysis", async (req, reply) => {
   requireDevice(req);

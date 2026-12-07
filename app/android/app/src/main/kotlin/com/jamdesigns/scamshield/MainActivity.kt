@@ -1,6 +1,8 @@
 package com.jamdesigns.scamshield
 
+import android.app.Activity
 import android.content.Intent
+import android.provider.OpenableColumns
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import io.flutter.embedding.android.FlutterFragmentActivity
@@ -18,11 +20,22 @@ import java.util.concurrent.Executors
 class MainActivity : FlutterFragmentActivity() {
     private val channelName = "com.jamdesigns.scamshield/share_intent"
     private val mediaIo = Executors.newSingleThreadExecutor()
+    private val emailPickerRequest = 4401
+    private var emailPickerResult: MethodChannel.Result? = null
     private var initialSharedIntent: Intent? = null
     private var shareChannel: MethodChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Clear only abandoned imported emails after process death. Never touch
+        // preferences, sessions, databases or an active recent import.
+        mediaIo.execute {
+            val cutoff = System.currentTimeMillis() - 24L * 60 * 60 * 1000
+            cacheDir.listFiles()?.filter {
+                it.isFile && it.name.startsWith("shared-media-") &&
+                    it.name.endsWith(".eml") && it.lastModified() < cutoff
+            }?.forEach { runCatching { it.delete() } }
+        }
         initialSharedIntent = intent.takeIf { isShareIntent(it) }
         shareChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
         shareChannel?.setMethodCallHandler { call, result ->
@@ -34,6 +47,25 @@ class MainActivity : FlutterFragmentActivity() {
                     else resolveSharedContent(initial) {
                         clearDeliveredIntent(initial)
                         result.success(it)
+                    }
+                }
+                "pickEmail" -> {
+                    if (emailPickerResult != null) {
+                        result.error("scan_in_progress", null, null)
+                    } else {
+                        emailPickerResult = result
+                        try {
+                            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                                addCategory(Intent.CATEGORY_OPENABLE)
+                                type = "*/*"
+                                putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("message/rfc822", "application/octet-stream", "application/eml", "text/plain"))
+                                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }, emailPickerRequest)
+                        } catch (_: Exception) {
+                            emailPickerResult = null
+                            result.error("invalid_email", null, null)
+                        }
                     }
                 }
                 "getTimeZone" -> result.success(TimeZone.getDefault().id)
@@ -108,6 +140,24 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != emailPickerRequest) return
+        val result = emailPickerResult ?: return
+        emailPickerResult = null
+        if (resultCode != Activity.RESULT_OK || data?.data == null) {
+            result.success(null)
+            return
+        }
+        val selected = Intent(Intent.ACTION_SEND).apply {
+            type = "message/rfc822"
+            putExtra(Intent.EXTRA_STREAM, data.data)
+        }
+        resolveSharedContent(selected) { result.success(it) }
+        // No persistable permission is taken: only our bounded cache copy survives.
+    }
+
     private fun isShareIntent(intent: Intent): Boolean =
         intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE
 
@@ -150,13 +200,38 @@ class MainActivity : FlutterFragmentActivity() {
             return content
         }
 
-        val mimeType = listOfNotNull(contentResolver.getType(uri), intent.type)
+        val types = listOfNotNull(contentResolver.getType(uri), intent.type).map { it.lowercase() }
+        var displayName: String? = null
+        var declaredSize: Long? = null
+        runCatching { contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (nameIndex >= 0) displayName = cursor.getString(nameIndex)
+                if (sizeIndex >= 0 && !cursor.isNull(sizeIndex)) declaredSize = cursor.getLong(sizeIndex)
+            }
+        }
+        }
+        val isEmail = types.contains("message/rfc822") || types.contains("application/eml") ||
+            (displayName?.endsWith(".eml", ignoreCase = true) == true &&
+                types.any { it == "application/octet-stream" || it == "text/plain" })
+        if (isEmail && (uri.scheme != "content" || displayName?.endsWith(".eml", ignoreCase = true) != true)) {
+            content["errorCode"] = "invalid_email"
+            return content
+        }
+        val maxBytes = if (isEmail) 5L * 1024 * 1024 else 100L * 1024 * 1024
+        if (isEmail && declaredSize != null && declaredSize!! > maxBytes) {
+            content["errorCode"] = "email_too_large"
+            return content
+        }
+        val mimeType = if (isEmail) "message/rfc822" else types
             .firstOrNull { it.startsWith("image/") || it.startsWith("video/") }
         if (mimeType == null) {
             content["errorCode"] = "unsupported_shared_content"
             return content
         }
         val extension = when (mimeType.lowercase()) {
+            "message/rfc822" -> "eml"
             "image/png" -> "png"
             "image/bmp", "image/x-ms-bmp" -> "bmp"
             "image/webp" -> "webp"
@@ -179,7 +254,7 @@ class MainActivity : FlutterFragmentActivity() {
                         val count = source.read(buffer)
                         if (count < 0) break
                         total += count
-                        if (total > 100L * 1024 * 1024) {
+                        if (total > maxBytes) {
                             throw SharedMediaTooLarge()
                         }
                         output.write(buffer, 0, count)
@@ -188,12 +263,18 @@ class MainActivity : FlutterFragmentActivity() {
             }
             content["path"] = destination.absolutePath
             content["mimeType"] = mimeType
+            if (isEmail) {
+                if (destination.length() == 0L) throw IllegalStateException("Empty email")
+                content["fileName"] = displayName!!.take(255)
+                content["size"] = destination.length()
+            }
         } catch (_: SharedMediaTooLarge) {
             destination.delete()
-            content["errorCode"] = "media_too_large"
+            content["errorCode"] = if (isEmail) "email_too_large" else "media_too_large"
         } catch (_: Exception) {
             destination.delete()
-            content["errorCode"] = "shared_media_unreadable"
+            content.remove("path")
+            content["errorCode"] = if (isEmail) "invalid_email" else "shared_media_unreadable"
         }
         return content
     }

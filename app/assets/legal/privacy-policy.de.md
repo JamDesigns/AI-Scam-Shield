@@ -1,6 +1,6 @@
 # Datenschutzerklärung – AI Scam Shield
 
-Zuletzt aktualisiert: 2026-11-02
+Zuletzt aktualisiert: 2026-12-06
 
 AI Scam Shield analysiert Texte, URLs, Bilder und kurze Videos, um mögliche Betrugsversuche und Anzeichen von Manipulation zu erkennen. Diese Erklärung beschreibt die Informationen, die von der App und ihren Diensten verarbeitet werden.
 
@@ -13,6 +13,10 @@ Sie wählen die zu übermittelnden Inhalte aus, indem Sie sie einfügen, eine Da
 - Nutzungszähler, Zeitstempel, Risikobewertungen, Textvorschauen mit bis zu 160 Zeichen, Analyseergebnisse und Metadaten zur Medienverarbeitung.
 - Abonnementkennungen, Berechtigungsstatus sowie Produkt-, Umgebungs- und Ablaufdaten, die zur Überprüfung von Käufen erforderlich sind.
 - Technische Anfragedaten und Sicherheitsprotokolle. Firebase Analytics verarbeitet in der aktuellen App außerdem App- und Geräteinformationen sowie Nutzungsereignisse.
+
+## Original-E-Mail-Dateien
+
+Nach deiner Bestätigung lädt die App die von dir ausgewählte oder geteilte Originaldatei im .eml-Format hoch, ohne Postfachzugriff. Verarbeitet werden Header, Text, HTML, Links und Anhangsmetadaten (Name, Typ, Größe), keine Anhangsinhalte. Der Server entfernt temporäre Dateien nach dem Vorgang, auch bei Fehlern. Nur begrenzte extrahierte Inhalte und Hinweise gehen an KI. Der Verlauf kann begrenzte Zusammenfassungen, Headerwerte, Links, Auszüge verborgenen Textes, Anhangsmetadaten und Ergebnisse speichern, niemals die rohe .eml-Datei, den vollständigen Nachrichtentext oder Anhangsinhalte. Die bestehenden Aufbewahrungsbedingungen der Anbieter gelten weiterhin.
 
 ## Verwendung der Informationen
 

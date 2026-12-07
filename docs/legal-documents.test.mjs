@@ -32,7 +32,7 @@ test('every translated paragraph is present in public HTML and in-app privacy', 
       const document = content[kind];
       const html = read(`docs/legal/${name}.${locale}.html`);
       assert.ok(html.includes(`<html lang="${locale === 'en' ? 'en-GB' : locale}">`), `${locale}: html language`);
-      assert.equal(document.sections.length, 8);
+      assert.deepEqual(document.sections.map(section => section.id), canonical[kind].sections.map(section => section.id), `${locale}/${name}: missing or reordered disclosure`);
       const prose = [document.title, document.intro, ...document.sections.flatMap(section => [section.title, ...section.paragraphs, ...(section.items ?? [])])];
       for (const text of prose) {
         assert.ok(html.includes(htmlEscape(text)), `${locale}/${name}: omitted HTML text`);
@@ -46,6 +46,19 @@ test('every translated paragraph is present in public HTML and in-app privacy', 
       }
       const languageLinks = [...html.matchAll(new RegExp(`href="${name}\\.([a-z]{2})\\.html" lang=`, 'g'))].map(match => match[1]).sort();
       assert.deepEqual(languageLinks, appLocales, `${locale}/${name}: incomplete language navigation`);
+    }
+  }
+});
+
+test('email disclosures are generated for every locale without replacing provider or deletion disclosures', () => {
+  for (const locale of appLocales) {
+    const content = source(locale);
+    const privacy = content.privacy.sections.find(section => section.id === 'email');
+    const terms = content.terms.sections.find(section => section.id === 'email');
+    assert.ok(privacy?.paragraphs.some(paragraph => paragraph.includes('.eml')), `${locale}: original-email privacy scope`);
+    assert.ok(terms?.paragraphs.some(paragraph => paragraph.includes('5 MiB') && paragraph.includes('.msg') && paragraph.includes('SPF/DKIM')), `${locale}: import and authenticity limits`);
+    for (const id of ['providers', 'storage', 'security', 'rights']) {
+      assert.ok(content.privacy.sections.some(section => section.id === id), `${locale}: retained ${id} disclosure`);
     }
   }
 });

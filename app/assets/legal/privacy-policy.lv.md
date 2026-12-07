@@ -1,6 +1,6 @@
 # Privātuma politika – AI Scam Shield
 
-Pēdējo reizi atjaunināts: 2026-11-02
+Pēdējo reizi atjaunināts: 2026-12-06
 
 AI Scam Shield analizē tekstu, URL adreses, attēlus un īsus videoklipus, lai noteiktu iespējamu krāpniecību un manipulācijas pazīmes. Šajā politikā aprakstīta informācija, ko apstrādā lietotne un tās pakalpojumi.
 
@@ -13,6 +13,10 @@ Jūs izvēlaties iesniedzamo saturu, to ielīmējot, atlasot failu vai kopīgojo
 - Lietojuma skaitītāji, laika zīmogi, riska novērtējumi, teksta priekšskatījumi līdz 160 rakstzīmēm, analīzes rezultāti un multivides apstrādes metadati.
 - Abonementu identifikatori, piekļuves tiesību statuss, kā arī informācija par produktu, vidi un derīguma termiņu, kas nepieciešama pirkumu pārbaudei.
 - Tehniskie pieprasījumu dati un drošības žurnāli. Firebase Analytics pašreizējā lietotnē apstrādā arī informāciju par lietotni un ierīci, kā arī lietojuma notikumus.
+
+## Sākotnējie e-pasta faili
+
+Pēc jūsu apstiprinājuma lietotne augšupielādē atlasīto vai kopīgoto sākotnējo .eml failu, nepiekļūstot iesūtnei. Tiek apstrādātas galvenes, teksts, HTML, saites un pielikumu metadati (nosaukums, tips, lielums), nevis pielikumu saturs. Serveris pēc darbības, arī kļūmes gadījumā, noņem pagaidu failus. MI tiek nosūtīti tikai ierobežoti izvilkumi un pazīmes. Vēsturē var saglabāt ierobežotus kopsavilkumus, galvenes, saites, slēptā teksta fragmentus, metadatus un rezultātus, nekad sākotnējo .eml, visu pamattekstu vai pielikumu saturu. Pakalpojumu sniedzēju esošie glabāšanas nosacījumi joprojām ir spēkā.
 
 ## Kā informācija tiek izmantota
 

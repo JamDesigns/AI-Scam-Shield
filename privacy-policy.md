@@ -1,6 +1,6 @@
 # Privacy Policy – AI Scam Shield
 
-Last updated: 2026-11-02
+Last updated: 2026-12-06
 
 AI Scam Shield analyses text, URLs, images and short videos to identify possible scams and signs of manipulation. This policy describes the information processed by the app and its services.
 
@@ -13,6 +13,10 @@ You choose the content to submit by pasting, selecting a file or sharing with th
 - Usage counters, timestamps, risk assessments, text previews of up to 160 characters, analysis results and media-processing metadata.
 - Subscription identifiers, entitlement status, product, environment and expiry information needed to verify purchases.
 - Technical request data and security logs. Firebase Analytics also processes app/device information and usage events in the current app.
+
+## Original email files
+
+After your confirmation, the app uploads the original .eml you select or share, not your inbox. Headers, text, HTML, links and attachment metadata (name, type, size) are processed, not attachment contents. The server removes temporary files after the operation, including failures. Only bounded extracted content and evidence go to AI. History may retain bounded summaries, header values, links, hidden-text excerpts, attachment metadata and results, never the raw .eml, full body or attachment contents. Existing provider-retention conditions still apply.
 
 ## How information is used
 

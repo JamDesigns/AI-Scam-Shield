@@ -1,6 +1,6 @@
 # Zásady ochrany osobných údajov – AI Scam Shield
 
-Posledná aktualizácia: 2026-11-02
+Posledná aktualizácia: 2026-12-06
 
 AI Scam Shield analyzuje text, adresy URL, obrázky a krátke videá s cieľom odhaliť možné podvody a známky manipulácie. Tieto zásady opisujú informácie spracúvané aplikáciou a jej službami.
 
@@ -13,6 +13,10 @@ Obsah na odoslanie vyberáte vložením, výberom súboru alebo zdieľaním s ap
 - Počítadlá používania, časové pečiatky, hodnotenia rizika, textové náhľady s dĺžkou do 160 znakov, výsledky analýz a metadáta spracovania médií.
 - Identifikátory predplatného, stav nároku na prístup, údaje o produkte, prostredí a uplynutí platnosti potrebné na overenie nákupov.
 - Technické údaje požiadaviek a bezpečnostné denníky. Firebase Analytics v súčasnej aplikácii spracúva aj informácie o aplikácii/zariadení a udalosti používania.
+
+## Pôvodné e-mailové súbory
+
+Po vašom potvrdení aplikácia odošle vybraný alebo zdieľaný pôvodný .eml, bez prístupu k schránke. Spracujú sa hlavičky, text, HTML, odkazy a metadáta príloh (názov, typ, veľkosť), nie ich obsah. Server po operácii odstráni dočasné súbory, aj v prípade chyby. AI dostane len obmedzený extrahovaný obsah a indície. História môže uchovávať obmedzené súhrny, hodnoty hlavičiek, odkazy, úryvky skrytého textu, metadáta a výsledky, nikdy pôvodný .eml, celé telo ani obsah príloh. Existujúce podmienky uchovávania údajov poskytovateľov naďalej platia.
 
 ## Ako sa informácie používajú
 

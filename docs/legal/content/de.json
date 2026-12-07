@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Original-E-Mail-Dateien",
+        "paragraphs": [
+          "Nach deiner Bestätigung lädt die App die von dir ausgewählte oder geteilte Originaldatei im .eml-Format hoch, ohne Postfachzugriff. Verarbeitet werden Header, Text, HTML, Links und Anhangsmetadaten (Name, Typ, Größe), keine Anhangsinhalte. Der Server entfernt temporäre Dateien nach dem Vorgang, auch bei Fehlern. Nur begrenzte extrahierte Inhalte und Hinweise gehen an KI. Der Verlauf kann begrenzte Zusammenfassungen, Headerwerte, Links, Auszüge verborgenen Textes, Anhangsmetadaten und Ergebnisse speichern, niemals die rohe .eml-Datei, den vollständigen Nachrichtentext oder Anhangsinhalte. Die bestehenden Aufbewahrungsbedingungen der Anbieter gelten weiterhin."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Verwendung der Informationen",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Der Free-Tarif ermöglicht 3 abgeschlossene Analysen pro Woche. Die erste nutzt KI und kann Text, eine URL, ein Bild oder ein Video analysieren. Die anderen 2 analysieren Texte oder URLs ohne KI; für diese beiden Analysen stehen Bilder und Videos nicht zur Verfügung.",
           "Eine vollständige Analyse zählt als eine Einheit, unabhängig von der Art des Inhalts oder der Anzahl interner Verarbeitungsschritte. Ein gültiges, nicht eindeutiges Ergebnis zählt; ein Fehler ohne gültiges Ergebnis zählt nicht. Die Woche wird am Montag um 00:00 in der für die Sitzung registrierten Zeitzone zurückgesetzt.",
           "Premium bietet unbegrenzte Analysen mit KI, solange das verifizierte Abonnement aktiv ist. Technische Grenzen für Dateien, Videodauer, gleichzeitige Vorgänge und die Verfügbarkeit der Anbieter gelten weiterhin."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Umfang und Grenzen der E-Mail-Analyse",
+        "paragraphs": [
+          "Die E-Mail-Analyse erfordert eine verfügbare KI-Analyse oder Premium und akzeptiert Originaldateien im .eml-Format bis 5 MiB. Sie ist teilweise: Anhänge, verschachtelte Nachrichten, .msg-Dateien sowie verschlüsselte oder geschützte Inhalte werden nicht analysiert. HTML und Skripte werden nicht ausgeführt; Links und entfernte Ressourcen werden nicht geöffnet. Header einschließlich SPF/DKIM-Angaben sind ungeprüft. Prüfungen garantieren weder die Erkennung aller verborgenen Inhalte noch Echtheit oder Sicherheit."
         ]
       },
       {

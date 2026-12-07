@@ -1,6 +1,6 @@
 # Beartas Príobháideachais – AI Scam Shield
 
-Nuashonraithe go deireanach: 2026-11-02
+Nuashonraithe go deireanach: 2026-12-06
 
 Déanann AI Scam Shield anailís ar théacs, URLanna, íomhánna agus físeáin ghearra chun camscéimeanna féideartha agus comharthaí ionramhála a aithint. Déantar cur síos sa bheartas seo ar an bhfaisnéis a phróiseálann an aip agus a seirbhísí.
 
@@ -13,6 +13,10 @@ Roghnaíonn tú an t-ábhar atá le seoladh tríd é a ghreamú, comhad a roghn�
 - Áiritheoirí úsáide, stampaí ama, measúnuithe riosca, réamhamhairc téacs suas le 160 carachtar, torthaí anailíse agus meiteashonraí próiseála meán.
 - Aitheantóirí síntiúis, stádas teidlíochta, táirge, timpeallacht agus faisnéis éaga a theastaíonn chun ceannacháin a fhíorú.
 - Sonraí teicniúla na n-iarratas agus logaí slándála. Próiseálann Firebase Analytics faisnéis faoin aip agus faoin ngléas agus imeachtaí úsáide san aip reatha freisin.
+
+## Bunchomhaid ríomhphoist
+
+Tar éis do dheimhnithe, uaslódálann an aip an bunchomhad .eml a roghnaíonn nó a roinneann tú, gan rochtain ar do bhosca isteach. Próiseáiltear ceanntásca, téacs, HTML, naisc agus meiteashonraí ceangaltán (ainm, cineál, méid), ní a n-ábhar. Baintear comhaid shealadacha tar éis na hoibríochta, fiú má theipeann uirthi. Ní sheoltar chuig an IS ach ábhar agus fianaise theoranta. Féadfaidh an stair achoimrí teoranta, ceanntásca, naisc, sleachta téacs fholaithe, meiteashonraí agus torthaí a choinneáil, ní an bunchomhad .eml, an corp iomlán ná ábhar ceangaltán. Tá coinníollacha coinneála reatha na soláthraithe fós i bhfeidhm.
 
 ## An chaoi a n-úsáidtear faisnéis
 

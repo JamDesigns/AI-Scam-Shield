@@ -1,6 +1,6 @@
 # Adatvédelmi tájékoztató – AI Scam Shield
 
-Utolsó frissítés: 2026-11-02
+Utolsó frissítés: 2026-12-06
 
 Az AI Scam Shield szöveget, URL-címeket, képeket és rövid videókat elemez a lehetséges csalások és manipulációra utaló jelek felismeréséhez. Ez a tájékoztató ismerteti az alkalmazás és szolgáltatásai által kezelt információkat.
 
@@ -13,6 +13,10 @@ A beküldendő tartalmat beillesztéssel, fájl kiválasztásával vagy az alkal
 - Használati számlálók, időbélyegek, kockázatértékelések, legfeljebb 160 karakteres szöveges előnézetek, elemzési eredmények és a médiafeldolgozás metaadatai.
 - Az előfizetés azonosítói, a hozzáférési jogosultság állapota, valamint a termékre, környezetre és lejáratra vonatkozó, a vásárlások ellenőrzéséhez szükséges információk.
 - A kérések technikai adatai és biztonsági naplók. A Firebase Analytics a jelenlegi alkalmazásban az alkalmazásra/eszközre vonatkozó információkat és használati eseményeket is kezel.
+
+## Eredeti e-mail-fájlok
+
+Megerősítése után az alkalmazás feltölti a kiválasztott vagy megosztott eredeti .eml-fájlt, postaláda-hozzáférés nélkül. Fejléceket, szöveget, HTML-t, hivatkozásokat és melléklet-metaadatokat (név, típus, méret) dolgoz fel, nem a mellékletek tartalmát. A kiszolgáló a művelet után, hiba esetén is eltávolítja az ideiglenes fájlokat. Az MI csak korlátozott kivonatokat és jeleket kap. Az előzmények korlátozott összefoglalókat, fejlécértékeket, hivatkozásokat, rejtett szövegrészleteket, metaadatokat és eredményeket tárolhatnak, az eredeti .eml-fájlt, a teljes levéltörzset és mellékleteket nem. A szolgáltatók meglévő adatmegőrzési feltételei továbbra is érvényesek.
 
 ## Az információk felhasználása
 

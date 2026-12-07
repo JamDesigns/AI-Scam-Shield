@@ -1,6 +1,6 @@
 # Privaatsuspoliitika – AI Scam Shield
 
-Viimati uuendatud: 2026-11-02
+Viimati uuendatud: 2026-12-06
 
 AI Scam Shield analüüsib teksti, URL-e, pilte ja lühivideoid, et tuvastada võimalikke pettusi ning manipuleerimise märke. See poliitika kirjeldab teavet, mida rakendus ja selle teenused töötlevad.
 
@@ -13,6 +13,10 @@ Valite ise esitatava sisu, kleepides selle, valides faili või jagades seda rake
 - Kasutusloendurid, ajatemplid, riskihinnangud, kuni 160 märgi pikkused teksti eelvaated, analüüsitulemused ja meediatöötluse metaandmed.
 - Tellimuste tunnused, kasutusõiguse olek ning ostude kontrollimiseks vajalik teave toote, keskkonna ja aegumise kohta.
 - Tehnilised päringuandmed ja turvalogid. Firebase Analytics töötleb praeguses rakenduses ka rakenduse ja seadme teavet ning kasutussündmusi.
+
+## Algsed e-kirjafailid
+
+Pärast sinu kinnitust laadib rakendus üles sinu valitud või jagatud algse .eml-faili, postkastile ligi pääsemata. Töödeldakse päiseid, teksti, HTML-i, linke ja manuste metaandmeid (nimi, tüüp, suurus), mitte manuste sisu. Server eemaldab ajutised failid pärast toimingut, ka vea korral. Tehisintellektile saadetakse ainult piiratud eraldatud sisu ja tunnused. Ajalugu võib säilitada piiratud kokkuvõtteid, päiseid, linke, peidetud teksti lõike, metaandmeid ja tulemusi, mitte algset .eml-faili, kogu kirja ega manuste sisu. Teenusepakkujate olemasolevad säilitustingimused kehtivad edasi.
 
 ## Teabe kasutamine
 

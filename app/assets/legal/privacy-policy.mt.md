@@ -1,6 +1,6 @@
 # Politika tal-Privatezza – AI Scam Shield
 
-Aġġornat l-aħħar: 2026-11-02
+Aġġornat l-aħħar: 2026-12-06
 
 AI Scam Shield janalizza test, URLs, stampi u vidjows qosra biex jidentifika frodi possibbli u sinjali ta' manipulazzjoni. Din il-politika tiddeskrivi l-informazzjoni pproċessata mill-app u mis-servizzi tagħha.
 
@@ -13,6 +13,10 @@ Int tagħżel il-kontenut li tibgħat billi tippejstjah, tagħżel fajl jew taqs
 - Kontaturi tal-użu, marki tal-ħin, valutazzjonijiet tar-riskju, previżwalizzazzjonijiet tat-test sa 160 karattru, riżultati tal-analiżi u metadejta tal-ipproċessar tal-midja.
 - Identifikaturi tal-abbonament, l-istat tal-intitolament, il-prodott, l-ambjent u informazzjoni dwar l-iskadenza meħtieġa biex jiġi vverifikat ix-xiri.
 - Dejta teknika tat-talbiet u reġistri tas-sigurtà. Firebase Analytics jipproċessa wkoll informazzjoni dwar l-app u l-apparat u avvenimenti tal-użu fl-app attwali.
+
+## Fajls oriġinali tal-email
+
+Wara l-konferma tiegħek, l-app ittella' l-fajl oriġinali .eml magħżul jew maqsum, mingħajr aċċess għall-inbox. Jiġu pproċessati intestaturi, test, HTML, links u metadati tal-annessi (isem, tip, daqs), mhux il-kontenut tagħhom. Il-fajls temporanji jitneħħew wara l-operazzjoni, anki jekk tfalli. Siltiet u indikazzjonijiet limitati biss jintbagħtu lill-IA. L-istorja tista' żżomm sommarji limitati, valuri tal-intestaturi, links, siltiet ta' test moħbi, metadati u riżultati, qatt il-fajl .eml oriġinali, il-korp sħiħ jew il-kontenut tal-annessi. Il-kundizzjonijiet eżistenti taż-żamma tal-fornituri jibqgħu japplikaw.
 
 ## Kif tintuża l-informazzjoni
 

@@ -24,6 +24,13 @@
         ]
       },
       {
+        "id": "email",
+        "title": "Původní e-mailové soubory",
+        "paragraphs": [
+          "Po vašem potvrzení aplikace odešle vybraný nebo sdílený původní .eml, bez přístupu ke schránce. Zpracovávají se hlavičky, text, HTML, odkazy a metadata příloh (název, typ, velikost), ne jejich obsah. Server po operaci odstraní dočasné soubory, i při chybě. AI obdrží pouze omezený extrahovaný obsah a indicie. Historie může uchovávat omezené souhrny, hodnoty hlaviček, odkazy, úryvky skrytého textu, metadata příloh a výsledky, nikdy původní .eml, celé tělo ani obsah příloh. Stávající podmínky uchovávání údajů poskytovatelů nadále platí."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Jak se informace používají",
         "paragraphs": [
@@ -95,6 +102,13 @@
           "Tarif Free umožňuje 3 dokončené analýzy týdně. První využívá AI a může analyzovat text, adresu URL, obrázek nebo video. Zbývající 2 analyzují text nebo adresy URL bez AI; obrázky a videa pro tyto dvě analýzy nejsou dostupné.",
           "Jedna dokončená analýza se počítá jako jedna jednotka bez ohledu na typ obsahu nebo počet interních kroků zpracování. Platný výsledek bez jednoznačného závěru se započítává; chyba bez platného výsledku se nezapočítává. Týdenní limit se obnovuje v pondělí v 00:00 v časovém pásmu zaregistrovaném pro relaci.",
           "Premium poskytuje neomezené analýzy s AI, dokud je ověřené předplatné aktivní. Nadále platí technické limity souborů, délky videí, souběžných operací a dostupnosti poskytovatelů."
+        ]
+      },
+      {
+        "id": "email",
+        "title": "Rozsah a omezení e-mailů",
+        "paragraphs": [
+          "Analýza e-mailů vyžaduje dostupnou analýzu AI nebo Premium a přijímá původní soubory .eml do 5 MiB. Je částečná: přílohy, vnořené zprávy, soubory .msg ani šifrovaný či chráněný obsah se neanalyzují. HTML ani skripty se nespouštějí a odkazy ani vzdálené zdroje se neotevírají. Hlavičky včetně tvrzení SPF/DKIM nejsou ověřeny. Kontroly nezaručují odhalení veškerého skrytého obsahu, pravost ani bezpečnost."
         ]
       },
       {
