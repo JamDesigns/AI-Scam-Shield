@@ -1,6 +1,6 @@
 # Preparación de registros de proveedores
 
-Borrador técnico; no se ha enviado ninguna solicitud, aceptado acuerdos nuevos, contratado servicios ni concedido acceso real a buzones.
+Borrador y registro de preparación. Con autorización expresa del titular se habilitó Gmail API y se declaró `gmail.readonly`; siguen pendientes la aprobación del permiso y la prueba real de buzón. No se ha contratado un servicio de pago ni concedido al agente acceso a correos reales.
 
 ## Datos comunes
 
@@ -94,3 +94,16 @@ URLs guardadas:
 Se mantuvieron el dominio de Firebase y el modo de producción existentes. No se considera que guardar la ficha equivalga a verificar su dominio o a aprobar el scope de Gmail. No se ha comprado un dominio ni migrado el alojamiento. El selector `gmail.readonly` y la activación de Gmail API están preparados, pendientes de la confirmación específica del titular.
 
 La portada con una descripción de producto y el estado experimental de la conexión está preparada en el generador y la rama de trabajo. Los enlaces legales y de borrado existentes se conservan; aún no se ha publicado esa actualización de portada en main.
+
+## Último estado comprobado: API y propiedad de GitHub
+
+- El usuario autorizó habilitar Gmail API, aceptar las condiciones de activación y guardar únicamente `gmail.readonly`, manteniendo el nivel predeterminado y sin contratar Scaled ni modificar la facturación.
+- Gmail API muestra **Inhabilitar API**, confirmando que está habilitada.
+- Google confirmó **Se guardaron los cambios de acceso a los datos**. La única fila restringida añadida es `gmail.readonly`, todavía **no verificada**. Se declaró el caso **Informes y supervisión de correo electrónico** y una justificación que explica selección humana, MIME, evidencia acotada, inferencia sin herramientas Gmail y tokens solo en la sesión Android.
+- La URL del vídeo de demostración continúa vacía. No se ha enviado una solicitud completa de verificación del permiso ni se ha habilitado la función en producción.
+- La comprobación de marca detectó un único problema visible: la homepage de GitHub no constaba registrada a nombre de la cuenta del proyecto. Indicó acreditar propiedad y esperar **24 horas** antes de reintentar.
+- El usuario autorizó publicar la prueba HTML y acreditar la propiedad de **https://jamdesigns.github.io/AI-Scam-Shield/** con `joseangel.mosquera@gmail.com`.
+- Se publicó solamente `docs/google557072864f7c5553.html` en main, commit `0bccfe64b2946ad821c67b72dfaf713dc20a551d`. GitHub Pages terminó su despliegue correctamente y la URL pública respondió HTTP 200 con el contenido exacto solicitado por Google.
+- Search Console confirmó **Propiedad verificada**, método **Archivo HTML**. El archivo debe conservarse para mantener esa acreditación.
+- Esta es una propiedad de **prefijo de URL** del proyecto de GitHub, no una propiedad DNS de todo el dominio. No se declara resuelta la revisión de marca OAuth: falta que sus sistemas reconozcan la acreditación, o una revisión adicional si este método resulta insuficiente. No se ha reintentado antes del intervalo indicado ni se ha comprado un dominio.
+- La copia local de la rama de trabajo incorporó el archivo de main mediante merge; la firma, clientes existentes y código de producción no se modificaron con esa publicación.
