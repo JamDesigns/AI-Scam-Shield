@@ -275,5 +275,7 @@
   "mailbox.next": "Missatges següents",
   "mailbox.reconnect": "El proveïdor requereix autorització. Torna a connectar el compte.",
   "mailbox.tooLarge": "Aquest original supera el límit de 5 MiB.",
-  "mailbox.failed": "No s’ha pogut completar la consulta de la bústia. Torna-ho a provar o connecta de nou el compte."
+  "mailbox.failed": "No s’ha pogut completar la consulta de la bústia. Torna-ho a provar o connecta de nou el compte.",
+  "mailbox.permissions": "Retirar l’accés al correu",
+  "mailbox.withdrawNotice": "Obre el proveïdor, tria el compte i busca AI Scam Shield per retirar l’accés. Confirma-ho allà; obrir aquesta pàgina no revoca permisos. Eliminar totes les connexions també pot afectar l’inici de sessió de l’app. El proveïdor conserva el consentiment; no guardem cap registre de permisos ni tokens de correu al servidor."
 }

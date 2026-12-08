@@ -42,6 +42,7 @@ import 'video_constraints.dart';
 import 'weekly_reset_hint.dart';
 import '../mailbox/mailbox_page.dart';
 import '../mailbox/mailbox_authorization.dart';
+import '../mailbox/mailbox_permissions_page.dart';
 
 class ScanPage extends StatefulWidget {
   const ScanPage({super.key});
@@ -1473,6 +1474,12 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
       appBar: AppBar(
         title: Text(t.t('app.title')),
         actions: [
+          IconButton(
+            tooltip: t.t('mailbox.permissions'),
+            icon: const Icon(Icons.no_accounts_outlined),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const MailboxPermissionsPage())),
+          ),
           IconButton(
             onPressed: _ready && !_isBusy && !_sessionInvalid
                 ? () => _openAccountDevicePage()

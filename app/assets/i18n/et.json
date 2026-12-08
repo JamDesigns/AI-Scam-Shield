@@ -275,5 +275,7 @@
   "mailbox.next": "Järgmised kirjad",
   "mailbox.reconnect": "Teenusepakkuja nõuab luba. Ühenda konto uuesti.",
   "mailbox.tooLarge": "See originaal ületab 5 MiB piirangu.",
-  "mailbox.failed": "Postkasti päringut ei saanud lõpule viia. Proovi uuesti või ühenda konto uuesti."
+  "mailbox.failed": "Postkasti päringut ei saanud lõpule viia. Proovi uuesti või ühenda konto uuesti.",
+  "mailbox.permissions": "Tühista juurdepääs e-postile",
+  "mailbox.withdrawNotice": "Ava teenusepakkuja, vali konto ja otsi AI Scam Shield, et juurdepääs eemaldada. Kinnita seal; selle lehe avamine õigusi ei tühista. Kõigi ühenduste eemaldamine võib mõjutada ka rakendusse sisselogimist. Nõusolekut hoiab teenusepakkuja; meie server ei säilita õiguste registrit ega e-posti pääsutõendeid."
 }

@@ -275,5 +275,7 @@
   "mailbox.next": "Messages suivants",
   "mailbox.reconnect": "Le fournisseur exige une autorisation. Reconnectez le compte.",
   "mailbox.tooLarge": "Cet original dépasse la limite de 5 MiB.",
-  "mailbox.failed": "La demande à la boîte mail n’a pas pu aboutir. Réessayez ou reconnectez le compte."
+  "mailbox.failed": "La demande à la boîte mail n’a pas pu aboutir. Réessayez ou reconnectez le compte.",
+  "mailbox.permissions": "Retirer l’accès aux e-mails",
+  "mailbox.withdrawNotice": "Ouvrez votre fournisseur, choisissez le compte et cherchez AI Scam Shield pour retirer l’accès. Confirmez sur son site ; ouvrir cette page ne révoque aucun droit. Supprimer toutes les connexions peut aussi affecter la connexion à l’app. Le fournisseur conserve le consentement ; notre serveur ne conserve ni registre des autorisations ni jetons de messagerie."
 }

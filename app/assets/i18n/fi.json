@@ -275,5 +275,7 @@
   "mailbox.next": "Seuraavat viestit",
   "mailbox.reconnect": "Palveluntarjoaja vaatii valtuutuksen. Yhdistä tili uudelleen.",
   "mailbox.tooLarge": "Tämä alkuperäinen viesti ylittää 5 MiB:n rajan.",
-  "mailbox.failed": "Postilaatikkopyyntöä ei voitu suorittaa loppuun. Yritä uudelleen tai yhdistä tili uudelleen."
+  "mailbox.failed": "Postilaatikkopyyntöä ei voitu suorittaa loppuun. Yritä uudelleen tai yhdistä tili uudelleen.",
+  "mailbox.permissions": "Peru sähköpostin käyttöoikeus",
+  "mailbox.withdrawNotice": "Avaa palveluntarjoaja, valitse tili ja etsi AI Scam Shield poistaaksesi käyttöoikeuden. Vahvista siellä; tämän sivun avaaminen ei peru oikeuksia. Kaikkien yhteyksien poistaminen voi vaikuttaa myös sovellukseen kirjautumiseen. Palveluntarjoaja säilyttää suostumuksen; palvelimemme ei tallenna oikeusrekisteriä eikä sähköpostin tunnuksia."
 }

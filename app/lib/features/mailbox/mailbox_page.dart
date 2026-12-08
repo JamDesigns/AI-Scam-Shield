@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../../i18n/app_localizations.dart';
 import 'mailbox_authorization.dart';
 import 'mailbox_client.dart';
+import 'mailbox_permissions_page.dart';
 
 export 'mailbox_client.dart' show SelectedMailboxEmail, MailboxProvider;
 
@@ -184,7 +185,18 @@ class _MailboxPageState extends State<MailboxPage> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(t.t('mailbox.open'))),
+      appBar: AppBar(title: Text(t.t('mailbox.open')), actions: [
+        IconButton(
+            tooltip: t.t('mailbox.permissions'),
+            icon: const Icon(Icons.no_accounts_outlined),
+            onPressed: _busy
+                ? null
+                : () {
+                    setState(_disconnect);
+                    Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (_) => const MailboxPermissionsPage()));
+                  }),
+      ]),
       body: SafeArea(
           child: ListView(padding: const EdgeInsets.all(16), children: [
         Text(t.t('mailbox.experimental')),

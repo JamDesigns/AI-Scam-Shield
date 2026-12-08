@@ -275,5 +275,7 @@
   "mailbox.next": "Naslednja sporočila",
   "mailbox.reconnect": "Ponudnik zahteva odobritev dostopa. Znova povežite račun.",
   "mailbox.tooLarge": "Ta izvirnik presega omejitev 5 MiB.",
-  "mailbox.failed": "Zahteve za poštni predal ni bilo mogoče dokončati. Poskusite znova ali se ponovno povežite."
+  "mailbox.failed": "Zahteve za poštni predal ni bilo mogoče dokončati. Poskusite znova ali se ponovno povežite.",
+  "mailbox.permissions": "Prekliči dostop do pošte",
+  "mailbox.withdrawNotice": "Odprite ponudnika, izberite račun in poiščite AI Scam Shield za odstranitev dostopa. Potrdite tam; odprtje te strani ne prekliče dovoljenj. Odstranitev vseh povezav lahko vpliva tudi na prijavo v aplikacijo. Soglasje hrani ponudnik; naš strežnik ne hrani registra dovoljenj ali poštnih žetonov."
 }

@@ -164,4 +164,40 @@ void main() {
     expect(authorization.calls, 1);
     expect(find.text('Gmail / Google Workspace'), findsOneWidget);
   });
+
+  testWidgets(
+      'opening withdrawal clears the mailbox before leaving the selector',
+      (tester) async {
+    var requests = 0;
+    final authorization = _Authorization();
+    await pumpPage(
+        tester,
+        MailboxPage(
+            enabled: true,
+            googleReady: true,
+            authorization: authorization,
+            client: MockClient((request) async {
+              requests++;
+              return http.Response(
+                  request.url.path.endsWith('/profile')
+                      ? '{"emailAddress":"private@example.invalid"}'
+                      : '{"messages":[]}',
+                  200);
+            })));
+    await tester.tap(find.text('Gmail / Google Workspace'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continuar al proveedor'));
+    await tester.pumpAndSettle();
+    expect(find.text('private@example.invalid'), findsOneWidget);
+    await tester.tap(find.byTooltip('Retirar acceso al correo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Debes confirmar allí'), findsOneWidget);
+    Navigator.of(tester.element(find.text('Retirar acceso al correo'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('private@example.invalid'), findsNothing);
+    expect(find.text('Olvidar esta conexión'), findsNothing);
+    expect(find.text('Gmail / Google Workspace'), findsOneWidget);
+    expect(authorization.calls, 1);
+    expect(requests, 2);
+  });
 }

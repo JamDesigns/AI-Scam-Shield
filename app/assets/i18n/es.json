@@ -275,5 +275,7 @@
   "mailbox.next": "Siguientes correos",
   "mailbox.reconnect": "El proveedor requiere autorización. Vuelve a conectar la cuenta.",
   "mailbox.tooLarge": "Este original supera el límite de 5 MiB.",
-  "mailbox.failed": "No se pudo completar la consulta del buzón. Inténtalo de nuevo o vuelve a conectar la cuenta."
+  "mailbox.failed": "No se pudo completar la consulta del buzón. Inténtalo de nuevo o vuelve a conectar la cuenta.",
+  "mailbox.permissions": "Retirar acceso al correo",
+  "mailbox.withdrawNotice": "Abre tu proveedor, elige la cuenta y busca AI Scam Shield para retirar el acceso. Debes confirmar allí; abrir esta página no revoca permisos. Eliminar todas las conexiones también puede afectar al inicio de sesión de la app. El proveedor conserva el consentimiento; nosotros no guardamos un registro de permisos ni tokens de correo en el servidor."
 }

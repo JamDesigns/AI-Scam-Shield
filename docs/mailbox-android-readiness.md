@@ -15,6 +15,16 @@ Google y Microsoft tienen autorización nativa de lectura independiente de Fireb
 
 La conexión es de sesión: los tokens se mantienen en memoria y se pierden al cerrar el selector. No se envían a la API de AI Scam Shield. Volver a conectar puede reutilizar la sesión del proveedor, pero no se promete renovación silenciosa.
 
+### Retirada de acceso y ausencia de registro de autorizaciones
+
+El usuario dispone de «Retirar acceso al correo» en la pantalla principal, incluso con la conexión experimental deshabilitada y sin una sesión iniciada. También está disponible en el selector: abrirla desde allí primero elimina el token, la cuenta y los metadatos de la sesión local y cierra el cliente del buzón.
+
+La pantalla dirige a la gestión oficial de Google, Microsoft personal o Microsoft 365. El usuario elige su cuenta y AI Scam Shield y confirma la retirada con el proveedor. Abrir la página o regresar a la app **no** se presenta como revocación confirmada. La app no realiza una consulta posterior ni registra quién concedió o retiró permisos. Las organizaciones pueden requerir intervención de su administrador.
+
+No se incorpora un registro de autorizaciones, cuentas conectadas, fechas de consentimiento o revocación en nuestra API, base de datos, analítica o almacenamiento local. Los tokens de correo solo se usan temporalmente en la memoria del selector; no se piden refresh tokens. La subida de un original utiliza únicamente la sesión propia de nuestra API, sin tokens de Google/Microsoft ni información del consentimiento OAuth. Esto no elimina los registros que Google o Microsoft conservan para gestionar sus propios permisos, ni afecta a los datos existentes de la cuenta Premium.
+
+No se llama automáticamente a `revokeAccess()` de Google: revoca todos los scopes de la aplicación y podría afectar al inicio de sesión existente. El usuario conserva el control en la página del proveedor y la interfaz advierte del efecto de eliminar todas las conexiones. El borrado local de sesión y la retirada del permiso son operaciones diferentes.
+
 El selector lista páginas de metadatos de diez mensajes y obtiene el original únicamente al seleccionarlo. Google devuelve RAW codificado; Microsoft devuelve MIME mediante `/$value`. Se limita el tamaño a 5 MiB, se rechazan redirecciones y la paginación no puede enviar un token a otro dominio. El HTML se trata como datos, nunca como una vista web.
 
 Leer el original en el dispositivo y analizarlo son acciones diferentes. Después de seleccionarlo, ScanPage presenta el aviso existente de envío a nuestra API/IA. Solo al confirmar se envían los bytes, con nombre genérico y la autenticación de la API. No se crea un archivo .eml temporal. La identidad de reintento coincide con la de una importación del mismo original para evitar duplicar consumo tras una respuesta incierta.
@@ -50,6 +60,7 @@ No se han modificado los archivos de firma, las credenciales de despliegue, Fire
 - Probar Gmail y Microsoft con cuentas de prueba y originales sintéticos, incluyendo HTML oculto y enlaces con destinos distintos. No enviar correos privados como fixtures.
 - Comprobar que solo se descargan cuerpos tras seleccionar y que cancelar el aviso de análisis no llama a nuestra API ni consume cuota.
 - Validar que desconectar la sesión de correo no ejecuta `GoogleSignIn.signOut`, `revokeAccess`, Firebase sign-out ni cierre de otras sesiones. La revocación global de Google podría afectar también permisos del acceso existente.
+- Probar en dispositivos reales la retirada desde los tres portales del proveedor y comprobar que el siguiente acceso requiere autorización o recibe denegación; no asumir revocación inmediata de tokens ya emitidos. Verificar acceso a la pantalla de retirada con la conexión experimental deshabilitada.
 - Preparar y verificar un AAB nuevo, firma y compatibilidad de 16 KiB únicamente después de resolver los puntos anteriores. No se ha generado ni subido una nueva versión con esta integración.
 
 ## Fuentes

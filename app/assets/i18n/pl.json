@@ -275,5 +275,7 @@
   "mailbox.next": "Następne wiadomości",
   "mailbox.reconnect": "Dostawca wymaga autoryzacji. Połącz konto ponownie.",
   "mailbox.tooLarge": "Ten oryginał przekracza limit 5 MiB.",
-  "mailbox.failed": "Nie udało się wykonać żądania do skrzynki pocztowej. Spróbuj ponownie lub połącz konto jeszcze raz."
+  "mailbox.failed": "Nie udało się wykonać żądania do skrzynki pocztowej. Spróbuj ponownie lub połącz konto jeszcze raz.",
+  "mailbox.permissions": "Cofnij dostęp do poczty",
+  "mailbox.withdrawNotice": "Otwórz dostawcę, wybierz konto i znajdź AI Scam Shield, aby usunąć dostęp. Potwierdź tam; otwarcie tej strony nie cofa uprawnień. Usunięcie wszystkich połączeń może też wpłynąć na logowanie do aplikacji. Zgodę przechowuje dostawca; nasz serwer nie przechowuje rejestru uprawnień ani tokenów poczty."
 }

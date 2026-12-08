@@ -275,5 +275,7 @@
   "mailbox.next": "Další zprávy",
   "mailbox.reconnect": "Poskytovatel vyžaduje autorizaci. Připojte účet znovu.",
   "mailbox.tooLarge": "Tento originál překračuje limit 5 MiB.",
-  "mailbox.failed": "Požadavek na poštovní schránku se nepodařilo dokončit. Zkuste to znovu nebo účet znovu připojte."
+  "mailbox.failed": "Požadavek na poštovní schránku se nepodařilo dokončit. Zkuste to znovu nebo účet znovu připojte.",
+  "mailbox.permissions": "Odvolat přístup k poště",
+  "mailbox.withdrawNotice": "Otevřete poskytovatele, vyberte účet a najděte AI Scam Shield pro odebrání přístupu. Potvrďte tam; otevření této stránky oprávnění neodvolá. Odebrání všech propojení může ovlivnit i přihlášení do aplikace. Souhlas uchovává poskytovatel; náš server neukládá registr oprávnění ani poštovní tokeny."
 }

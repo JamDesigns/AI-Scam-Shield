@@ -275,5 +275,7 @@
   "mailbox.next": "Mensagens seguintes",
   "mailbox.reconnect": "O fornecedor exige autorização. Volte a ligar a conta.",
   "mailbox.tooLarge": "Este original excede o limite de 5 MiB.",
-  "mailbox.failed": "Não foi possível concluir o pedido à caixa de correio. Tente novamente ou volte a estabelecer a ligação."
+  "mailbox.failed": "Não foi possível concluir o pedido à caixa de correio. Tente novamente ou volte a estabelecer a ligação.",
+  "mailbox.permissions": "Retirar o acesso ao correio",
+  "mailbox.withdrawNotice": "Abre o fornecedor, escolhe a conta e procura AI Scam Shield para retirar o acesso. Confirma aí; abrir esta página não revoga permissões. Eliminar todas as ligações também pode afetar o início de sessão na app. O fornecedor conserva o consentimento; não guardamos registos de permissões nem tokens de correio no servidor."
 }

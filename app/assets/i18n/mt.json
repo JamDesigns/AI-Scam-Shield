@@ -275,5 +275,7 @@
   "mailbox.next": "Il-messaġġi li jmiss",
   "mailbox.reconnect": "Il-fornitur jeħtieġ awtorizzazzjoni. Erġa’ qabbad il-kont.",
   "mailbox.tooLarge": "Dan l-oriġinal jaqbeż il-limitu ta’ 5 MiB.",
-  "mailbox.failed": "It-talba għall-kaxxa tal-posta ma setgħetx titlesta. Erġa’ pprova jew erġa’ qabbad il-kont."
+  "mailbox.failed": "It-talba għall-kaxxa tal-posta ma setgħetx titlesta. Erġa’ pprova jew erġa’ qabbad il-kont.",
+  "mailbox.permissions": "Irtira l-aċċess għall-email",
+  "mailbox.withdrawNotice": "Iftaħ il-fornitur, agħżel il-kont u sib AI Scam Shield biex tneħħi l-aċċess. Ikkonferma hemm; il-ftuħ ta’ din il-paġna ma jirrevokax permessi. It-tneħħija tal-konnessjonijiet kollha tista’ taffettwa wkoll id-dħul fl-app. Il-fornitur iżomm il-kunsens; is-server tagħna ma jżommx reġistru ta’ permessi jew tokens tal-email."
 }

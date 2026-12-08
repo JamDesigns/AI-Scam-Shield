@@ -275,5 +275,7 @@
   "mailbox.next": "Volgende berichten",
   "mailbox.reconnect": "De provider vereist toestemming. Verbind het account opnieuw.",
   "mailbox.tooLarge": "Dit origineel overschrijdt de limiet van 5 MiB.",
-  "mailbox.failed": "Het verzoek aan het postvak kon niet worden voltooid. Probeer het opnieuw of maak opnieuw verbinding."
+  "mailbox.failed": "Het verzoek aan het postvak kon niet worden voltooid. Probeer het opnieuw of maak opnieuw verbinding.",
+  "mailbox.permissions": "E-mailtoegang intrekken",
+  "mailbox.withdrawNotice": "Open je provider, kies het account en zoek AI Scam Shield om toegang in te trekken. Bevestig daar; deze pagina openen trekt geen rechten in. Alle verbindingen verwijderen kan ook het aanmelden bij de app beïnvloeden. De provider bewaart je toestemming; onze server bewaart geen toestemmingsregister of e-mailtokens."
 }

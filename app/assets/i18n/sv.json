@@ -275,5 +275,7 @@
   "mailbox.next": "Nästa meddelanden",
   "mailbox.reconnect": "Leverantören kräver behörighet. Anslut kontot igen.",
   "mailbox.tooLarge": "Det här originalet överskrider gränsen på 5 MiB.",
-  "mailbox.failed": "Begäran till brevlådan kunde inte slutföras. Försök igen eller anslut på nytt."
+  "mailbox.failed": "Begäran till brevlådan kunde inte slutföras. Försök igen eller anslut på nytt.",
+  "mailbox.permissions": "Återkalla e-poståtkomst",
+  "mailbox.withdrawNotice": "Öppna din leverantör, välj kontot och hitta AI Scam Shield för att ta bort åtkomsten. Bekräfta där; att öppna sidan återkallar inga behörigheter. Att ta bort alla anslutningar kan även påverka inloggningen i appen. Leverantören sparar samtycket; vår server sparar varken behörighetsregister eller e-posttoken."
 }

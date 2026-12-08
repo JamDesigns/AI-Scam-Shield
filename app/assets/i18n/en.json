@@ -275,5 +275,7 @@
   "mailbox.next": "Next messages",
   "mailbox.reconnect": "The provider requires authorization. Connect the account again.",
   "mailbox.tooLarge": "This original exceeds the 5 MiB limit.",
-  "mailbox.failed": "The mailbox request could not be completed. Try again or reconnect."
+  "mailbox.failed": "The mailbox request could not be completed. Try again or reconnect.",
+  "mailbox.permissions": "Withdraw email access",
+  "mailbox.withdrawNotice": "Open your provider, choose the account and find AI Scam Shield to remove access. Confirm there; opening this page does not revoke permissions. Removing all connections may also affect app sign-in. The provider holds your consent; we keep no permission registry or mailbox tokens on our server."
 }

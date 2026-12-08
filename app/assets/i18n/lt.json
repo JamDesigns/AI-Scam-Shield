@@ -275,5 +275,7 @@
   "mailbox.next": "Kiti laiškai",
   "mailbox.reconnect": "Paslaugų teikėjas reikalauja leidimo. Prijunkite paskyrą iš naujo.",
   "mailbox.tooLarge": "Šis originalas viršija 5 MiB ribą.",
-  "mailbox.failed": "Nepavyko užbaigti pašto dėžutės užklausos. Bandykite dar kartą arba prisijunkite iš naujo."
+  "mailbox.failed": "Nepavyko užbaigti pašto dėžutės užklausos. Bandykite dar kartą arba prisijunkite iš naujo.",
+  "mailbox.permissions": "Atšaukti prieigą prie pašto",
+  "mailbox.withdrawNotice": "Atverkite paslaugos teikėją, pasirinkite paskyrą ir raskite AI Scam Shield, kad pašalintumėte prieigą. Patvirtinkite ten; šio puslapio atvėrimas leidimų neatšaukia. Visų ryšių pašalinimas gali paveikti ir prisijungimą prie programėlės. Sutikimą saugo teikėjas; mūsų serveris nesaugo leidimų registro ar pašto prieigos žetonų."
 }
