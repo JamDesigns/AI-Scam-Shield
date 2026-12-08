@@ -16,7 +16,7 @@ Borrador técnico; no se ha enviado ninguna solicitud, aceptado acuerdos nuevos,
 ## Google
 
 - Cliente Android vinculado al paquete y certificado de firma de Google Play. No sustituir el certificado existente ni confundirlo con la clave de subida.
-- Gmail API habilitada en el proyecto autorizado. El proyecto Firebase existente es `scam-shield-mvp-e7cd5`; no se ha cambiado su configuración. Confirmar si el registro de correo debe usar ese proyecto o uno separado antes de tramitar consentimiento.
+- Gmail API debe habilitarse en el proyecto autorizado. El proyecto Firebase existente es `scam-shield-mvp-e7cd5`; no se ha cambiado su configuración. La revisión de consola del 8 de diciembre mostró el botón **Habilitar**, no una API ya habilitada.
 - Scope solicitado: `https://www.googleapis.com/auth/gmail.readonly`. No solicitar `mail.google.com`, `gmail.modify`, envío o borrado.
 - Justificación propuesta: detección antiphishing iniciada por el usuario sobre el original del mensaje; se necesitan cabeceras, cuerpo MIME/HTML y destinos reales de enlaces. Metadatos o texto compartido no bastan.
 - Declarar el acceso real al buzón, aunque la interfaz solo descargue el original seleccionado.
@@ -46,3 +46,37 @@ Borrador técnico; no se ha enviado ninguna solicitud, aceptado acuerdos nuevos,
 ## Cierre antes de publicar
 
 Documentar las respuestas y aprobaciones reales, completar políticas y declaración de seguridad de datos, probar cuentas sintéticas en Android real y generar un AAB nuevo con la firma actual. Mantener todos los flags de disponibilidad desactivados hasta entonces.
+
+## Revisión de consola y requisitos nuevos — 8 de diciembre de 2026
+
+Se revisó el proyecto con `joseangel.mosquera@gmail.com`, conservando las sesiones existentes:
+
+- Google Auth Platform mantiene **En producción**, usuarios externos. No se cambió al modo de pruebas.
+- Las tablas de scopes no sensibles, sensibles y restringidos están vacías. No se añadió `gmail.readonly` ni se concedió acceso real a correo.
+- La marca tiene el nombre AI Scam Shield y el contacto de asistencia existente, pero los campos de homepage, privacidad, términos y contacto del desarrollador están sin completar. Solo figura el dominio automático de Firebase como autorizado.
+- Habilitar la API requiere confirmar sus condiciones en el momento de la acción. No se ha pulsado **Habilitar**, aceptado condiciones nuevas ni cambiado facturación, Scaled Tier o cuotas.
+- El usuario confirmó que **no dispone de dominio propio**. La guía específica de verificación OAuth exige una propiedad de dominio mediante DNS; no se considera suficiente verificar únicamente el prefijo del proyecto de GitHub Pages mediante un archivo HTML. No se ha encontrado una excepción oficial que equipare el dominio automático Firebase a la verificación de la homepage.
+- El portal Microsoft Entra está preparado en el navegador integrado, pero requiere iniciar sesión. No se ha creado un registro, un tenant, un secreto ni una suscripción.
+
+Google publicó nuevas condiciones de Workspace: Standard es el nivel gratuito predeterminado; Scaled exige adhesión y facturación. Los cargos de Scaled empiezan el 1 de abril de 2027. El Workspace AI Tools Addendum entra en vigor el 1 de febrero de 2027. Nuestro flujo es determinista y el modelo no maneja las API, pero no se ha encontrado una excepción oficial que resuelva la clasificación contractual de esta arquitectura. No afirmar que toda inferencia requiere MCP ni que REST esté aprobado indefinidamente para este caso.
+
+Fuentes oficiales:
+
+- [Verificación de dominio OAuth](https://support.google.com/cloud/answer/13804266?hl=en).
+- [Requisitos de homepage](https://support.google.com/cloud/answer/13807376?hl=en).
+- [Niveles y cuotas de Workspace](https://developers.google.com/workspace/guides/quota-usage-tiers).
+- [Workspace AI Tools Addendum](https://workspace.google.com/terms/ai-tools/).
+- [Notas de versión de Gmail](https://developers.google.com/workspace/gmail/release-notes).
+
+## Consulta técnica preparada para Google — no enviada
+
+AI Scam Shield is an Android security-analysis app. A user explicitly authorizes read-only Gmail access, views a bounded metadata list, selects one message, and confirms a separate analysis. Deterministic application code downloads that selected original through Gmail REST. The model receives only bounded extracted evidence through our service; it cannot choose, invoke or access Gmail API operations. Mailbox tokens remain in the Android selector session and are not sent to our backend. Our existing OAuth/Firebase login also supports Premium account recovery.
+
+Please clarify:
+
+1. After 1 February 2027, may this user-driven architecture continue to use Gmail REST, or does the AI Tools Addendum classify it as an AI-powered agent or similar access tool requiring MCP/gwscli?
+2. If a separate OAuth client is required, how should an Android app preserve its existing package, signing identity and Firebase/Premium sign-in while isolating this permission?
+3. If MCP is required, what supported route preserves the full selected MIME original, given the documented RAW limitations for messages with attachments or non-body parts?
+4. Can this Android app satisfy OAuth homepage/domain verification using its project-owned Firebase Hosting domain or GitHub Pages project site? If so, which ownership evidence or exception process is accepted when the developer has no separately DNS-controlled domain?
+
+Esta consulta es un borrador para revisión y autorización del titular. No se ha enviado por correo ni mediante un formulario de soporte.
