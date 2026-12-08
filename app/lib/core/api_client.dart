@@ -100,6 +100,32 @@ class ApiClient {
     }
   }
 
+  /// Selected mailbox originals stay in memory; no temporary .eml is created.
+  /// This request carries only this API's device token, never a mailbox token.
+  Future<Map<String, dynamic>> postEmailBytes(
+    List<int> bytes, {
+    required String idempotencyKey,
+  }) async {
+    if (bytes.isEmpty || bytes.length > 5 * 1024 * 1024) {
+      throw ArgumentError('invalid_email_size');
+    }
+    const path = '/email-analysis';
+    try {
+      final request = http.MultipartRequest('POST', _u(path))
+        ..headers.addAll(_headers(idempotencyKey: idempotencyKey))
+        ..fields['outputLanguage'] = localeLanguageCode
+        ..files.add(http.MultipartFile.fromBytes('email', bytes,
+            filename: 'selected-message.eml',
+            contentType: MediaType('message', 'rfc822')));
+      final streamed = await _client.send(request).timeout(_timeout);
+      final response =
+          await http.Response.fromStream(streamed).timeout(_timeout);
+      return _response(response, path);
+    } on TimeoutException {
+      throw _timeoutException(path);
+    }
+  }
+
   Map<String, dynamic> _response(http.Response response, String path) {
     final body = _tryDecodeMap(response.body);
     if (response.statusCode >= 200 && response.statusCode < 300) {

@@ -1,5 +1,7 @@
 # Prueba aislada del original de UN mensaje en Gmail
 
+**Prueba histórica, no solución principal del producto.** Se conserva como evidencia técnica, pero el alcance acordado exige conectar Google, Microsoft y Yahoo desde Android con independencia de la aplicación lectora. El trabajo activo y sus requisitos externos están en [mailbox-android-readiness.md](../docs/mailbox-android-readiness.md). No se ha demostrado una lectura RAW real mediante este complemento.
+
 Este proyecto comprueba si un complemento de Gmail puede obtener el original del mensaje abierto usando únicamente el permiso contextual `gmail.addons.current.message.action`. No conecta con AI Scam Shield, no analiza el correo y no publica ni despliega nada por sí mismo.
 
 El manifest declara dos permisos no sensibles: `gmail.addons.execute` para ejecutar el complemento y `gmail.addons.current.message.action` para leer el mensaje abierto tras una acción explícita. No declara permisos `readonly`, `metadata`, de lectura del buzón, de identidad, de almacenamiento ni de red.

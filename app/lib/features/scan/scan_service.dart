@@ -80,6 +80,13 @@ class ScanService {
     return EmailAnalysisResult.fromJson(json);
   }
 
+  Future<EmailAnalysisResult> analyzeEmailBytes({
+    required List<int> bytes,
+    required String idempotencyKey,
+  }) async =>
+      EmailAnalysisResult.fromJson(
+          await _api.postEmailBytes(bytes, idempotencyKey: idempotencyKey));
+
   Future<VideoAnalysisResult> analyzeVideo({
     required String filePath,
     required String mimeType,

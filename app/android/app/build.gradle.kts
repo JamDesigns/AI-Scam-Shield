@@ -81,3 +81,10 @@ tasks.configureEach {
 flutter {
     source = "../.."
 }
+
+// Mailbox authorization is separate from Premium/Firebase sign-in.
+dependencies {
+    // Match the existing google_sign_in_android dependency; don't upgrade Premium.
+    implementation("com.google.android.gms:play-services-auth:21.5.1")
+    implementation("net.openid:appauth:0.11.1")
+}

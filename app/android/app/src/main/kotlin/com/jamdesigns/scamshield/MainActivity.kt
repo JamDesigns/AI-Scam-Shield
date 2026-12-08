@@ -24,9 +24,11 @@ class MainActivity : FlutterFragmentActivity() {
     private var emailPickerResult: MethodChannel.Result? = null
     private var initialSharedIntent: Intent? = null
     private var shareChannel: MethodChannel? = null
+    private var mailboxAuthorization: MailboxAuthorization? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        mailboxAuthorization = MailboxAuthorization(this, flutterEngine.dartExecutor.binaryMessenger)
         // Clear only abandoned imported emails after process death. Never touch
         // preferences, sessions, databases or an active recent import.
         mediaIo.execute {
@@ -143,6 +145,7 @@ class MainActivity : FlutterFragmentActivity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (mailboxAuthorization?.onActivityResult(requestCode, resultCode, data) == true) return
         if (requestCode != emailPickerRequest) return
         val result = emailPickerResult ?: return
         emailPickerResult = null
@@ -160,6 +163,12 @@ class MainActivity : FlutterFragmentActivity() {
 
     private fun isShareIntent(intent: Intent): Boolean =
         intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE
+
+    override fun onDestroy() {
+        mailboxAuthorization?.dispose()
+        mailboxAuthorization = null
+        super.onDestroy()
+    }
 
     private fun clearDeliveredIntent(delivered: Intent) {
         if (intent === delivered) {

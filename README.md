@@ -42,6 +42,7 @@ The stores distribute the mobile clients. The API and DB are deployed separately
 - **Premium:** analyses always use AI, with no commercial weekly quota. Technical and availability limits still apply.
 - Videos up to 180 seconds inclusive and 100 MiB.
 - Original `.eml` email imports up to 5 MiB, selected or shared on Android with confirmation before upload. Partial analysis inspects bounded headers/body/HTML/link evidence; attachment contents and sender authenticity are not verified. See [release 12 scope, privacy and acceptance gates](docs/email-release-12.md).
+- Experimental direct Google/Microsoft mailbox connections are hidden by default. Tokens stay in the selector session; only a selected original is sent for analysis after a separate confirmation. Provider registration, reviews, device acceptance and Yahoo access remain pending: [readiness](docs/mailbox-android-readiness.md), [registration draft](docs/mailbox-provider-registration-draft.md).
 - History and statistics for today, the week, the last 30 days and the current year, with inconclusive results shown separately.
 - Interface and legal documentation in the 24 official EU languages plus Catalan; British English.
 

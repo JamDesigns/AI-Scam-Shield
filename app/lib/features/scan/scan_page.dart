@@ -40,6 +40,8 @@ import 'email_analysis.dart';
 import 'scan_access_policy.dart';
 import 'video_constraints.dart';
 import 'weekly_reset_hint.dart';
+import '../mailbox/mailbox_page.dart';
+import '../mailbox/mailbox_authorization.dart';
 
 class ScanPage extends StatefulWidget {
   const ScanPage({super.key});
@@ -632,6 +634,67 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
     }
     await _enqueueSharedInput(picked);
     unawaited(_drainSharedInputs());
+  }
+
+  Future<void> _openMailbox() async {
+    if (_isBusy || !_canAnalyzeMedia || !MailboxConfig.enabled) return;
+    setState(() => _emailPickerLoading = true);
+    SelectedMailboxEmail? selected;
+    try {
+      selected = await Navigator.of(context).push<SelectedMailboxEmail>(
+          MaterialPageRoute(builder: (_) => const MailboxPage()));
+    } finally {
+      if (mounted) setState(() => _emailPickerLoading = false);
+    }
+    if (!mounted || selected == null) return;
+    if (!MailboxConfig.isReady(selected.provider) || !_canAnalyzeMedia) return;
+    setState(() => _emailScanLoading = true);
+    String? signature;
+    try {
+      final bytes = selected.bytes;
+      if (bytes.isEmpty || bytes.length > EmailAnalysisResult.maxBytes) {
+        throw PlatformException(code: 'invalid_email');
+      }
+      // Reading the selected original does not authorize an API/AI upload.
+      final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (_) => EmailUploadDialog(
+              fileName: 'selected-message.eml', size: bytes.length));
+      if (confirmed != true || !mounted) return;
+      setState(() {
+        _lastResult = null;
+        _mediaAnalysisResult = null;
+        _videoAnalysisResult = null;
+        _emailAnalysisResult = null;
+        _errorKey = null;
+        _errorMessage = null;
+        _noticeKey = null;
+      });
+      _syncRequestLanguage();
+      signature = AnalysisRequestKeys.emailBytesSignature(
+          bytes, _api.localeLanguageCode);
+      final result = await _scanService.analyzeEmailBytes(
+          bytes: bytes,
+          idempotencyKey: await _requestKeys.forSignature(signature));
+      await _requestKeys.complete(signature);
+      if (!mounted) return;
+      setState(() => _emailAnalysisResult = result);
+      _revealCompletedResult();
+      await _refreshAiQuota();
+    } catch (error) {
+      await _finishRequestAfterError(signature, error);
+      if (mounted) {
+        setState(() {
+          _errorKey =
+              apiErrorKey(error, fallback: 'errors.emailProcessingFailed');
+          _errorMessage = null;
+        });
+      }
+      if (signature != null) await _refreshAiQuota();
+    } finally {
+      if (mounted) setState(() => _emailScanLoading = false);
+      // No mailbox access token or original is persisted in scan state/history.
+    }
   }
 
   Future<void> _applyEmailAndScan(SharedInput input) async {
@@ -1556,6 +1619,15 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
                   : const Icon(Icons.email_outlined),
               label: Text(t.t('email.title')),
             ),
+            if (MailboxConfig.enabled) ...[
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                key: const Key('mailbox-connect'),
+                onPressed: (_isBusy || !_canAnalyzeMedia) ? null : _openMailbox,
+                icon: const Icon(Icons.mail_outline),
+                label: Text(t.t('mailbox.open')),
+              ),
+            ],
             if (_subscriptionPending)
               Padding(
                 padding: const EdgeInsetsDirectional.only(top: 6),
