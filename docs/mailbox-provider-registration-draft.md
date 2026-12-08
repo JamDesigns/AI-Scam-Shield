@@ -44,11 +44,13 @@ Borrador y registro de preparación. Con autorización expresa del titular se ha
 - Cliente experimental preparado: OAuth público PKCE, `openid email mail-r`, consulta del perfil oficial y lectura IMAP XOAUTH2 de INBOX en Android. Sin cliente secreto, contraseñas, SMTP, IDLE, refresh solicitado ni registro persistente de permisos. Límites y estado real en `mailbox-android-readiness.md`.
 - Pendientes: registro aprobado, condiciones de tratamiento y prueba real. La ruta Yahoo→IA sigue deshabilitada; la implementación no equivale a aprobación comercial.
 
-### Solicitud de acceso Yahoo preparada — no enviada
+### Solicitud de acceso Yahoo — enviada, pendiente de revisión
 
 Avance del registro (8 de diciembre de 2026): el titular inició sesión con su cuenta Yahoo y autorizó expresamente crear la aplicación aceptando las condiciones de Yahoo Developer API. Yahoo mostró el registro **AI Scam Shield**, App ID `0cso8w0e`, cliente **Public Client**, OpenID Connect + **Email**, sin Profile, y retorno `com.jamdesigns.scamshield.mailbox:/yahoo/oauth2redirect`. No se solicitó ni almacenó un secreto de cliente. Esto registra la aplicación; **no** aprueba `mail-r` ni el tratamiento de correo con API/IA.
 
-El formulario comercial está rellenado y vinculado a ese App ID. Contacto de revisión: `aiscamshield@gmail.com`; cuenta administradora: la cuenta Yahoo indicada por el titular. El titular confirmó que no dispone de acuerdo comercial ni auditoría externa. En cumplimiento normativo se ha preparado **Other**, explicando que la integración sigue deshabilitada y que no se acredita una evaluación jurídica/de seguridad específica ya completada. Se declara expresamente el tratamiento propuesto mediante backend en Render y Google Gemini y se pide aclaración de elegibilidad. **Pendiente CAPTCHA y envío; no hay confirmación de recepción ni aprobación.**
+El formulario comercial está vinculado a ese App ID. Contacto de revisión: `aiscamshield@gmail.com`; cuenta administradora: la cuenta Yahoo indicada por el titular. El titular confirmó que no dispone de acuerdo comercial ni auditoría externa. En cumplimiento normativo se indicó **Other**, explicando que la integración sigue deshabilitada y que no se acredita una evaluación jurídica/de seguridad específica ya completada. Se declara expresamente el tratamiento propuesto mediante backend en Render y Google Gemini y se pide aclaración de elegibilidad.
+
+El 8 de diciembre de 2026 el titular completó manualmente el CAPTCHA y devolvió el control. Se envió una única solicitud mediante **Submit**. Yahoo mostró **Your request has been submitted!** en la confirmación del formulario oficial. La solicitud está recibida para revisión; **esto no es aprobación de `mail-r`, de condiciones comerciales ni del procesamiento API/IA**. La pantalla no mostró número de expediente ni plazo de respuesta. No se envió un correo adicional ni se habilitó la integración.
 
 Contacto de soporte y notificaciones: **aiscamshield@gmail.com**, según instrucción del titular. No usar su buzón personal como cuenta compartida de los usuarios.
 
