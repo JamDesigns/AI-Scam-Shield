@@ -46,6 +46,10 @@ Borrador y registro de preparación. Con autorización expresa del titular se ha
 
 ### Solicitud de acceso Yahoo preparada — no enviada
 
+Avance del registro (8 de diciembre de 2026): el titular inició sesión con su cuenta Yahoo y autorizó expresamente crear la aplicación aceptando las condiciones de Yahoo Developer API. Yahoo mostró el registro **AI Scam Shield**, App ID `0cso8w0e`, cliente **Public Client**, OpenID Connect + **Email**, sin Profile, y retorno `com.jamdesigns.scamshield.mailbox:/yahoo/oauth2redirect`. No se solicitó ni almacenó un secreto de cliente. Esto registra la aplicación; **no** aprueba `mail-r` ni el tratamiento de correo con API/IA.
+
+El formulario comercial está rellenado y vinculado a ese App ID. Contacto de revisión: `aiscamshield@gmail.com`; cuenta administradora: la cuenta Yahoo indicada por el titular. El titular confirmó que no dispone de acuerdo comercial ni auditoría externa. En cumplimiento normativo se ha preparado **Other**, explicando que la integración sigue deshabilitada y que no se acredita una evaluación jurídica/de seguridad específica ya completada. Se declara expresamente el tratamiento propuesto mediante backend en Render y Google Gemini y se pide aclaración de elegibilidad. **Pendiente CAPTCHA y envío; no hay confirmación de recepción ni aprobación.**
+
 Contacto de soporte y notificaciones: **aiscamshield@gmail.com**, según instrucción del titular. No usar su buzón personal como cuenta compartida de los usuarios.
 
 Application: AI Scam Shield, Android package `com.jamdesigns.scamshield`, developer Jam Designs. Public website and legal documents: `https://jamdesigns.github.io/AI-Scam-Shield/`. Contact: `aiscamshield@gmail.com`.
