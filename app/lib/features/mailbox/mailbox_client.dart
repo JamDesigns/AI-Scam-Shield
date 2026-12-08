@@ -155,13 +155,28 @@ class MailboxClient {
       final data = await _json(Uri.https('gmail.googleapis.com',
           '/gmail/v1/users/me/messages/$id', {'format': 'raw'}));
       final raw = data['raw'];
-      if (raw is! String ||
-          raw.isEmpty ||
-          !RegExp(r'^[A-Za-z0-9_-]+={0,2}$').hasMatch(raw)) {
+      if (raw is! String || raw.isEmpty) {
         throw const MailboxException('invalid_original');
       }
       if (raw.length > ((maxOriginalBytes + 2) ~/ 3) * 4) {
         throw const MailboxException('original_too_large');
+      }
+      // Some Dart runtimes recurse for a repeated regular-expression group.
+      // Validate large originals in a bounded linear pass, without regex stacks.
+      var padding = 0;
+      for (final char in raw.codeUnits) {
+        if (char == 61) {
+          if (++padding > 2) {
+            throw const MailboxException('invalid_original');
+          }
+        } else if (padding != 0 ||
+            !((char >= 65 && char <= 90) ||
+                (char >= 97 && char <= 122) ||
+                (char >= 48 && char <= 57) ||
+                char == 45 ||
+                char == 95)) {
+          throw const MailboxException('invalid_original');
+        }
       }
       try {
         final bytes = base64Url.decode(base64Url.normalize(raw));

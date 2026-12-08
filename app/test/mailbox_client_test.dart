@@ -89,7 +89,15 @@ void main() {
   });
 
   test('malformed Gmail raw and oversized original are rejected', () async {
-    for (final raw in ['', '<html>visible text only</html>', 'ab+/', 'a']) {
+    for (final raw in [
+      '',
+      '<html>visible text only</html>',
+      'ab+/',
+      'a',
+      'YQ===',
+      'Y=Q=',
+      '=YQ'
+    ]) {
       final mailbox = client(MailboxProvider.gmail,
           (_) async => http.Response(jsonEncode({'raw': raw}), 200));
       await expectLater(
@@ -102,6 +110,19 @@ void main() {
             jsonEncode({'raw': base64Url.encode(original)}), 200));
     await expectLater(
         mailbox.fetchOriginal('a1'), throwsA(isA<MailboxException>()));
+  });
+
+  test('a Gmail original at the size limit validates without regex recursion',
+      () async {
+    final original = Uint8List(MailboxClient.maxOriginalBytes);
+    original[original.length - 1] = 255;
+    final mailbox = client(
+        MailboxProvider.gmail,
+        (_) async => http.Response(
+            jsonEncode({'raw': base64Url.encode(original)}), 200));
+    final bytes = await mailbox.fetchOriginal('a1');
+    expect(bytes.length, original.length);
+    expect(bytes.last, 255);
   });
 
   test('Microsoft lists only envelope fields and gets MIME only when selected',
