@@ -29,7 +29,11 @@ El selector lista páginas de metadatos de diez mensajes y obtiene el original �
 
 Leer el original en el dispositivo y analizarlo son acciones diferentes. Después de seleccionarlo, ScanPage presenta el aviso existente de envío a nuestra API/IA. Solo al confirmar se envían los bytes, con nombre genérico y la autenticación de la API. No se crea un archivo .eml temporal. La identidad de reintento coincide con la de una importación del mismo original para evitar duplicar consumo tras una respuesta incierta.
 
-Yahoo no tiene cliente ni ruta de envío habilitados. Requiere aprobación de acceso comercial `mail-r` y resolver contractualmente las restricciones de transferencia a terceros antes de utilizar un proveedor de IA externo. No se sustituye el original por un reenvío o texto visible para eludir esta condición.
+Yahoo tiene cliente experimental Android: OAuth de cliente público con PKCE S256 y `openid email mail-r`, perfil oficial HTTPS para identificar el buzón y transporte IMAP TLS a `imap.mail.yahoo.com:993` con XOAUTH2. No solicita contraseñas ni secretos de cliente. `openid/email` se utilizan para identificar la cuenta autorizada; no habilitan por sí mismos lectura del correo.
+
+El transporte usa JavaMail para Android 1.6.8, sin bibliotecas nativas nuevas. Abre INBOX en modo READ_ONLY, lista diez mensajes por página y descarga exclusivamente el MIME del UID seleccionado con PEEK y lectura parcial. UIDVALIDITY evita descargar un mensaje distinto si el buzón se recrea. Conserva los octetos originales, limita a 5 MiB, cierra conexiones al terminar cada operación y no usa SMTP, IDLE ni acceso automático en segundo plano. Los mensajes cuyo tamaño anunciado supera el límite aparecen sin detalles de cabecera y no se descargan. Esta primera implementación de Yahoo cubre la bandeja de entrada; aún no incluye selector de carpetas Spam, Papelera, Enviados u otras.
+
+Yahoo permanece deshabilitado. Requiere aprobación comercial de `mail-r`, aceptar su cliente público/URI, resolver las condiciones de tratamiento en API/IA y completar pruebas reales. No se sustituye el original por un reenvío o texto visible para eludir esas condiciones. La ruta de análisis no se ofrece sin ambos indicadores de aprobación; no se ha enviado ninguna solicitud externa ni accedido a un buzón real.
 
 ## Activación y configuración
 
@@ -39,8 +43,13 @@ Todos estos valores son parámetros nuevos de compilación y están desactivados
 - `MAILBOX_GOOGLE_READY`: habilita Google solamente después de validar configuración, autorización y tratamiento de datos.
 - `MAILBOX_MICROSOFT_READY`: habilita Microsoft después de validar registro y retorno OAuth.
 - `MAILBOX_MICROSOFT_CLIENT_ID`: identificador público UUID del registro de aplicación. Nunca un secreto.
+- `MAILBOX_YAHOO_CLIENT_ID`: identificador público del registro autorizado por Yahoo; no un secreto.
+- `MAILBOX_YAHOO_READY`: acceso comercial, registro y retorno OAuth validados.
+- `MAILBOX_YAHOO_PROCESSING_APPROVED`: tratamiento previsto con API/IA autorizado. Es independiente del permiso de acceso; ambos son necesarios.
 
 La URI nativa de retorno de Microsoft es `com.jamdesigns.scamshield.mailbox:/oauth2redirect`. El registro debe admitir las cuentas personales y organizativas acordadas. Algunas organizaciones pueden exigir consentimiento de su administrador.
+
+La URI propuesta para Yahoo es `com.jamdesigns.scamshield.mailbox:/yahoo/oauth2redirect`. Debe constar exactamente en el registro aprobado; no se ha comprobado todavía con credenciales reales. La pantalla de retirada de permisos incluye el enlace a seguridad de la cuenta Yahoo y no registra el resultado.
 
 No se han modificado los archivos de firma, las credenciales de despliegue, Firebase o la identidad Premium. Se mantiene la versión de Google Play Services Auth ya utilizada por el plugin existente (21.5.1); AppAuth Android 0.11.1 es una nueva dependencia Java/Kotlin. No se añade una biblioteca nativa .so de OAuth.
 
@@ -50,9 +59,11 @@ No se han modificado los archivos de firma, las credenciales de despliegue, Fire
 2. Microsoft: registrar el cliente público, su URI exacta y los tipos de cuenta; validar `Mail.Read` delegado. No sustituirlo por `Mail.ReadBasic`, que no permite el cuerpo y adjuntos necesarios.
 3. Yahoo: solicitar acceso comercial de correo, validar el cliente público PKCE con `mail-r` y obtener autorización para el tratamiento de datos previsto. No incluir un secreto de cliente en el APK.
 4. Proveedor de IA: verificar proyecto, modalidad, uso de datos y retención reales. No se ha comprobado el estado de facturación de producción ni se ha contratado un nuevo plan. El consentimiento del usuario no anula las políticas de los proveedores.
-5. Localización y privacidad: las 19 claves nuevas están incluidas en los 25 idiomas; revisar el nuevo flujo en pantalla y actualizar las políticas y la declaración de seguridad de datos para el acceso al buzón antes de distribuirlo.
+5. Localización y privacidad: las claves del nuevo flujo están incluidas en los 25 idiomas; revisar el nuevo flujo en pantalla y actualizar las políticas y la declaración de seguridad de datos para el acceso al buzón antes de distribuirlo.
 
 ## Aceptación imprescindible
+
+Validación local de la incorporación de Yahoo (8 de diciembre de 2026): 34 pruebas Flutter de correo correctas; tres pruebas JVM correctas para conservación de octetos hasta 5 MiB, rechazo de flujo excesivo/vacío y cancelación antes de leer; compilación Kotlin debug correcta; analizador Dart sin incidencias. Son pruebas locales/simuladas y no acreditan el funcionamiento con una cuenta Yahoo ni el retorno OAuth en un teléfono. No se ha generado un AAB ni publicado esta integración.
 
 - Compilar Kotlin, analizar Dart y ejecutar las pruebas de cliente, OAuth simulado, paginación, límites y subida con confirmación.
 - En Android real, elegir una cuenta distinta de Premium sin cambiar compras, sesión, historial o datos existentes.

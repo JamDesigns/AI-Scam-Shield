@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "See originaal ületab 5 MiB piirangu.",
   "mailbox.failed": "Postkasti päringut ei saanud lõpule viia. Proovi uuesti või ühenda konto uuesti.",
   "mailbox.permissions": "Tühista juurdepääs e-postile",
-  "mailbox.withdrawNotice": "Ava teenusepakkuja, vali konto ja otsi AI Scam Shield, et juurdepääs eemaldada. Kinnita seal; selle lehe avamine õigusi ei tühista. Kõigi ühenduste eemaldamine võib mõjutada ka rakendusse sisselogimist. Nõusolekut hoiab teenusepakkuja; meie server ei säilita õiguste registrit ega e-posti pääsutõendeid."
+  "mailbox.withdrawNotice": "Ava teenusepakkuja, vali konto ja otsi AI Scam Shield, et juurdepääs eemaldada. Kinnita seal; selle lehe avamine õigusi ei tühista. Kõigi ühenduste eemaldamine võib mõjutada ka rakendusse sisselogimist. Nõusolekut hoiab teenusepakkuja; meie server ei säilita õiguste registrit ega e-posti pääsutõendeid.",
+  "mailbox.chooseInbox": "Vali kiri Yahoo postkastist. Sinu kirju ei muudeta."
 }

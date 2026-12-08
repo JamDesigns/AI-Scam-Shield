@@ -9,3 +9,9 @@
 -dontwarn com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 -dontwarn com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions$Builder
 -dontwarn com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+
+# JavaMail loads its IMAPS provider by its resource-declared class name.
+# Preserve only that TLS store and the constructor used by Session.getStore.
+-keep class com.sun.mail.imap.IMAPSSLStore {
+    public <init>(javax.mail.Session, javax.mail.URLName);
+}

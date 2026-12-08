@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Šis oriģināls pārsniedz 5 MiB ierobežojumu.",
   "mailbox.failed": "Neizdevās pabeigt pastkastes pieprasījumu. Mēģiniet vēlreiz vai izveidojiet savienojumu no jauna.",
   "mailbox.permissions": "Atsaukt piekļuvi e-pastam",
-  "mailbox.withdrawNotice": "Atver pakalpojuma sniedzēju, izvēlies kontu un atrodi AI Scam Shield, lai noņemtu piekļuvi. Apstiprini tur; šīs lapas atvēršana neatceļ atļaujas. Visu savienojumu noņemšana var ietekmēt arī pieteikšanos lietotnē. Piekrišanu glabā pakalpojuma sniedzējs; mūsu serveris neglabā atļauju reģistru vai e-pasta piekļuves pilnvaras."
+  "mailbox.withdrawNotice": "Atver pakalpojuma sniedzēju, izvēlies kontu un atrodi AI Scam Shield, lai noņemtu piekļuvi. Apstiprini tur; šīs lapas atvēršana neatceļ atļaujas. Visu savienojumu noņemšana var ietekmēt arī pieteikšanos lietotnē. Piekrišanu glabā pakalpojuma sniedzējs; mūsu serveris neglabā atļauju reģistru vai e-pasta piekļuves pilnvaras.",
+  "mailbox.chooseInbox": "Izvēlies ziņojumu no Yahoo iesūtnes. Tavi ziņojumi netiek mainīti."
 }

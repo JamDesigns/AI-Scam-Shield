@@ -87,4 +87,7 @@ dependencies {
     // Match the existing google_sign_in_android dependency; don't upgrade Premium.
     implementation("com.google.android.gms:play-services-auth:21.5.1")
     implementation("net.openid:appauth:0.11.1")
+    implementation("com.sun.mail:android-mail:1.6.8")
+    implementation("com.sun.mail:android-activation:1.6.8")
+    testImplementation("junit:junit:4.13.2")
 }

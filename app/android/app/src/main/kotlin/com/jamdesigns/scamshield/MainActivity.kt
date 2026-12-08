@@ -25,10 +25,12 @@ class MainActivity : FlutterFragmentActivity() {
     private var initialSharedIntent: Intent? = null
     private var shareChannel: MethodChannel? = null
     private var mailboxAuthorization: MailboxAuthorization? = null
+    private var yahooMailbox: YahooMailbox? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         mailboxAuthorization = MailboxAuthorization(this, flutterEngine.dartExecutor.binaryMessenger)
+        yahooMailbox = YahooMailbox(this, flutterEngine.dartExecutor.binaryMessenger)
         // Clear only abandoned imported emails after process death. Never touch
         // preferences, sessions, databases or an active recent import.
         mediaIo.execute {
@@ -165,6 +167,8 @@ class MainActivity : FlutterFragmentActivity() {
         intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE
 
     override fun onDestroy() {
+        yahooMailbox?.dispose()
+        yahooMailbox = null
         mailboxAuthorization?.dispose()
         mailboxAuthorization = null
         super.onDestroy()

@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Questo originale supera il limite di 5 MiB.",
   "mailbox.failed": "Impossibile completare la richiesta alla casella e-mail. Riprova o ricollega l’account.",
   "mailbox.permissions": "Revocare l’accesso alla posta",
-  "mailbox.withdrawNotice": "Apri il provider, scegli l’account e cerca AI Scam Shield per revocare l’accesso. Conferma sul suo sito: aprire questa pagina non revoca permessi. Rimuovere tutte le connessioni può influire anche sull’accesso all’app. Il provider conserva il consenso; il nostro server non conserva registri dei permessi né token della posta."
+  "mailbox.withdrawNotice": "Apri il provider, scegli l’account e cerca AI Scam Shield per revocare l’accesso. Conferma sul suo sito: aprire questa pagina non revoca permessi. Rimuovere tutte le connessioni può influire anche sull’accesso all’app. Il provider conserva il consenso; il nostro server non conserva registri dei permessi né token della posta.",
+  "mailbox.chooseInbox": "Scegli un messaggio dalla posta in arrivo Yahoo. I messaggi non vengono modificati."
 }

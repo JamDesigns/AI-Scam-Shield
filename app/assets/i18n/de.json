@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Dieses Original überschreitet die Grenze von 5 MiB.",
   "mailbox.failed": "Die Postfachanfrage konnte nicht abgeschlossen werden. Versuche es erneut oder verbinde das Konto neu.",
   "mailbox.permissions": "E-Mail-Zugriff entziehen",
-  "mailbox.withdrawNotice": "Öffne deinen Anbieter, wähle das Konto und suche AI Scam Shield, um den Zugriff zu entziehen. Bestätige dort; das Öffnen dieser Seite widerruft keine Berechtigung. Alle Verbindungen zu entfernen kann auch die App-Anmeldung betreffen. Der Anbieter verwaltet die Einwilligung; unser Server speichert weder Berechtigungsregister noch E-Mail-Tokens."
+  "mailbox.withdrawNotice": "Öffne deinen Anbieter, wähle das Konto und suche AI Scam Shield, um den Zugriff zu entziehen. Bestätige dort; das Öffnen dieser Seite widerruft keine Berechtigung. Alle Verbindungen zu entfernen kann auch die App-Anmeldung betreffen. Der Anbieter verwaltet die Einwilligung; unser Server speichert weder Berechtigungsregister noch E-Mail-Tokens.",
+  "mailbox.chooseInbox": "Wähle eine Nachricht aus dem Yahoo-Posteingang. Deine Nachrichten werden nicht verändert."
 }

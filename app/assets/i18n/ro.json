@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Acest original depășește limita de 5 MiB.",
   "mailbox.failed": "Solicitarea către căsuța poștală nu a putut fi finalizată. Încearcă din nou sau reconectează contul.",
   "mailbox.permissions": "Revocă accesul la e-mail",
-  "mailbox.withdrawNotice": "Deschide furnizorul, alege contul și caută AI Scam Shield pentru a elimina accesul. Confirmă acolo; deschiderea acestei pagini nu revocă permisiunile. Eliminarea tuturor conexiunilor poate afecta și autentificarea în aplicație. Furnizorul păstrează consimțământul; serverul nostru nu păstrează un registru al permisiunilor sau tokenuri de e-mail."
+  "mailbox.withdrawNotice": "Deschide furnizorul, alege contul și caută AI Scam Shield pentru a elimina accesul. Confirmă acolo; deschiderea acestei pagini nu revocă permisiunile. Eliminarea tuturor conexiunilor poate afecta și autentificarea în aplicație. Furnizorul păstrează consimțământul; serverul nostru nu păstrează un registru al permisiunilor sau tokenuri de e-mail.",
+  "mailbox.chooseInbox": "Alege un mesaj din inboxul Yahoo. Mesajele tale nu sunt modificate."
 }

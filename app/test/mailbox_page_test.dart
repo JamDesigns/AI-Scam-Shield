@@ -14,7 +14,8 @@ class _Authorization extends MailboxAuthorization {
   int calls = 0;
   @override
   Future<String> authorize(MailboxProvider provider,
-      {String microsoftClientId = MailboxConfig.microsoftClientId}) async {
+      {String microsoftClientId = MailboxConfig.microsoftClientId,
+      String yahooClientId = MailboxConfig.yahooClientId}) async {
     calls++;
     return 'private-token';
   }
@@ -49,7 +50,7 @@ void main() {
     expect(authorization.calls, 0);
     expect(network, 0);
     expect(find.text('Pendiente de configuración y aprobación del proveedor'),
-        findsNWidgets(2));
+        findsNWidgets(3));
   });
 
   testWidgets('canceling the broad read-permission explanation grants nothing',
@@ -199,5 +200,25 @@ void main() {
     expect(find.text('Gmail / Google Workspace'), findsOneWidget);
     expect(authorization.calls, 1);
     expect(requests, 2);
+  });
+
+  testWidgets('Yahoo requires both access and processing approval',
+      (tester) async {
+    final authorization = _Authorization();
+    for (final approved in [false, true]) {
+      await pumpPage(
+          tester,
+          MailboxPage(
+              key: ValueKey(approved),
+              enabled: true,
+              yahooReady: !approved,
+              yahooProcessingApproved: approved,
+              yahooClientId: 'public-yahoo-client',
+              authorization: authorization));
+      await tester.tap(find.text('Yahoo Mail'));
+      await tester.pumpAndSettle();
+      expect(authorization.calls, 0);
+      expect(find.text('Conectar un buzón'), findsNothing);
+    }
   });
 }

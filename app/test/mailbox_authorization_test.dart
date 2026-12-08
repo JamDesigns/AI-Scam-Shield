@@ -57,4 +57,24 @@ void main() {
         throwsA(isA<MailboxException>().having((e) => e.toString(),
             'safe error', 'mailbox_authorization_failed')));
   });
+
+  test('Yahoo requires its own client registration and uses no secret',
+      () async {
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(MailboxAuthorization.channel,
+        (call) async {
+      calls.add(call);
+      return {'accessToken': 'yahoo-session-token'};
+    });
+    await expectLater(MailboxAuthorization().authorize(MailboxProvider.yahoo),
+        throwsA(isA<MailboxException>()));
+    expect(calls, isEmpty);
+    expect(
+        await MailboxAuthorization().authorize(MailboxProvider.yahoo,
+            yahooClientId: 'public-yahoo-client-id'),
+        'yahoo-session-token');
+    expect(calls.single.method, 'authorizeYahoo');
+    expect(calls.single.arguments, {'clientId': 'public-yahoo-client-id'});
+    expect(MailboxConfig.isReady(MailboxProvider.yahoo), isFalse);
+  });
 }

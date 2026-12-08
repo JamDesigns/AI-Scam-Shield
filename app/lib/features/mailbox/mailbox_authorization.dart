@@ -10,12 +10,25 @@ abstract final class MailboxConfig {
   static const microsoftReady = bool.fromEnvironment('MAILBOX_MICROSOFT_READY');
   static const microsoftClientId =
       String.fromEnvironment('MAILBOX_MICROSOFT_CLIENT_ID');
+  static const yahooReady = bool.fromEnvironment('MAILBOX_YAHOO_READY');
+  static const yahooProcessingApproved =
+      bool.fromEnvironment('MAILBOX_YAHOO_PROCESSING_APPROVED');
+  static const yahooClientId =
+      String.fromEnvironment('MAILBOX_YAHOO_CLIENT_ID');
+
+  static bool validYahooClientId(String value) =>
+      RegExp(r'^[A-Za-z0-9._~-]{8,2048}$').hasMatch(value);
 
   static bool isReady(MailboxProvider provider) =>
       enabled &&
-      (provider == MailboxProvider.gmail
-          ? googleReady
-          : microsoftReady && validMicrosoftClientId(microsoftClientId));
+      switch (provider) {
+        MailboxProvider.gmail => googleReady,
+        MailboxProvider.microsoft =>
+          microsoftReady && validMicrosoftClientId(microsoftClientId),
+        MailboxProvider.yahoo => yahooReady &&
+            yahooProcessingApproved &&
+            validYahooClientId(yahooClientId),
+      };
 
   static bool validMicrosoftClientId(String value) => RegExp(
           r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
@@ -27,19 +40,28 @@ class MailboxAuthorization {
       MethodChannel('com.jamdesigns.scamshield/mailbox_authorization');
 
   Future<String> authorize(MailboxProvider provider,
-      {String microsoftClientId = MailboxConfig.microsoftClientId}) async {
+      {String microsoftClientId = MailboxConfig.microsoftClientId,
+      String yahooClientId = MailboxConfig.yahooClientId}) async {
     if (provider == MailboxProvider.microsoft &&
         !MailboxConfig.validMicrosoftClientId(microsoftClientId)) {
       throw const MailboxException('mailbox_not_configured');
     }
+    if (provider == MailboxProvider.yahoo &&
+        !MailboxConfig.validYahooClientId(yahooClientId)) {
+      throw const MailboxException('mailbox_not_configured');
+    }
     try {
       final result = await channel.invokeMapMethod<String, dynamic>(
-        provider == MailboxProvider.gmail
-            ? 'authorizeGoogle'
-            : 'authorizeMicrosoft',
-        provider == MailboxProvider.microsoft
-            ? {'clientId': microsoftClientId}
-            : null,
+        switch (provider) {
+          MailboxProvider.gmail => 'authorizeGoogle',
+          MailboxProvider.microsoft => 'authorizeMicrosoft',
+          MailboxProvider.yahoo => 'authorizeYahoo',
+        },
+        switch (provider) {
+          MailboxProvider.gmail => null,
+          MailboxProvider.microsoft => {'clientId': microsoftClientId},
+          MailboxProvider.yahoo => {'clientId': yahooClientId},
+        },
       );
       final token = result?['accessToken'];
       if (token is! String ||

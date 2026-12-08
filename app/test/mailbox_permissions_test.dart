@@ -33,10 +33,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Microsoft 365 / Entra'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Yahoo Mail'));
+    await tester.pumpAndSettle();
     expect(opened.map((uri) => uri.toString()), [
       'https://myaccount.google.com/connections',
       'https://account.live.com/consent/Manage',
       'https://myapps.microsoft.com/',
+      'https://login.yahoo.com/account/security',
     ]);
     expect(
         opened.every((uri) => !uri.hasQuery && uri.userInfo.isEmpty), isTrue);

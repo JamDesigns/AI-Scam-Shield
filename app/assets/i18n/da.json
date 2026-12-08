@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Denne original overskrider grænsen på 5 MiB.",
   "mailbox.failed": "Forespørgslen til postkassen kunne ikke fuldføres. Prøv igen, eller tilslut kontoen igen.",
   "mailbox.permissions": "Tilbagekald mailadgang",
-  "mailbox.withdrawNotice": "Åbn din udbyder, vælg kontoen og find AI Scam Shield for at fjerne adgangen. Bekræft dér; åbning af denne side tilbagekalder ikke tilladelser. Fjernelse af alle forbindelser kan også påvirke login i appen. Udbyderen gemmer samtykket; vores server gemmer hverken et tilladelsesregister eller mailtokens."
+  "mailbox.withdrawNotice": "Åbn din udbyder, vælg kontoen og find AI Scam Shield for at fjerne adgangen. Bekræft dér; åbning af denne side tilbagekalder ikke tilladelser. Fjernelse af alle forbindelser kan også påvirke login i appen. Udbyderen gemmer samtykket; vores server gemmer hverken et tilladelsesregister eller mailtokens.",
+  "mailbox.chooseInbox": "Vælg en besked fra din Yahoo-indbakke. Dine beskeder ændres ikke."
 }

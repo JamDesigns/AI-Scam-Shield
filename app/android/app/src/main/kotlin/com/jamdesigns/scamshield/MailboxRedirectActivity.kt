@@ -13,7 +13,7 @@ class MailboxRedirectActivity : Activity() {
         if (intent?.action == Intent.ACTION_VIEW && uri != null &&
             uri.toString().length <= 32768 && uri.isHierarchical &&
             uri.scheme == "com.jamdesigns.scamshield.mailbox" &&
-            uri.encodedAuthority == null && uri.path == "/oauth2redirect" &&
+            uri.encodedAuthority == null && uri.path in setOf("/oauth2redirect", "/yahoo/oauth2redirect") &&
             uri.fragment == null &&
             uri.getQueryParameters("code").size <= 1 &&
             uri.getQueryParameters("state").size <= 1 &&

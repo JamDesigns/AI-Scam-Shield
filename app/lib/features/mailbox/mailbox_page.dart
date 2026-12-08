@@ -7,6 +7,7 @@ import '../../i18n/app_localizations.dart';
 import 'mailbox_authorization.dart';
 import 'mailbox_client.dart';
 import 'mailbox_permissions_page.dart';
+import 'yahoo_mailbox_client.dart';
 
 export 'mailbox_client.dart' show SelectedMailboxEmail, MailboxProvider;
 
@@ -20,7 +21,10 @@ class MailboxPage extends StatefulWidget {
       this.enabled = MailboxConfig.enabled,
       this.googleReady = MailboxConfig.googleReady,
       this.microsoftReady = MailboxConfig.microsoftReady,
-      this.microsoftClientId = MailboxConfig.microsoftClientId});
+      this.microsoftClientId = MailboxConfig.microsoftClientId,
+      this.yahooReady = MailboxConfig.yahooReady,
+      this.yahooProcessingApproved = MailboxConfig.yahooProcessingApproved,
+      this.yahooClientId = MailboxConfig.yahooClientId});
 
   final http.Client? client;
   final MailboxAuthorization? authorization;
@@ -28,6 +32,9 @@ class MailboxPage extends StatefulWidget {
   final bool googleReady;
   final bool microsoftReady;
   final String microsoftClientId;
+  final bool yahooReady;
+  final bool yahooProcessingApproved;
+  final String yahooClientId;
 
   @override
   State<MailboxPage> createState() => _MailboxPageState();
@@ -45,10 +52,14 @@ class _MailboxPageState extends State<MailboxPage> {
 
   bool _available(MailboxProvider provider) =>
       widget.enabled &&
-      (provider == MailboxProvider.gmail
-          ? widget.googleReady
-          : widget.microsoftReady &&
-              MailboxConfig.validMicrosoftClientId(widget.microsoftClientId));
+      switch (provider) {
+        MailboxProvider.gmail => widget.googleReady,
+        MailboxProvider.microsoft => widget.microsoftReady &&
+            MailboxConfig.validMicrosoftClientId(widget.microsoftClientId),
+        MailboxProvider.yahoo => widget.yahooReady &&
+            widget.yahooProcessingApproved &&
+            MailboxConfig.validYahooClientId(widget.yahooClientId),
+      };
 
   Future<void> _connect(MailboxProvider provider) async {
     if (_busy || !_available(provider)) return;
@@ -75,23 +86,29 @@ class _MailboxPageState extends State<MailboxPage> {
     });
     try {
       final token = await (widget.authorization ?? MailboxAuthorization())
-          .authorize(provider, microsoftClientId: widget.microsoftClientId);
+          .authorize(provider,
+              microsoftClientId: widget.microsoftClientId,
+              yahooClientId: widget.yahooClientId);
       if (!mounted) return;
       _token = token;
       _provider = provider;
       _mailbox?.close();
-      _mailbox = MailboxClient(
-          provider: provider,
-          client: widget.client,
-          tokenSource: () async {
-            final token = _token;
-            if (token == null) {
-              throw const MailboxException('authorization_required');
-            }
-            return token;
-          });
+      Future<String> tokenSource() async {
+        final token = _token;
+        if (token == null) {
+          throw const MailboxException('authorization_required');
+        }
+        return token;
+      }
+
+      _mailbox = provider == MailboxProvider.yahoo
+          ? YahooMailboxClient(tokenSource: tokenSource, client: widget.client)
+          : MailboxClient(
+              provider: provider,
+              client: widget.client,
+              tokenSource: tokenSource);
       _seenCursors.clear();
-      _accountLabel = provider == MailboxProvider.gmail
+      _accountLabel = provider != MailboxProvider.microsoft
           ? await _mailbox!.profileEmail()
           : null;
       if (!mounted) return;
@@ -216,9 +233,12 @@ class _MailboxPageState extends State<MailboxPage> {
           const SizedBox(height: 8),
           for (final provider in MailboxProvider.values)
             ListTile(
-              title: Text(provider == MailboxProvider.gmail
-                  ? 'Gmail / Google Workspace'
-                  : 'Outlook / Hotmail / Microsoft 365'),
+              title: Text(switch (provider) {
+                MailboxProvider.gmail => 'Gmail / Google Workspace',
+                MailboxProvider.microsoft =>
+                  'Outlook / Hotmail / Microsoft 365',
+                MailboxProvider.yahoo => 'Yahoo Mail',
+              }),
               subtitle: !_available(provider)
                   ? Text(t.t('mailbox.setupPending'))
                   : null,
@@ -226,13 +246,11 @@ class _MailboxPageState extends State<MailboxPage> {
               enabled: !_busy && _available(provider),
               onTap: () => _connect(provider),
             ),
-          ListTile(
-              title: const Text('Yahoo Mail'),
-              subtitle: Text(t.t('mailbox.yahooPending')),
-              enabled: false),
         ] else ...[
           Text(_accountLabel ?? t.t('mailbox.authorizedAccount')),
-          Text(t.t('mailbox.chooseMessage')),
+          Text(t.t(_provider == MailboxProvider.yahoo
+              ? 'mailbox.chooseInbox'
+              : 'mailbox.chooseMessage')),
           Text(t.t('mailbox.selectionNotice')),
           TextButton(
               onPressed: _busy ? null : () => setState(_disconnect),

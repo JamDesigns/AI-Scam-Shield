@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Ez az eredeti üzenet meghaladja az 5 MiB-os korlátot.",
   "mailbox.failed": "A postafiók lekérdezése nem fejezhető be. Próbálja újra, vagy csatlakoztassa újra a fiókot.",
   "mailbox.permissions": "Levelezési hozzáférés visszavonása",
-  "mailbox.withdrawNotice": "Nyisd meg a szolgáltatót, válaszd ki a fiókot és keresd meg az AI Scam Shield alkalmazást a hozzáférés eltávolításához. Ott erősítsd meg; az oldal megnyitása nem von vissza engedélyt. Az összes kapcsolat törlése az app bejelentkezését is érintheti. A hozzájárulást a szolgáltató őrzi; szerverünk nem tárol engedélynyilvántartást vagy levelezési tokeneket."
+  "mailbox.withdrawNotice": "Nyisd meg a szolgáltatót, válaszd ki a fiókot és keresd meg az AI Scam Shield alkalmazást a hozzáférés eltávolításához. Ott erősítsd meg; az oldal megnyitása nem von vissza engedélyt. Az összes kapcsolat törlése az app bejelentkezését is érintheti. A hozzájárulást a szolgáltató őrzi; szerverünk nem tárol engedélynyilvántartást vagy levelezési tokeneket.",
+  "mailbox.chooseInbox": "Válassz egy levelet a Yahoo beérkező levelei közül. A leveleid nem módosulnak."
 }

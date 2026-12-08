@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Ovaj izvornik premašuje ograničenje od 5 MiB.",
   "mailbox.failed": "Zahtjev prema poštanskom sandučiću nije moguće dovršiti. Pokušajte ponovno ili ponovno povežite račun.",
   "mailbox.permissions": "Opozovi pristup pošti",
-  "mailbox.withdrawNotice": "Otvorite pružatelja, odaberite račun i pronađite AI Scam Shield za uklanjanje pristupa. Potvrdite tamo; otvaranje ove stranice ne opoziva dozvole. Uklanjanje svih veza može utjecati i na prijavu u aplikaciju. Pružatelj čuva privolu; naš poslužitelj ne čuva registar dozvola ni tokene pošte."
+  "mailbox.withdrawNotice": "Otvorite pružatelja, odaberite račun i pronađite AI Scam Shield za uklanjanje pristupa. Potvrdite tamo; otvaranje ove stranice ne opoziva dozvole. Uklanjanje svih veza može utjecati i na prijavu u aplikaciju. Pružatelj čuva privolu; naš poslužitelj ne čuva registar dozvola ni tokene pošte.",
+  "mailbox.chooseInbox": "Odaberite poruku iz pristigle pošte Yahoo. Vaše se poruke ne mijenjaju."
 }

@@ -49,6 +49,10 @@ class _MailboxPermissionsPageState extends State<MailboxPermissionsPage> {
           OutlinedButton(
               onPressed: () => _open('https://myapps.microsoft.com/'),
               child: const Text('Microsoft 365 / Entra')),
+          OutlinedButton(
+              onPressed: () =>
+                  _open('https://login.yahoo.com/account/security'),
+              child: const Text('Yahoo Mail')),
           if (_failed) ...[
             const SizedBox(height: 16),
             Text(t.t('errors.unknown')),

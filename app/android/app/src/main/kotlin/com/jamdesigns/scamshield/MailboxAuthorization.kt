@@ -35,7 +35,7 @@ class MailboxAuthorization(
     private val activity: Activity,
     messenger: BinaryMessenger,
 ) {
-    private enum class Provider { GOOGLE, MICROSOFT }
+    private enum class Provider { GOOGLE, MICROSOFT, YAHOO }
 
     private class Pending(
         val provider: Provider,
@@ -54,7 +54,7 @@ class MailboxAuthorization(
     }
 
     private fun handleCall(call: MethodCall, result: MethodChannel.Result) {
-        if (call.method != "authorizeGoogle" && call.method != "authorizeMicrosoft") {
+        if (call.method !in setOf("authorizeGoogle", "authorizeMicrosoft", "authorizeYahoo")) {
             result.notImplemented()
             return
         }
@@ -68,7 +68,8 @@ class MailboxAuthorization(
         }
         when (call.method) {
             "authorizeGoogle" -> authorizeGoogle(call, result)
-            "authorizeMicrosoft" -> authorizeMicrosoft(call, result)
+            "authorizeMicrosoft" -> authorizeExternal(call, result, Provider.MICROSOFT)
+            "authorizeYahoo" -> authorizeExternal(call, result, Provider.YAHOO)
         }
     }
 
@@ -137,24 +138,25 @@ class MailboxAuthorization(
         succeed(operation, mapOf("accessToken" to token))
     }
 
-    private fun authorizeMicrosoft(call: MethodCall, result: MethodChannel.Result) {
+    private fun authorizeExternal(call: MethodCall, result: MethodChannel.Result, provider: Provider) {
         val clientId = (call.arguments as? Map<*, *>)?.get("clientId")
-        if (clientId !is String || !validClientId(clientId)) {
+        val yahoo = provider == Provider.YAHOO
+        if (clientId !is String || !(if (yahoo) Regex("^[A-Za-z0-9._~-]{8,2048}$").matches(clientId) else validClientId(clientId))) {
             result.error("mailbox_not_configured", null, null)
             return
         }
-        val operation = Pending(Provider.MICROSOFT, result)
+        val operation = Pending(provider, result)
         pending = operation
         try {
             val configuration = AuthorizationServiceConfiguration(
-                Uri.parse(MICROSOFT_AUTHORIZATION_ENDPOINT),
-                Uri.parse(MICROSOFT_TOKEN_ENDPOINT),
+                Uri.parse(if (yahoo) YAHOO_AUTHORIZATION_ENDPOINT else MICROSOFT_AUTHORIZATION_ENDPOINT),
+                Uri.parse(if (yahoo) YAHOO_TOKEN_ENDPOINT else MICROSOFT_TOKEN_ENDPOINT),
             )
             val request = AuthorizationRequest.Builder(
-                configuration, clientId, ResponseTypeValues.CODE, Uri.parse(MICROSOFT_REDIRECT),
+                configuration, clientId, ResponseTypeValues.CODE, Uri.parse(if (yahoo) YAHOO_REDIRECT else MICROSOFT_REDIRECT),
             )
-                .setScope(MICROSOFT_READ_SCOPE)
-                .setPrompt("select_account")
+                .setScope(if (yahoo) "openid email mail-r" else MICROSOFT_READ_SCOPE)
+                .setPrompt(if (yahoo) "consent" else "select_account")
                 .build()
             // AppAuth creates an unpredictable state and PKCE verifier. Refuse
             // downgrade to plaintext even on an unsupported runtime/provider.
@@ -170,7 +172,7 @@ class MailboxAuthorization(
             }
             @Suppress("DEPRECATION")
             activity.startActivityForResult(
-                service.getAuthorizationRequestIntent(request), MICROSOFT_REQUEST_CODE,
+                service.getAuthorizationRequestIntent(request), if (yahoo) YAHOO_REQUEST_CODE else MICROSOFT_REQUEST_CODE,
             )
         } catch (_: Exception) {
             fail(operation, "mailbox_authorization_failed")
@@ -179,9 +181,13 @@ class MailboxAuthorization(
 
     /** Returns true only for this feature's reserved activity result codes. */
     fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean {
-        if (requestCode != GOOGLE_REQUEST_CODE && requestCode != MICROSOFT_REQUEST_CODE) return false
+        if (requestCode !in setOf(GOOGLE_REQUEST_CODE, MICROSOFT_REQUEST_CODE, YAHOO_REQUEST_CODE)) return false
         val operation = pending ?: return true
-        val expected = if (requestCode == GOOGLE_REQUEST_CODE) Provider.GOOGLE else Provider.MICROSOFT
+        val expected = when (requestCode) {
+            GOOGLE_REQUEST_CODE -> Provider.GOOGLE
+            YAHOO_REQUEST_CODE -> Provider.YAHOO
+            else -> Provider.MICROSOFT
+        }
         if (operation.provider != expected || disposed) return true
         if (resultCode != Activity.RESULT_OK || data == null) {
             fail(operation, "mailbox_cancelled")
@@ -234,7 +240,8 @@ class MailboxAuthorization(
                 // An absent response scope means the requested scope (RFC6749).
                 val scopes = tokenResponse.scope?.split(' ')?.filter { it.isNotBlank() }
                 if (scopes != null && scopes.none {
-                        it == MICROSOFT_READ_SCOPE || it.equals("Mail.Read", ignoreCase = true)
+                        if (operation.provider == Provider.YAHOO) it == "mail-r"
+                        else it == MICROSOFT_READ_SCOPE || it.equals("Mail.Read", ignoreCase = true)
                     }
                 ) {
                     fail(operation, "mailbox_scope_denied")
@@ -284,9 +291,13 @@ class MailboxAuthorization(
         const val CHANNEL = "com.jamdesigns.scamshield/mailbox_authorization"
         const val GOOGLE_REQUEST_CODE = 4402
         const val MICROSOFT_REQUEST_CODE = 4403
+        const val YAHOO_REQUEST_CODE = 4404
         const val GMAIL_READ_SCOPE = "https://www.googleapis.com/auth/gmail.readonly"
         const val MICROSOFT_READ_SCOPE = "https://graph.microsoft.com/Mail.Read"
         const val MICROSOFT_REDIRECT = "com.jamdesigns.scamshield.mailbox:/oauth2redirect"
+        const val YAHOO_REDIRECT = "com.jamdesigns.scamshield.mailbox:/yahoo/oauth2redirect"
+        private const val YAHOO_AUTHORIZATION_ENDPOINT = "https://api.login.yahoo.com/oauth2/request_auth"
+        private const val YAHOO_TOKEN_ENDPOINT = "https://api.login.yahoo.com/oauth2/get_token"
         private const val MICROSOFT_AUTHORIZATION_ENDPOINT =
             "https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
         private const val MICROSOFT_TOKEN_ENDPOINT =

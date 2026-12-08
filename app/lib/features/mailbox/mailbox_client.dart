@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
-enum MailboxProvider { gmail, microsoft }
+enum MailboxProvider { gmail, microsoft, yahoo }
 
 /// Transport errors intentionally contain neither provider responses nor PII.
 class MailboxException implements Exception {
@@ -65,12 +65,14 @@ class MailboxClient {
 
   Future<String> profileEmail() async {
     _checkOpen();
-    if (provider != MailboxProvider.gmail) {
+    if (provider == MailboxProvider.microsoft) {
       throw const MailboxException('profile_unavailable');
     }
-    final profile = await _json(
-        Uri.https('gmail.googleapis.com', '/gmail/v1/users/me/profile'));
-    final email = profile['emailAddress'];
+    final profile = await _json(provider == MailboxProvider.yahoo
+        ? Uri.https('api.login.yahoo.com', '/openid/v1/userinfo')
+        : Uri.https('gmail.googleapis.com', '/gmail/v1/users/me/profile'));
+    final email =
+        profile[provider == MailboxProvider.yahoo ? 'email' : 'emailAddress'];
     if (email is! String ||
         email.length > 320 ||
         !RegExp(r'^[^\s\x00-\x1f\x7f@]+@[^\s\x00-\x1f\x7f@]+$')
@@ -82,6 +84,9 @@ class MailboxClient {
 
   Future<MailboxMessagePage> listMessages({String? cursor}) async {
     _checkOpen();
+    if (provider == MailboxProvider.yahoo) {
+      throw const MailboxException('mailbox_not_configured');
+    }
     if (provider == MailboxProvider.gmail) {
       if (cursor != null &&
           !RegExp(r'^[A-Za-z0-9_=-]{1,4096}$').hasMatch(cursor)) {
@@ -150,6 +155,9 @@ class MailboxClient {
 
   Future<Uint8List> fetchOriginal(String messageId) async {
     _checkOpen();
+    if (provider == MailboxProvider.yahoo) {
+      throw const MailboxException('mailbox_not_configured');
+    }
     final id = _id(messageId);
     if (provider == MailboxProvider.gmail) {
       final data = await _json(Uri.https('gmail.googleapis.com',

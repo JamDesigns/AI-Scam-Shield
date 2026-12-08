@@ -41,7 +41,22 @@ Borrador y registro de preparación. Con autorización expresa del titular se ha
 - Pregunta contractual imprescindible antes de habilitar: ¿permite Yahoo que los originales elegidos o evidencia derivada se procesen en nuestra infraestructura y se transmitan al proveedor de inferencia externo descrito?
 - La política publicada restringe compartir datos con terceros incluso para funciones visibles al usuario. No presentar el consentimiento del usuario como sustituto de la autorización de Yahoo.
 - Si no se autoriza el tratamiento externo, definir análisis propio local y comprobar su calidad antes de ofrecer compatibilidad. No hay tal implementación en esta rama.
-- Pendientes: aprobación de acceso, acuerdo de uso/tratamiento y elección de arquitectura. No hay registro aprobado, cliente IMAP ni ruta Yahoo→IA habilitada.
+- Cliente experimental preparado: OAuth público PKCE, `openid email mail-r`, consulta del perfil oficial y lectura IMAP XOAUTH2 de INBOX en Android. Sin cliente secreto, contraseñas, SMTP, IDLE, refresh solicitado ni registro persistente de permisos. Límites y estado real en `mailbox-android-readiness.md`.
+- Pendientes: registro aprobado, condiciones de tratamiento y prueba real. La ruta Yahoo→IA sigue deshabilitada; la implementación no equivale a aprobación comercial.
+
+### Solicitud de acceso Yahoo preparada — no enviada
+
+Contacto de soporte y notificaciones: **aiscamshield@gmail.com**, según instrucción del titular. No usar su buzón personal como cuenta compartida de los usuarios.
+
+Application: AI Scam Shield, Android package `com.jamdesigns.scamshield`, developer Jam Designs. Public website and legal documents: `https://jamdesigns.github.io/AI-Scam-Shield/`. Contact: `aiscamshield@gmail.com`.
+
+We request commercial read-only Yahoo Mail access (`mail-r`) for an Android public OAuth client using authorization code with PKCE S256, no embedded client secret, and callback `com.jamdesigns.scamshield.mailbox:/yahoo/oauth2redirect`. `openid email` identifies the individual consenting account through the official userinfo endpoint. Each user authorizes their own account; there is no shared developer mailbox grant.
+
+The user explicitly connects, views a bounded inbox metadata page and selects one message. The app obtains the selected MIME original through IMAP TLS/XOAUTH2 in READ_ONLY mode, without marking it read, sending, modifying or deleting mail. The original is limited to 5 MiB. Mailbox tokens and identifiers remain in the selector session; our server receives no OAuth token or permission registry. Users can open Yahoo Account Security from the app to withdraw consent directly. We do not record who granted or withdrew access.
+
+Before enabling analysis, please confirm whether the following proposed processing is permitted and specify the required contractual and security conditions: after a separate user confirmation, the selected original would be sent to our analysis service, which extracts bounded evidence for external model inference. The model cannot access Yahoo, invoke mailbox tools or train on the message through our application. This route remains disabled pending Yahoo approval and verification of the inference provider's applicable terms and retention. We do not claim that user consent overrides Yahoo's data-transfer restrictions.
+
+Please confirm public-client PKCE eligibility, accepted redirect URI format, read-only IMAP scope requirements, userinfo scopes, expected client ID for the IMAP ID command, withdrawal guidance, review evidence and any commercial terms. We have not enabled Yahoo mailbox access for production users.
 
 ## Cierre antes de publicar
 

@@ -277,5 +277,6 @@
   "mailbox.tooLarge": "Sáraíonn an bunleagan seo an teorainn 5 MiB.",
   "mailbox.failed": "Níorbh fhéidir an t-iarratas ar an mbosca poist a chur i gcrích. Bain triail eile as nó ceangail an cuntas arís.",
   "mailbox.permissions": "Tarraing siar rochtain ríomhphoist",
-  "mailbox.withdrawNotice": "Oscail do sholáthraí, roghnaigh an cuntas agus aimsigh AI Scam Shield chun rochtain a bhaint. Deimhnigh ansin; ní chúlghaireann oscailt an leathanaigh seo ceadanna. D’fhéadfadh baint gach naisc cur isteach ar shíniú isteach san aip freisin. Coinníonn an soláthraí an toiliú; ní choinníonn ár bhfreastalaí clár ceadanna ná comharthaí ríomhphoist."
+  "mailbox.withdrawNotice": "Oscail do sholáthraí, roghnaigh an cuntas agus aimsigh AI Scam Shield chun rochtain a bhaint. Deimhnigh ansin; ní chúlghaireann oscailt an leathanaigh seo ceadanna. D’fhéadfadh baint gach naisc cur isteach ar shíniú isteach san aip freisin. Coinníonn an soláthraí an toiliú; ní choinníonn ár bhfreastalaí clár ceadanna ná comharthaí ríomhphoist.",
+  "mailbox.chooseInbox": "Roghnaigh teachtaireacht ó do bhosca isteach Yahoo. Ní athraítear do theachtaireachtaí."
 }
