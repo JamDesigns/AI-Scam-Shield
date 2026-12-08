@@ -80,3 +80,17 @@ Please clarify:
 4. Can this Android app satisfy OAuth homepage/domain verification using its project-owned Firebase Hosting domain or GitHub Pages project site? If so, which ownership evidence or exception process is accepted when the developer has no separately DNS-controlled domain?
 
 Esta consulta es un borrador para revisión y autorización del titular. No se ha enviado por correo ni mediante un formulario de soporte.
+
+## Avance con las URLs existentes de GitHub
+
+El usuario indicó conservar GitHub como origen de los documentos y autorizó guardar la ficha y añadir `jamdesigns.github.io` a los dominios autorizados. Google validó el formulario, confirmó **Se guardaron los cambios de marca** y habilitó **Verificar la marca**. Se inició esa comprobación automática; el resultado todavía no se ha observado.
+
+URLs guardadas:
+
+- Homepage: https://jamdesigns.github.io/AI-Scam-Shield/
+- Privacidad: https://jamdesigns.github.io/AI-Scam-Shield/legal/privacy-policy.en.html
+- Términos: https://jamdesigns.github.io/AI-Scam-Shield/legal/terms-of-service.en.html
+
+Se mantuvieron el dominio de Firebase y el modo de producción existentes. No se considera que guardar la ficha equivalga a verificar su dominio o a aprobar el scope de Gmail. No se ha comprado un dominio ni migrado el alojamiento. El selector `gmail.readonly` y la activación de Gmail API están preparados, pendientes de la confirmación específica del titular.
+
+La portada con una descripción de producto y el estado experimental de la conexión está preparada en el generador y la rama de trabajo. Los enlaces legales y de borrado existentes se conservan; aún no se ha publicado esa actualización de portada en main.
