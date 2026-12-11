@@ -5,7 +5,7 @@ export type GeminiFailureReason = "capacity" | "resource_exhausted" | "unavailab
 /** Only fixed labels leave this boundary. Upstream messages may echo private input. */
 export class GeminiHttpError extends Error {
   constructor(readonly upstreamStatus: number, readonly upstreamRpcStatus: string | undefined,
-    readonly upstreamReason: GeminiFailureReason) {
+    readonly upstreamReason: GeminiFailureReason, readonly retryAfterMs?: number) {
     super(`Gemini request failed (${upstreamStatus})`);
   }
 }
@@ -42,5 +42,9 @@ export async function geminiHttpError(response: Response): Promise<GeminiHttpErr
       else if (response.status === 503 && rpcStatus === "UNAVAILABLE") reason = "unavailable";
     }
   } catch { /* Missing, malformed, oversized or cancelled bodies retain HTTP status only. */ }
-  return new GeminiHttpError(response.status, rpcStatus, reason);
+  const retryAfter = response.headers?.get("retry-after");
+  const seconds = retryAfter && /^\d{1,8}$/.test(retryAfter) ? Number(retryAfter) : undefined;
+  const retryAt = retryAfter && seconds === undefined ? Date.parse(retryAfter) : NaN;
+  const retryAfterMs = seconds !== undefined ? seconds * 1000 : Number.isFinite(retryAt) ? Math.max(0, retryAt - Date.now()) : undefined;
+  return new GeminiHttpError(response.status, rpcStatus, reason, retryAfterMs);
 }
