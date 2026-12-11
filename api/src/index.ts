@@ -59,6 +59,7 @@ import { registerAccountRoutes } from "./account-routes.js";
 import { getDeviceAccount } from "./premium-accounts.js";
 import { readSubscriptionStatus, testAdminEnabled } from "./subscription-state.js";
 import { InvalidAiAnalysisError } from "./ai/analysis-validation.js";
+import { providerFailureDiagnostic } from "./provider-failure-diagnostics.js";
 import { assessClassicResult, hasNaturalText } from "./classic-assessment.js";
 import { qrContentsSchema } from "./scan-input-validation.js";
 import { analysisProfileSchema } from "./analysis-profile.js";
@@ -365,6 +366,7 @@ async function providerCall<T>(run: (signal: AbortSignal) => Promise<T>, code = 
   const cleanup = new AbortController();
   try { return await withDeadline((deadlineSignal) => run(AbortSignal.any([deadlineSignal, cleanup.signal])), { signal, timeoutMs: 90_000 }, code); }
   catch (error) {
+    app.log.warn({ stage: code, ...providerFailureDiagnostic(error) }, "Analysis provider unavailable");
     if (signal?.aborted) throw new ScanPolicyError("operation_timeout", 503);
     if (error instanceof InvalidAiAnalysisError) throw new ScanPolicyError("invalid_ai_analysis", 503);
     throw new ScanPolicyError(code, 503);
@@ -754,8 +756,11 @@ app.post("/webhooks/revenuecat", async (req) => {
   return { ok: true, accepted: true, ...result };
 });
 
-app.setErrorHandler((err, _req, reply) => {
+app.setErrorHandler((err, req, reply) => {
   if (err instanceof ScanPolicyError) {
+    if (req.routeOptions.url === "/email-analysis" && err.statusCode >= 500) {
+      req.log.warn({ failureCode: err.code }, "Email analysis unavailable");
+    }
     if (err.statusCode === 429 && typeof err.details.retryAfterSeconds === "number") reply.header("retry-after", String(err.details.retryAfterSeconds));
     return reply.code(err.statusCode).send({ error: err.code, ...err.details });
   }
