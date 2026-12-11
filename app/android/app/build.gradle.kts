@@ -38,6 +38,13 @@ android {
         jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
+    packaging {
+        resources {
+            // JavaMail and Activation both ship these notices; retain both copies.
+            merges += setOf("META-INF/NOTICE.md", "META-INF/LICENSE.md")
+        }
+    }
+
     signingConfigs {
         create("release") {
             if (releaseSigningRequested) {
@@ -80,4 +87,14 @@ tasks.configureEach {
 
 flutter {
     source = "../.."
+}
+
+// Mailbox authorization is separate from Premium/Firebase sign-in.
+dependencies {
+    // Match the existing google_sign_in_android dependency; don't upgrade Premium.
+    implementation("com.google.android.gms:play-services-auth:21.5.1")
+    implementation("net.openid:appauth:0.11.1")
+    implementation("com.sun.mail:android-mail:1.6.8")
+    implementation("com.sun.mail:android-activation:1.6.8")
+    testImplementation("junit:junit:4.13.2")
 }

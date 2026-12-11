@@ -1,6 +1,6 @@
 # Privātuma politika – AI Scam Shield
 
-Pēdējo reizi atjaunināts: 2026-12-06
+Pēdējo reizi atjaunināts: 2026-12-11
 
 AI Scam Shield analizē tekstu, URL adreses, attēlus un īsus videoklipus, lai noteiktu iespējamu krāpniecību un manipulācijas pazīmes. Šajā politikā aprakstīta informācija, ko apstrādā lietotne un tās pakalpojumi.
 
@@ -17,6 +17,16 @@ Jūs izvēlaties iesniedzamo saturu, to ielīmējot, atlasot failu vai kopīgojo
 ## Sākotnējie e-pasta faili
 
 Pēc jūsu apstiprinājuma lietotne augšupielādē atlasīto vai kopīgoto sākotnējo .eml failu, nepiekļūstot iesūtnei. Tiek apstrādātas galvenes, teksts, HTML, saites un pielikumu metadati (nosaukums, tips, lielums), nevis pielikumu saturs. Serveris pēc darbības, arī kļūmes gadījumā, noņem pagaidu failus. MI tiek nosūtīti tikai ierobežoti izvilkumi un pazīmes. Vēsturē var saglabāt ierobežotus kopsavilkumus, galvenes, saites, slēptā teksta fragmentus, metadatus un rezultātus, nekad sākotnējo .eml, visu pamattekstu vai pielikumu saturu. Pakalpojumu sniedzēju esošie glabāšanas nosacījumi joprojām ir spēkā.
+
+## Pievienot pastkasti
+
+Eksperimentāls savienojums. Vēl jākonfigurē pakalpojumu sniedzējs un jāpārbauda darbība īstā ierīcē.
+
+Pakalpojumu sniedzējs pieprasīs atļauju lasīt jūsu pastkasti, nevis tikai vienu ziņojumu. Šis savienojums lasa ziņojumu galvenes, lai jūs varētu izvēlēties ziņojumu. Atlasītā ziņojuma oriģināls tiek lejupielādēts tikai pēc tā izvēles. Piekļuves pilnvaras paliek tikai šajā lietotnes sesijā un netiek sūtītas uz mūsu serveri. Pirms oriģināla nosūtīšanas analīzei mēs atsevišķi lūgsim jūsu apstiprinājumu. Aizverot šo lapu, vietējais savienojums tiek aizmirsts, taču pakalpojumu sniedzējam piešķirtā atļauja netiek atsaukta.
+
+Izvēloties ziņojumu, tā oriģināls tiek lejupielādēts atmiņā. Analīze sākas tikai pēc jūsu apstiprinājuma nākamajā ekrānā. Ziņojuma HTML un saites nekad netiek atvērtas.
+
+Atver pakalpojuma sniedzēju, izvēlies kontu un atrodi AI Scam Shield, lai noņemtu piekļuvi. Apstiprini tur; šīs lapas atvēršana neatceļ atļaujas. Visu savienojumu noņemšana var ietekmēt arī pieteikšanos lietotnē. Piekrišanu glabā pakalpojuma sniedzējs; mūsu serveris neglabā atļauju reģistru vai e-pasta piekļuves pilnvaras.
 
 ## Kā informācija tiek izmantota
 
@@ -55,4 +65,4 @@ Atjauninājumi tiks publicēti lietotnē un šajā lapā ar pārskatītu datumu.
 ## Kontaktinformācija
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

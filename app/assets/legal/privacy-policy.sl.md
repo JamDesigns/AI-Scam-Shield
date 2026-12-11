@@ -1,6 +1,6 @@
 # Pravilnik o zasebnosti – AI Scam Shield
 
-Nazadnje posodobljeno: 2026-12-06
+Nazadnje posodobljeno: 2026-12-11
 
 AI Scam Shield analizira besedilo, URL-je, slike in kratke videoposnetke, da prepozna morebitne prevare in znake manipulacije. Ta pravilnik opisuje informacije, ki jih obdelujejo aplikacija in njene storitve.
 
@@ -17,6 +17,16 @@ Vsebino za pošiljanje izberete z lepljenjem, izbiro datoteke ali deljenjem z ap
 ## Izvirne datoteke e-pošte
 
 Po vaši potrditvi aplikacija naloži izbrano ali deljeno izvirno datoteko .eml, brez dostopa do nabiralnika. Obdelajo se glave, besedilo, HTML, povezave in metapodatki prilog (ime, vrsta, velikost), ne vsebina prilog. Strežnik po postopku odstrani začasne datoteke, tudi ob napaki. Umetni inteligenci se pošljejo le omejeni izvlečki in pokazatelji. Zgodovina lahko hrani omejene povzetke, vrednosti glav, povezave, odlomke skritega besedila, metapodatke in rezultate, nikoli izvirnega .eml, celotnega telesa ali vsebine prilog. Obstoječi pogoji hrambe ponudnikov še naprej veljajo.
+
+## Poveži poštni predal
+
+Poskusna povezava. Še vedno sta potrebni nastavitev ponudnika in preveritev na pravi napravi.
+
+Ponudnik bo zahteval dovoljenje za branje vašega poštnega predala, ne le enega sporočila. Ta povezava bere glave sporočil, da lahko izberete sporočilo. Izvirnik izbranega sporočila se prenese šele, ko ga izberete. Žetoni ostanejo v tej seji aplikacije in se ne pošiljajo v naš strežnik. Pred pošiljanjem izvirnika v analizo bomo zahtevali ločeno potrditev. Ko zaprete to stran, se lokalna povezava pozabi, vendar se dovoljenje pri ponudniku ne prekliče.
+
+Ko izberete sporočilo, se njegov izvirnik prenese v pomnilnik. Analiza se začne šele po vaši potrditvi na naslednjem zaslonu. HTML sporočila in povezave se nikoli ne odpirajo.
+
+Odprite ponudnika, izberite račun in poiščite AI Scam Shield za odstranitev dostopa. Potrdite tam; odprtje te strani ne prekliče dovoljenj. Odstranitev vseh povezav lahko vpliva tudi na prijavo v aplikacijo. Soglasje hrani ponudnik; naš strežnik ne hrani registra dovoljenj ali poštnih žetonov.
 
 ## Kako se informacije uporabljajo
 
@@ -55,4 +65,4 @@ Posodobitve bodo objavljene v aplikaciji in na tej strani s spremenjenim datumom
 ## Stik
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

@@ -1,6 +1,6 @@
 # Integritetspolicy – AI Scam Shield
 
-Senast uppdaterad: 2026-12-06
+Senast uppdaterad: 2026-12-11
 
 AI Scam Shield analyserar text, webbadresser, bilder och korta videor för att identifiera möjliga bedrägerier och tecken på manipulation. Den här policyn beskriver den information som behandlas av appen och dess tjänster.
 
@@ -17,6 +17,16 @@ Du väljer vilket innehåll du vill skicka genom att klistra in det, välja en f
 ## Ursprungliga e-postfiler
 
 Efter din bekräftelse laddar appen upp den ursprungliga .eml-fil du väljer eller delar, utan åtkomst till inkorgen. E-posthuvuden, text, HTML, länkar och bilagemetadata (namn, typ, storlek) behandlas, inte bilagornas innehåll. Servern tar bort tillfälliga filer efter åtgärden, även vid fel. Endast begränsade utdrag och tecken skickas till AI. Historiken kan spara begränsade sammanfattningar, huvudvärden, länkar, utdrag av dold text, metadata och resultat, aldrig den ursprungliga .eml-filen, hela meddelandetexten eller bilagornas innehåll. Leverantörernas befintliga lagringsvillkor gäller fortfarande.
+
+## Anslut en brevlåda
+
+Experimentell anslutning. Leverantören behöver fortfarande konfigureras och funktionen verifieras på en riktig enhet.
+
+Leverantören begär behörighet att läsa din brevlåda, inte bara ett meddelande. Den här anslutningen läser meddelanderubriker så att du kan välja ett meddelande. Det valda originalet laddas bara ned när du väljer det. Token stannar i den här appsessionen och skickas inte till vår server. Innan originalet skickas för analys ber vi om en separat bekräftelse. När du stänger den här sidan glöms den lokala anslutningen, men behörigheten hos leverantören återkallas inte.
+
+När du väljer ett meddelande laddas originalet ned till minnet. Ingen analys startar förrän du bekräftar på nästa skärm. Meddelandets HTML och länkar öppnas aldrig.
+
+Öppna din leverantör, välj kontot och hitta AI Scam Shield för att ta bort åtkomsten. Bekräfta där; att öppna sidan återkallar inga behörigheter. Att ta bort alla anslutningar kan även påverka inloggningen i appen. Leverantören sparar samtycket; vår server sparar varken behörighetsregister eller e-posttoken.
 
 ## Så används informationen
 
@@ -55,4 +65,4 @@ Uppdateringar publiceras i appen och på den här sidan med ett reviderat datum.
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

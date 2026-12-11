@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Ühenda postkast",
+        "paragraphs": [
+          "Katsetusjärgus ühendus. Teenusepakkuja tuleb veel seadistada ja ühendust päris seadmes kontrollida.",
+          "Teenusepakkuja küsib luba lugeda sinu postkasti, mitte ainult üht kirja. See ühendus loeb kirjade päiseid, et saaksid kirja valida. Valitud kirja originaal laaditakse alla alles selle valimisel. Juurdepääsutõendid jäävad sellesse rakenduse seanssi ja neid ei saadeta meie serverisse. Enne originaali analüüsimiseks saatmist küsime sinult eraldi kinnitust. Selle lehe sulgemisel unustatakse kohalik ühendus, kuid teenusepakkujale antud luba ei tühistata.",
+          "Kirja valimisel laaditakse selle originaal mällu. Analüüs algab alles pärast kinnitamist järgmisel kuval. Kirja HTML-sisu ega linke ei avata kunagi.",
+          "Ava teenusepakkuja, vali konto ja otsi AI Scam Shield, et juurdepääs eemaldada. Kinnita seal; selle lehe avamine õigusi ei tühista. Kõigi ühenduste eemaldamine võib mõjutada ka rakendusse sisselogimist. Nõusolekut hoiab teenusepakkuja; meie server ei säilita õiguste registrit ega e-posti pääsutõendeid."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Teabe kasutamine",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "E-kirja analüüsi ulatus ja piirangud",
         "paragraphs": [
           "E-kirja analüüs eeldab saadaolevat tehisintellekti analüüsi või Premiumi ning toetab algseid .eml-faile kuni 5 MiB. Analüüs on osaline: manuseid, pesastatud sõnumeid, .msg-faile ega krüpteeritud või kaitstud sisu ei analüüsita. HTML-i ja skripte ei käivitata ning linke ega kaugressursse ei avata. Päiseid, sh SPF/DKIM-väiteid, ei kontrollita. Kontrollid ei taga kogu peidetud sisu avastamist, ehtsust ega turvalisust."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Ühenda postkast",
+        "paragraphs": [
+          "Katsetusjärgus ühendus. Teenusepakkuja tuleb veel seadistada ja ühendust päris seadmes kontrollida.",
+          "Teenusepakkuja küsib luba lugeda sinu postkasti, mitte ainult üht kirja. See ühendus loeb kirjade päiseid, et saaksid kirja valida. Valitud kirja originaal laaditakse alla alles selle valimisel. Juurdepääsutõendid jäävad sellesse rakenduse seanssi ja neid ei saadeta meie serverisse. Enne originaali analüüsimiseks saatmist küsime sinult eraldi kinnitust. Selle lehe sulgemisel unustatakse kohalik ühendus, kuid teenusepakkujale antud luba ei tühistata.",
+          "Kirja valimisel laaditakse selle originaal mällu. Analüüs algab alles pärast kinnitamist järgmisel kuval. Kirja HTML-sisu ega linke ei avata kunagi.",
+          "Ava teenusepakkuja, vali konto ja otsi AI Scam Shield, et juurdepääs eemaldada. Kinnita seal; selle lehe avamine õigusi ei tühista. Kõigi ühenduste eemaldamine võib mõjutada ka rakendusse sisselogimist. Nõusolekut hoiab teenusepakkuja; meie server ei säilita õiguste registrit ega e-posti pääsutõendeid."
         ]
       },
       {

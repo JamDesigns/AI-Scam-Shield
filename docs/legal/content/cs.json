@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Připojit poštovní schránku",
+        "paragraphs": [
+          "Experimentální připojení. Stále je nutné nastavení poskytovatele a ověření na skutečném zařízení.",
+          "Poskytovatel požádá o oprávnění číst vaši poštovní schránku, ne jen jednu zprávu. Toto připojení čte hlavičky zpráv, abyste mohli vybrat e-mail. Originál vybrané zprávy se stáhne až po jejím výběru. Přístupové tokeny zůstávají v této relaci aplikace a neodesílají se na náš server. Před odesláním originálu k analýze vás zvlášť požádáme o potvrzení. Zavřením této stránky se zapomene místní připojení, ale oprávnění udělené poskytovateli se neodvolá.",
+          "Výběrem zprávy se její originál stáhne do paměti. Analýza začne až po potvrzení na další obrazovce. HTML obsah ani odkazy ve zprávě se nikdy neotevírají.",
+          "Otevřete poskytovatele, vyberte účet a najděte AI Scam Shield pro odebrání přístupu. Potvrďte tam; otevření této stránky oprávnění neodvolá. Odebrání všech propojení může ovlivnit i přihlášení do aplikace. Souhlas uchovává poskytovatel; náš server neukládá registr oprávnění ani poštovní tokeny."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Jak se informace používají",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Rozsah a omezení e-mailů",
         "paragraphs": [
           "Analýza e-mailů vyžaduje dostupnou analýzu AI nebo Premium a přijímá původní soubory .eml do 5 MiB. Je částečná: přílohy, vnořené zprávy, soubory .msg ani šifrovaný či chráněný obsah se neanalyzují. HTML ani skripty se nespouštějí a odkazy ani vzdálené zdroje se neotevírají. Hlavičky včetně tvrzení SPF/DKIM nejsou ověřeny. Kontroly nezaručují odhalení veškerého skrytého obsahu, pravost ani bezpečnost."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Připojit poštovní schránku",
+        "paragraphs": [
+          "Experimentální připojení. Stále je nutné nastavení poskytovatele a ověření na skutečném zařízení.",
+          "Poskytovatel požádá o oprávnění číst vaši poštovní schránku, ne jen jednu zprávu. Toto připojení čte hlavičky zpráv, abyste mohli vybrat e-mail. Originál vybrané zprávy se stáhne až po jejím výběru. Přístupové tokeny zůstávají v této relaci aplikace a neodesílají se na náš server. Před odesláním originálu k analýze vás zvlášť požádáme o potvrzení. Zavřením této stránky se zapomene místní připojení, ale oprávnění udělené poskytovateli se neodvolá.",
+          "Výběrem zprávy se její originál stáhne do paměti. Analýza začne až po potvrzení na další obrazovce. HTML obsah ani odkazy ve zprávě se nikdy neotevírají.",
+          "Otevřete poskytovatele, vyberte účet a najděte AI Scam Shield pro odebrání přístupu. Potvrďte tam; otevření této stránky oprávnění neodvolá. Odebrání všech propojení může ovlivnit i přihlášení do aplikace. Souhlas uchovává poskytovatel; náš server neukládá registr oprávnění ani poštovní tokeny."
         ]
       },
       {

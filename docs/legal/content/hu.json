@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Postafiók csatlakoztatása",
+        "paragraphs": [
+          "Kísérleti kapcsolat. Még szükséges a szolgáltató beállítása és az ellenőrzés valódi eszközön.",
+          "A szolgáltató a teljes postafiók olvasásához kér engedélyt, nem csak egyetlen üzenethez. Ez a kapcsolat az üzenetek fejléceit olvassa be, hogy kiválaszthasson egy levelet. A kiválasztott üzenet eredetije csak a kiválasztásakor töltődik le. A hozzáférési tokenek az alkalmazás ezen munkamenetében maradnak, és nem kerülnek a szerverünkre. Mielőtt az eredetit elemzésre elküldenénk, külön megerősítést kérünk. Az oldal bezárásával a helyi kapcsolat törlődik, de a szolgáltatónak adott engedély nem vonódik vissza.",
+          "Az üzenet kiválasztásakor az eredetije a memóriába töltődik. Az elemzés csak a következő képernyőn adott megerősítés után indul. Az üzenet HTML-tartalmát és hivatkozásait soha nem nyitjuk meg.",
+          "Nyisd meg a szolgáltatót, válaszd ki a fiókot és keresd meg az AI Scam Shield alkalmazást a hozzáférés eltávolításához. Ott erősítsd meg; az oldal megnyitása nem von vissza engedélyt. Az összes kapcsolat törlése az app bejelentkezését is érintheti. A hozzájárulást a szolgáltató őrzi; szerverünk nem tárol engedélynyilvántartást vagy levelezési tokeneket."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Az információk felhasználása",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Az e-mail-elemzés hatóköre és korlátai",
         "paragraphs": [
           "Az e-mail-elemzéshez elérhető MI-elemzés vagy Premium szükséges, és legfeljebb 5 MiB-os eredeti .eml-fájlokat fogad el. Részleges: mellékleteket, beágyazott üzeneteket, .msg-fájlokat, titkosított vagy védett tartalmat nem elemez. HTML-t és szkripteket nem futtat, hivatkozásokat vagy távoli erőforrásokat nem nyit meg. A fejlécek, köztük az SPF/DKIM-állítások, nem ellenőrzöttek. A vizsgálatok nem garantálják minden rejtett tartalom észlelését, a hitelességet vagy a biztonságot."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Postafiók csatlakoztatása",
+        "paragraphs": [
+          "Kísérleti kapcsolat. Még szükséges a szolgáltató beállítása és az ellenőrzés valódi eszközön.",
+          "A szolgáltató a teljes postafiók olvasásához kér engedélyt, nem csak egyetlen üzenethez. Ez a kapcsolat az üzenetek fejléceit olvassa be, hogy kiválaszthasson egy levelet. A kiválasztott üzenet eredetije csak a kiválasztásakor töltődik le. A hozzáférési tokenek az alkalmazás ezen munkamenetében maradnak, és nem kerülnek a szerverünkre. Mielőtt az eredetit elemzésre elküldenénk, külön megerősítést kérünk. Az oldal bezárásával a helyi kapcsolat törlődik, de a szolgáltatónak adott engedély nem vonódik vissza.",
+          "Az üzenet kiválasztásakor az eredetije a memóriába töltődik. Az elemzés csak a következő képernyőn adott megerősítés után indul. Az üzenet HTML-tartalmát és hivatkozásait soha nem nyitjuk meg.",
+          "Nyisd meg a szolgáltatót, válaszd ki a fiókot és keresd meg az AI Scam Shield alkalmazást a hozzáférés eltávolításához. Ott erősítsd meg; az oldal megnyitása nem von vissza engedélyt. Az összes kapcsolat törlése az app bejelentkezését is érintheti. A hozzájárulást a szolgáltató őrzi; szerverünk nem tárol engedélynyilvántartást vagy levelezési tokeneket."
         ]
       },
       {

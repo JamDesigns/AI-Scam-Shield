@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Pievienot pastkasti",
+        "paragraphs": [
+          "Eksperimentāls savienojums. Vēl jākonfigurē pakalpojumu sniedzējs un jāpārbauda darbība īstā ierīcē.",
+          "Pakalpojumu sniedzējs pieprasīs atļauju lasīt jūsu pastkasti, nevis tikai vienu ziņojumu. Šis savienojums lasa ziņojumu galvenes, lai jūs varētu izvēlēties ziņojumu. Atlasītā ziņojuma oriģināls tiek lejupielādēts tikai pēc tā izvēles. Piekļuves pilnvaras paliek tikai šajā lietotnes sesijā un netiek sūtītas uz mūsu serveri. Pirms oriģināla nosūtīšanas analīzei mēs atsevišķi lūgsim jūsu apstiprinājumu. Aizverot šo lapu, vietējais savienojums tiek aizmirsts, taču pakalpojumu sniedzējam piešķirtā atļauja netiek atsaukta.",
+          "Izvēloties ziņojumu, tā oriģināls tiek lejupielādēts atmiņā. Analīze sākas tikai pēc jūsu apstiprinājuma nākamajā ekrānā. Ziņojuma HTML un saites nekad netiek atvērtas.",
+          "Atver pakalpojuma sniedzēju, izvēlies kontu un atrodi AI Scam Shield, lai noņemtu piekļuvi. Apstiprini tur; šīs lapas atvēršana neatceļ atļaujas. Visu savienojumu noņemšana var ietekmēt arī pieteikšanos lietotnē. Piekrišanu glabā pakalpojuma sniedzējs; mūsu serveris neglabā atļauju reģistru vai e-pasta piekļuves pilnvaras."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kā informācija tiek izmantota",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "E-pasta analīzes tvērums un ierobežojumi",
         "paragraphs": [
           "E-pasta analīzei nepieciešama pieejama MI analīze vai Premium, un tiek pieņemti sākotnējie .eml faili līdz 5 MiB. Analīze ir daļēja: pielikumi, ligzdoti ziņojumi, .msg faili un šifrēts vai aizsargāts saturs netiek analizēti. HTML un skripti netiek izpildīti, saites un attālie resursi netiek atvērti. Galvenes, tostarp SPF/DKIM apgalvojumi, netiek pārbaudītas. Pārbaudes negarantē visa slēptā satura atklāšanu, autentiskumu vai drošību."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Pievienot pastkasti",
+        "paragraphs": [
+          "Eksperimentāls savienojums. Vēl jākonfigurē pakalpojumu sniedzējs un jāpārbauda darbība īstā ierīcē.",
+          "Pakalpojumu sniedzējs pieprasīs atļauju lasīt jūsu pastkasti, nevis tikai vienu ziņojumu. Šis savienojums lasa ziņojumu galvenes, lai jūs varētu izvēlēties ziņojumu. Atlasītā ziņojuma oriģināls tiek lejupielādēts tikai pēc tā izvēles. Piekļuves pilnvaras paliek tikai šajā lietotnes sesijā un netiek sūtītas uz mūsu serveri. Pirms oriģināla nosūtīšanas analīzei mēs atsevišķi lūgsim jūsu apstiprinājumu. Aizverot šo lapu, vietējais savienojums tiek aizmirsts, taču pakalpojumu sniedzējam piešķirtā atļauja netiek atsaukta.",
+          "Izvēloties ziņojumu, tā oriģināls tiek lejupielādēts atmiņā. Analīze sākas tikai pēc jūsu apstiprinājuma nākamajā ekrānā. Ziņojuma HTML un saites nekad netiek atvērtas.",
+          "Atver pakalpojuma sniedzēju, izvēlies kontu un atrodi AI Scam Shield, lai noņemtu piekļuvi. Apstiprini tur; šīs lapas atvēršana neatceļ atļaujas. Visu savienojumu noņemšana var ietekmēt arī pieteikšanos lietotnē. Piekrišanu glabā pakalpojuma sniedzējs; mūsu serveris neglabā atļauju reģistru vai e-pasta piekļuves pilnvaras."
         ]
       },
       {

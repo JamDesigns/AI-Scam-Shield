@@ -361,17 +361,24 @@ class _DonutPainter extends CustomPainter {
 }
 
 /// Size the legal-page toolbar for its complete localized title and text scale.
-AppBar readableAppBar(BuildContext context, String title) {
+AppBar readableAppBar(BuildContext context, String title,
+    {List<Widget>? actions}) {
   final theme = Theme.of(context);
   final style = theme.appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge!;
   final painter = TextPainter(
     text: TextSpan(text: title, style: style),
     textDirection: Directionality.of(context),
     textScaler: MediaQuery.textScalerOf(context),
-  )..layout(maxWidth: math.max(80, MediaQuery.sizeOf(context).width - 112));
+  )..layout(
+      maxWidth: math.max(
+          80,
+          MediaQuery.sizeOf(context).width -
+              112 -
+              (actions?.length ?? 0) * 56));
   final height = math.max(kToolbarHeight, painter.height + 24);
   painter.dispose();
   return AppBar(
+      actions: actions,
       toolbarHeight: height,
       titleTextStyle: style,
       title: Text(title, maxLines: 10, softWrap: true));

@@ -2,6 +2,31 @@
 
 Status: implemented locally; not enabled or verified against production providers.
 
+## Paid Premium time and user communication
+
+The confirmation refreshes `/accounts/status` before showing a paid-through date.
+Only active Premium with a valid future `expiresAt` and no pending subscription
+sync displays that date, formatted by the app's selected locale. Missing,
+expired, inactive or unverified dates direct the user to Google Play instead.
+A failed refresh prevents the deletion confirmation from using cached state.
+
+The user can keep the account, open Google Play to cancel renewal, or explicitly
+continue deletion. Opening Google Play does not submit deletion or cancel a
+subscription on the user's behalf. Cancelling renewal preserves the store's
+verified entitlement until expiry; the API continues to enforce that expiry.
+Accepted deletion closes linked sessions immediately, including when some paid
+time remains. It neither cancels renewal nor requests a refund. The warning also
+states that deleted data cannot be recovered; restoring any still-valid purchase
+requires separate verification and is not promised to recover deleted data.
+Recreation/restoration after real provider cleanup still requires the disposable
+account acceptance checks below before production enablement.
+
+These warnings and actions are translated into all 25 app languages. Confirmation
+content and buttons scroll together; the two non-destructive actions share a row
+when their words fit, otherwise stack without reducing text size. The final
+deletion action uses its own full-width row. Public deletion help
+and generated legal contact links use `aiscamshield@gmail.com`.
+
 ## Configuration
 
 The API defaults to `ACCOUNT_DELETION_ENABLED=false`. Keep this value until the

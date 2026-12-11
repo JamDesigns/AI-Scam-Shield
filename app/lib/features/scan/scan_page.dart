@@ -38,8 +38,12 @@ import 'analysis_request_keys.dart';
 import 'shared_input.dart';
 import 'email_analysis.dart';
 import 'scan_access_policy.dart';
+import 'scan_mode_selector.dart';
 import 'video_constraints.dart';
 import 'weekly_reset_hint.dart';
+import '../mailbox/mailbox_page.dart';
+import '../mailbox/mailbox_authorization.dart';
+import '../mailbox/mailbox_permissions_page.dart';
 
 class ScanPage extends StatefulWidget {
   const ScanPage({super.key});
@@ -61,6 +65,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
   static const String _lastScannedFingerprintKey = 'last_scanned_fingerprint';
 
   final _controller = TextEditingController();
+  ScanMode _mode = ScanMode.text;
   final _resultScroll = ScrollController();
   final _resultKey = GlobalKey();
   final _imagePicker = ImagePicker();
@@ -444,8 +449,12 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
               _errorMessage = null;
             });
           } else if (input.kind == SharedInputKind.email) {
+            setState(() => _mode = ScanMode.email);
             await _applyEmailAndScan(input);
           } else if (input.hasMedia) {
+            setState(() => _mode = input.kind == SharedInputKind.image
+                ? ScanMode.image
+                : ScanMode.video);
             if (input.text.length > _maxInputLength) {
               setState(() => _errorKey = 'errors.sharedTextTooLong');
             } else if (input.kind == SharedInputKind.image) {
@@ -467,6 +476,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
               }
             }
           } else {
+            setState(() => _mode = ScanMode.text);
             await _applySharedTextAndScan(input.text);
           }
         } finally {
@@ -632,6 +642,67 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
     }
     await _enqueueSharedInput(picked);
     unawaited(_drainSharedInputs());
+  }
+
+  Future<void> _openMailbox() async {
+    if (_isBusy || !_canAnalyzeMedia || !MailboxConfig.enabled) return;
+    setState(() => _emailPickerLoading = true);
+    SelectedMailboxEmail? selected;
+    try {
+      selected = await Navigator.of(context).push<SelectedMailboxEmail>(
+          MaterialPageRoute(builder: (_) => const MailboxPage()));
+    } finally {
+      if (mounted) setState(() => _emailPickerLoading = false);
+    }
+    if (!mounted || selected == null) return;
+    if (!MailboxConfig.isReady(selected.provider) || !_canAnalyzeMedia) return;
+    setState(() => _emailScanLoading = true);
+    String? signature;
+    try {
+      final bytes = selected.bytes;
+      if (bytes.isEmpty || bytes.length > EmailAnalysisResult.maxBytes) {
+        throw PlatformException(code: 'invalid_email');
+      }
+      // Reading the selected original does not authorize an API/AI upload.
+      final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (_) => EmailUploadDialog(
+              fileName: 'selected-message.eml', size: bytes.length));
+      if (confirmed != true || !mounted) return;
+      setState(() {
+        _lastResult = null;
+        _mediaAnalysisResult = null;
+        _videoAnalysisResult = null;
+        _emailAnalysisResult = null;
+        _errorKey = null;
+        _errorMessage = null;
+        _noticeKey = null;
+      });
+      _syncRequestLanguage();
+      signature = AnalysisRequestKeys.emailBytesSignature(
+          bytes, _api.localeLanguageCode);
+      final result = await _scanService.analyzeEmailBytes(
+          bytes: bytes,
+          idempotencyKey: await _requestKeys.forSignature(signature));
+      await _requestKeys.complete(signature);
+      if (!mounted) return;
+      setState(() => _emailAnalysisResult = result);
+      _revealCompletedResult();
+      await _refreshAiQuota();
+    } catch (error) {
+      await _finishRequestAfterError(signature, error);
+      if (mounted) {
+        setState(() {
+          _errorKey =
+              apiErrorKey(error, fallback: 'errors.emailProcessingFailed');
+          _errorMessage = null;
+        });
+      }
+      if (signature != null) await _refreshAiQuota();
+    } finally {
+      if (mounted) setState(() => _emailScanLoading = false);
+      // No mailbox access token or original is persisted in scan state/history.
+    }
   }
 
   Future<void> _applyEmailAndScan(SharedInput input) async {
@@ -1189,26 +1260,7 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
     final deleted = await Navigator.of(context).push(MaterialPageRoute<bool>(
         builder: (_) => AccountDevicePage(
             service: PremiumAccountService(_api),
-            labels: AccountDeviceLabels(
-              title: t.t('account.title'),
-              signInGoogle: t.t('account.signInGoogle'),
-              restore: t.t('premium.restore'),
-              activate: t.t('account.activate'),
-              confirmTitle: t.t('account.confirmTitle'),
-              confirmMessage: t.t('account.confirmMessage'),
-              cancel: t.t('account.cancel'),
-              confirm: t.t('account.confirm'),
-              active: t.t('account.active'),
-              inactive: t.t('account.inactive'),
-              notLinked: t.t('account.notLinked'),
-              failed: t.t('account.failed'),
-              success: t.t('account.success'),
-              deleteAccount: t.t('account.delete'),
-              deleteMessage: t.t('account.deleteMessage'),
-              deleteAccepted: t.t('account.deleteAccepted'),
-              manageSubscriptions: t.t('account.manageSubscriptions'),
-              deletionHelp: t.t('account.deletionHelp'),
-            ))));
+            labels: AccountDeviceLabels.localized(t))));
     if (!mounted) return;
     if (deleted == true) {
       setState(() {
@@ -1402,14 +1454,88 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
     });
   }
 
+  Future<void> _refreshFromToolbar() async {
+    if (_bootstrapping || _isBusy) return;
+    if (!_ready) {
+      _bootstrapFuture = _bootstrap();
+      await _bootstrapFuture;
+      unawaited(_drainSharedInputs());
+    } else {
+      await _refreshScreenState();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final compactToolbar = MediaQuery.sizeOf(context).width < 400 ||
+        MediaQuery.textScalerOf(context).scale(14) > 18;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.t('app.title')),
+        title: Text(t.t('app.title'),
+            maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
+          PopupMenuButton<bool>(
+            key: const ValueKey('scan-premium-menu'),
+            tooltip: t.t(_isPremium ? 'subscription.title' : 'premium.cta'),
+            enabled: _ready && !_sessionInvalid && !_isBusy,
+            onSelected: (restore) {
+              if (restore) {
+                _restorePurchases();
+              } else {
+                _onPremiumPressed();
+              }
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: false,
+                child: Text(
+                    t.t(_isPremium ? 'subscription.title' : 'premium.cta')),
+              ),
+              PopupMenuItem(value: true, child: Text(t.t('premium.restore'))),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.workspace_premium_outlined, size: 18),
+                  const SizedBox(width: 4),
+                  Text(t.t('premium.badge'),
+                      style: Theme.of(context).textTheme.labelSmall),
+                ]),
+              ),
+            ),
+          ),
+          if (compactToolbar)
+            PopupMenuButton<bool>(
+              key: const ValueKey('scan-tools-menu'),
+              onSelected: (refresh) {
+                if (refresh) {
+                  _refreshFromToolbar();
+                } else {
+                  Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (_) => const MailboxPermissionsPage()));
+                }
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                    value: false, child: Text(t.t('mailbox.permissions'))),
+                PopupMenuItem(
+                    value: true,
+                    enabled: !_bootstrapping && !_isBusy,
+                    child: Text(t.t('actions.refresh'))),
+              ],
+            ),
+          if (!compactToolbar)
+            IconButton(
+              tooltip: t.t('mailbox.permissions'),
+              icon: const Icon(Icons.no_accounts_outlined),
+              onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => const MailboxPermissionsPage())),
+            ),
           IconButton(
             onPressed: _ready && !_isBusy && !_sessionInvalid
                 ? () => _openAccountDevicePage()
@@ -1419,255 +1545,302 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
                 : Icons.manage_accounts_outlined),
             tooltip: t.t('account.title'),
           ),
-          IconButton(
-            onPressed: (_bootstrapping || _isBusy)
-                ? null
-                : () async {
-                    if (!_ready) {
-                      _bootstrapFuture = _bootstrap();
-                      await _bootstrapFuture;
-                      unawaited(_drainSharedInputs());
-                    } else {
-                      await _refreshScreenState();
-                    }
-                  },
-            icon: const Icon(Icons.refresh),
-            tooltip: t.t('actions.refresh'),
-          ),
+          if (!compactToolbar)
+            IconButton(
+              onPressed:
+                  (_bootstrapping || _isBusy) ? null : _refreshFromToolbar,
+              icon: const Icon(Icons.refresh),
+              tooltip: t.t('actions.refresh'),
+            ),
         ],
       ),
       body: SafeArea(
-        child: ListView(
-          controller: _resultScroll,
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 24),
-          children: [
-            BrandHero(
-                title: t.t('ui.scanHeadline'), subtitle: t.t('scan.subtitle')),
-            const SizedBox(height: 4),
-            Text(
-              t.t(
-                'scan.maxLength',
-                params: {
-                  'max': _maxInputLength.toString(),
-                },
-              ),
-              style: Theme.of(context).textTheme.bodySmall,
-              textAlign: TextAlign.start,
+        child: CustomScrollView(controller: _resultScroll, slivers: [
+          SliverToBoxAdapter(
+              child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ShieldMark(size: 48),
+                const SizedBox(width: 12),
+                Expanded(
+                    child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t.t('ui.scanHeadline'),
+                        style: Theme.of(context).textTheme.titleLarge),
+                    const SizedBox(height: 4),
+                    Text(t.t('scan.subtitle'),
+                        style: Theme.of(context).textTheme.bodySmall),
+                  ],
+                )),
+              ],
             ),
-            const SizedBox(height: 16),
-            BrandPanel(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                  Text(t.t('scan.input.label'),
-                      style: Theme.of(context).textTheme.titleSmall),
-                  const SizedBox(height: 8),
-                  Semantics(
-                      label: t.t('scan.input.label'),
-                      child: TextField(
-                        controller: _controller,
-                        minLines: 3,
-                        maxLines: 3,
-                        maxLength: _maxInputLength,
-                        decoration: InputDecoration(
-                          hintText: t.t('scan.example'),
-                          hintMaxLines: _examplePlaceholderMaxLines,
-                          suffixIcon: IconButton(
-                            tooltip: MaterialLocalizations.of(context)
-                                .pasteButtonLabel,
-                            onPressed: _isBusy ? null : _pasteInput,
-                            icon: const Icon(Icons.content_paste_outlined),
-                          ),
-                        ),
-                        textAlign: TextAlign.start,
-                      )),
-                  const SizedBox(height: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        child: FilledButton(
-                          onPressed: (!_ready ||
-                                  _controller.text.trim().isEmpty ||
-                                  _sessionInvalid ||
-                                  _subscriptionPending ||
-                                  _isBusy ||
-                                  _isWeeklyScanLimitReached ||
-                                  _hasVisibleMatchingTextResult)
-                              ? null
-                              : _scan,
-                          child: _loading
-                              ? const SizedBox(
-                                  height: 18,
-                                  width: 18,
-                                  child:
-                                      CircularProgressIndicator(strokeWidth: 2),
-                                )
-                              : Text(t.t('scan.button')),
-                        ),
+          )),
+          PinnedHeaderSliver(
+              child: ColoredBox(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 8),
+                    child: ScanModeSelector(
+                      selected: _mode,
+                      onChanged: _isBusy
+                          ? null
+                          : (mode) {
+                              FocusManager.instance.primaryFocus?.unfocus();
+                              if (_resultScroll.hasClients) {
+                                _resultScroll.jumpTo(0);
+                              }
+                              setState(() => _mode = mode);
+                            },
+                    ),
+                  ))),
+          SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 24),
+              sliver: SliverList.list(
+                children: [
+                  if (_mode == ScanMode.text) ...[
+                    Text(
+                      t.t(
+                        'scan.maxLength',
+                        params: {
+                          'max': _maxInputLength.toString(),
+                        },
                       ),
-                      const SizedBox(height: 8),
-                      if (_hasInput)
-                        OutlinedButton.icon(
-                          onPressed: _isBusy ? null : _clear,
-                          icon: const Icon(Icons.delete_outline),
-                          label: Text(t.t('actions.clear')),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                ])),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: (_isBusy || !_canAnalyzeMedia) ? null : _analyzeImage,
-              icon: _imageScanLoading
-                  ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.image_outlined),
-              label: Text(t.t(_imageScanLoading
-                  ? 'scan.image.extracting'
-                  : 'scan.media.image')),
-            ),
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              onPressed: (_isBusy || !_canAnalyzeMedia) ? null : _analyzeVideo,
-              icon: _videoScanLoading
-                  ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.video_library_outlined),
-              label: Text(t.t(_videoScanLoading
-                  ? 'scan.video.analyzing'
-                  : 'scan.media.video')),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(top: 6),
-              child: Text(t.t('scan.video.maxDuration')),
-            ),
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              key: const Key('email-pick'),
-              onPressed: (_isBusy || !_canAnalyzeMedia) ? null : _pickEmail,
-              icon: _emailScanLoading || _emailPickerLoading
-                  ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.email_outlined),
-              label: Text(t.t('email.title')),
-            ),
-            if (_subscriptionPending)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 6),
-                child: Text(t.t('premium.activating')),
-              ),
-            if (_ready &&
-                !_sessionInvalid &&
-                !_isPremium &&
-                !_canAnalyzeMedia &&
-                !_subscriptionPending)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 8),
-                child: Text(t.t(_isWeeklyScanLimitReached
-                    ? 'errors.weeklyLimitExceeded'
-                    : 'scan.media.freeRestriction')),
-              ),
-            const SizedBox(height: 12),
-            const SizedBox(height: 8),
-            _AiQuotaHint(
-              isPremium: _isPremium,
-              lastResult: _lastResult,
-              quota: _aiQuota,
-            ),
-            const SizedBox(height: 4),
-            _WeeklyQuotaHint(
-              isPremium: _isPremium,
-              lastResult: _lastResult,
-              quota: _aiQuota,
-            ),
-            if (!_isPremium && _aiQuota?.resetAt != null)
-              WeeklyResetHint(
-                resetAt: _aiQuota!.resetAt!,
-                timeZone: _aiQuota!.timeZone ?? _api.timeZone,
-              ),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: (!_ready || _sessionInvalid || _isBusy)
-                  ? null
-                  : _onPremiumPressed,
-              icon: const Icon(Icons.workspace_premium_outlined),
-              label: Text(
-                  _isPremium ? t.t('subscription.title') : t.t('premium.cta')),
-            ),
-            TextButton(
-              onPressed: (!_ready || _sessionInvalid || _isBusy)
-                  ? null
-                  : _restorePurchases,
-              child: Text(t.t('premium.restore')),
-            ),
-            const SizedBox(height: 6),
-            if (_noticeKey != null)
-              Container(
-                padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: Colors.amber.withValues(alpha: 0.12),
-                  border: Border.all(
-                    color: Colors.amber.withValues(alpha: 0.35),
-                  ),
-                ),
-                child: Text(
-                  t.t(_noticeKey!),
-                  style: const TextStyle(color: ShieldDesign.amber),
-                  textAlign: TextAlign.start,
-                ),
-              ),
-            if (_noticeKey != null) const SizedBox(height: 10),
-            if (_errorKey != null)
-              Text(
-                t.t(_errorKey!),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            if (_errorMessage != null)
-              Text(
-                _errorMessage!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            const SizedBox(height: 6),
-            if (_emailAnalysisResult != null ||
-                _videoAnalysisResult != null ||
-                _mediaAnalysisResult != null ||
-                _lastResult != null)
-              KeyedSubtree(
-                key: _resultKey,
-                child: Column(children: [
-                  if (_hasUnreadableHiddenContent)
-                    Card(
-                        child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(t.t('result.hiddenContentUnreadable')),
-                    )),
-                  if (_videoAnalysisResult != null)
-                    VideoAnalysisCard(result: _videoAnalysisResult!),
-                  if (_mediaAnalysisResult != null)
-                    MediaAnalysisCard(result: _mediaAnalysisResult!),
-                  if (_emailAnalysisResult != null) ...[
-                    EmailEvidenceCard(result: _emailAnalysisResult!),
-                    ScanResultCard(
-                      result: _emailAnalysisResult!.assessment,
-                      scopeNotice: [
-                        t.t('email.scope'),
-                        t.t('email.limitation.headers_not_verified'),
-                        t.t('email.limitation.links_not_visited'),
-                        t.t('email.limitation.attachments_not_analyzed'),
-                      ].join('\n'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                      textAlign: TextAlign.start,
+                    ),
+                    const SizedBox(height: 16),
+                    BrandPanel(
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                          Text(t.t('scan.input.label'),
+                              style: Theme.of(context).textTheme.titleSmall),
+                          const SizedBox(height: 8),
+                          Semantics(
+                              label: t.t('scan.input.label'),
+                              child: TextField(
+                                key: const ValueKey('scan-text-input'),
+                                controller: _controller,
+                                minLines: 3,
+                                maxLines: 3,
+                                maxLength: _maxInputLength,
+                                decoration: InputDecoration(
+                                  hintText: t.t('scan.example'),
+                                  hintMaxLines: _examplePlaceholderMaxLines,
+                                  suffixIcon: IconButton(
+                                    tooltip: MaterialLocalizations.of(context)
+                                        .pasteButtonLabel,
+                                    onPressed: _isBusy ? null : _pasteInput,
+                                    icon: const Icon(
+                                        Icons.content_paste_outlined),
+                                  ),
+                                ),
+                                textAlign: TextAlign.start,
+                              )),
+                          const SizedBox(height: 12),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              SizedBox(
+                                child: FilledButton(
+                                  onPressed: (!_ready ||
+                                          _controller.text.trim().isEmpty ||
+                                          _sessionInvalid ||
+                                          _subscriptionPending ||
+                                          _isBusy ||
+                                          _isWeeklyScanLimitReached ||
+                                          _hasVisibleMatchingTextResult)
+                                      ? null
+                                      : _scan,
+                                  child: _loading
+                                      ? const SizedBox(
+                                          height: 18,
+                                          width: 18,
+                                          child: CircularProgressIndicator(
+                                              strokeWidth: 2),
+                                        )
+                                      : Text(t.t('scan.button')),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              if (_hasInput)
+                                OutlinedButton.icon(
+                                  onPressed: _isBusy ? null : _clear,
+                                  icon: const Icon(Icons.delete_outline),
+                                  label: Text(t.t('actions.clear')),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                        ])),
+                  ],
+                  if (_mode == ScanMode.image) ...[
+                    const SizedBox(height: 16),
+                    OutlinedButton.icon(
+                      key: const ValueKey('scan-image-pick'),
+                      onPressed:
+                          (_isBusy || !_canAnalyzeMedia) ? null : _analyzeImage,
+                      icon: _imageScanLoading
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Icon(Icons.image_outlined),
+                      label: Text(t.t(_imageScanLoading
+                          ? 'scan.image.extracting'
+                          : 'scan.media.image')),
                     ),
                   ],
-                  if (_lastResult != null) ScanResultCard(result: _lastResult!),
-                ]),
-              ),
-          ],
-        ),
+                  if (_mode == ScanMode.video) ...[
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      key: const ValueKey('scan-video-pick'),
+                      onPressed:
+                          (_isBusy || !_canAnalyzeMedia) ? null : _analyzeVideo,
+                      icon: _videoScanLoading
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Icon(Icons.video_library_outlined),
+                      label: Text(t.t(_videoScanLoading
+                          ? 'scan.video.analyzing'
+                          : 'scan.media.video')),
+                    ),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(top: 6),
+                      child: Text(t.t('scan.video.maxDuration')),
+                    ),
+                  ],
+                  if (_mode == ScanMode.email) ...[
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      key: const Key('email-pick'),
+                      onPressed:
+                          (_isBusy || !_canAnalyzeMedia) ? null : _pickEmail,
+                      icon: _emailScanLoading || _emailPickerLoading
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Icon(Icons.email_outlined),
+                      label: Text(t.t('email.title')),
+                    ),
+                    if (MailboxConfig.enabled) ...[
+                      const SizedBox(height: 10),
+                      OutlinedButton.icon(
+                        key: const Key('mailbox-connect'),
+                        onPressed: (_isBusy || !_canAnalyzeMedia)
+                            ? null
+                            : _openMailbox,
+                        icon: const Icon(Icons.mail_outline),
+                        label: Text(t.t('mailbox.open')),
+                      ),
+                    ],
+                  ],
+                  if (_subscriptionPending)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(top: 6),
+                      child: Text(t.t('premium.activating')),
+                    ),
+                  if (_mode != ScanMode.text &&
+                      _ready &&
+                      !_sessionInvalid &&
+                      !_isPremium &&
+                      !_canAnalyzeMedia &&
+                      !_subscriptionPending)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(top: 8),
+                      child: Text(t.t(_isWeeklyScanLimitReached
+                          ? 'errors.weeklyLimitExceeded'
+                          : 'scan.media.freeRestriction')),
+                    ),
+                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
+                  _AiQuotaHint(
+                    isPremium: _isPremium,
+                    lastResult: _lastResult,
+                    quota: _aiQuota,
+                  ),
+                  const SizedBox(height: 4),
+                  _WeeklyQuotaHint(
+                    isPremium: _isPremium,
+                    lastResult: _lastResult,
+                    quota: _aiQuota,
+                  ),
+                  if (!_isPremium && _aiQuota?.resetAt != null)
+                    WeeklyResetHint(
+                      resetAt: _aiQuota!.resetAt!,
+                      timeZone: _aiQuota!.timeZone ?? _api.timeZone,
+                    ),
+                  const SizedBox(height: 6),
+                  if (_noticeKey != null)
+                    Container(
+                      padding:
+                          const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        color: Colors.amber.withValues(alpha: 0.12),
+                        border: Border.all(
+                          color: Colors.amber.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Text(
+                        t.t(_noticeKey!),
+                        style: const TextStyle(color: ShieldDesign.amber),
+                        textAlign: TextAlign.start,
+                      ),
+                    ),
+                  if (_noticeKey != null) const SizedBox(height: 10),
+                  if (_errorKey != null)
+                    Text(
+                      t.t(_errorKey!),
+                      style:
+                          TextStyle(color: Theme.of(context).colorScheme.error),
+                    ),
+                  if (_errorMessage != null)
+                    Text(
+                      _errorMessage!,
+                      style:
+                          TextStyle(color: Theme.of(context).colorScheme.error),
+                    ),
+                  const SizedBox(height: 6),
+                  if (_emailAnalysisResult != null ||
+                      _videoAnalysisResult != null ||
+                      _mediaAnalysisResult != null ||
+                      _lastResult != null)
+                    KeyedSubtree(
+                      key: _resultKey,
+                      child: Column(children: [
+                        if (_hasUnreadableHiddenContent)
+                          Card(
+                              child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Text(t.t('result.hiddenContentUnreadable')),
+                          )),
+                        if (_videoAnalysisResult != null)
+                          VideoAnalysisCard(result: _videoAnalysisResult!),
+                        if (_mediaAnalysisResult != null)
+                          MediaAnalysisCard(result: _mediaAnalysisResult!),
+                        if (_emailAnalysisResult != null) ...[
+                          EmailEvidenceCard(result: _emailAnalysisResult!),
+                          ScanResultCard(
+                            result: _emailAnalysisResult!.assessment,
+                            scopeNotice: [
+                              t.t('email.scope'),
+                              t.t('email.limitation.headers_not_verified'),
+                              t.t('email.limitation.links_not_visited'),
+                              t.t('email.limitation.attachments_not_analyzed'),
+                            ].join('\n'),
+                          ),
+                        ],
+                        if (_lastResult != null)
+                          ScanResultCard(result: _lastResult!),
+                      ]),
+                    ),
+                ],
+              )),
+        ]),
       ),
     );
   }

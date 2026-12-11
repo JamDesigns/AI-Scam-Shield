@@ -1,6 +1,6 @@
 # Adatvédelmi tájékoztató – AI Scam Shield
 
-Utolsó frissítés: 2026-12-06
+Utolsó frissítés: 2026-12-11
 
 Az AI Scam Shield szöveget, URL-címeket, képeket és rövid videókat elemez a lehetséges csalások és manipulációra utaló jelek felismeréséhez. Ez a tájékoztató ismerteti az alkalmazás és szolgáltatásai által kezelt információkat.
 
@@ -17,6 +17,16 @@ A beküldendő tartalmat beillesztéssel, fájl kiválasztásával vagy az alkal
 ## Eredeti e-mail-fájlok
 
 Megerősítése után az alkalmazás feltölti a kiválasztott vagy megosztott eredeti .eml-fájlt, postaláda-hozzáférés nélkül. Fejléceket, szöveget, HTML-t, hivatkozásokat és melléklet-metaadatokat (név, típus, méret) dolgoz fel, nem a mellékletek tartalmát. A kiszolgáló a művelet után, hiba esetén is eltávolítja az ideiglenes fájlokat. Az MI csak korlátozott kivonatokat és jeleket kap. Az előzmények korlátozott összefoglalókat, fejlécértékeket, hivatkozásokat, rejtett szövegrészleteket, metaadatokat és eredményeket tárolhatnak, az eredeti .eml-fájlt, a teljes levéltörzset és mellékleteket nem. A szolgáltatók meglévő adatmegőrzési feltételei továbbra is érvényesek.
+
+## Postafiók csatlakoztatása
+
+Kísérleti kapcsolat. Még szükséges a szolgáltató beállítása és az ellenőrzés valódi eszközön.
+
+A szolgáltató a teljes postafiók olvasásához kér engedélyt, nem csak egyetlen üzenethez. Ez a kapcsolat az üzenetek fejléceit olvassa be, hogy kiválaszthasson egy levelet. A kiválasztott üzenet eredetije csak a kiválasztásakor töltődik le. A hozzáférési tokenek az alkalmazás ezen munkamenetében maradnak, és nem kerülnek a szerverünkre. Mielőtt az eredetit elemzésre elküldenénk, külön megerősítést kérünk. Az oldal bezárásával a helyi kapcsolat törlődik, de a szolgáltatónak adott engedély nem vonódik vissza.
+
+Az üzenet kiválasztásakor az eredetije a memóriába töltődik. Az elemzés csak a következő képernyőn adott megerősítés után indul. Az üzenet HTML-tartalmát és hivatkozásait soha nem nyitjuk meg.
+
+Nyisd meg a szolgáltatót, válaszd ki a fiókot és keresd meg az AI Scam Shield alkalmazást a hozzáférés eltávolításához. Ott erősítsd meg; az oldal megnyitása nem von vissza engedélyt. Az összes kapcsolat törlése az app bejelentkezését is érintheti. A hozzájárulást a szolgáltató őrzi; szerverünk nem tárol engedélynyilvántartást vagy levelezési tokeneket.
 
 ## Az információk felhasználása
 
@@ -55,4 +65,4 @@ A frissítéseket az alkalmazásban és ezen az oldalon tesszük közzé, módos
 ## Kapcsolat
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

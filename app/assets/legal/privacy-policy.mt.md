@@ -1,6 +1,6 @@
 # Politika tal-Privatezza – AI Scam Shield
 
-Aġġornat l-aħħar: 2026-12-06
+Aġġornat l-aħħar: 2026-12-11
 
 AI Scam Shield janalizza test, URLs, stampi u vidjows qosra biex jidentifika frodi possibbli u sinjali ta' manipulazzjoni. Din il-politika tiddeskrivi l-informazzjoni pproċessata mill-app u mis-servizzi tagħha.
 
@@ -17,6 +17,16 @@ Int tagħżel il-kontenut li tibgħat billi tippejstjah, tagħżel fajl jew taqs
 ## Fajls oriġinali tal-email
 
 Wara l-konferma tiegħek, l-app ittella' l-fajl oriġinali .eml magħżul jew maqsum, mingħajr aċċess għall-inbox. Jiġu pproċessati intestaturi, test, HTML, links u metadati tal-annessi (isem, tip, daqs), mhux il-kontenut tagħhom. Il-fajls temporanji jitneħħew wara l-operazzjoni, anki jekk tfalli. Siltiet u indikazzjonijiet limitati biss jintbagħtu lill-IA. L-istorja tista' żżomm sommarji limitati, valuri tal-intestaturi, links, siltiet ta' test moħbi, metadati u riżultati, qatt il-fajl .eml oriġinali, il-korp sħiħ jew il-kontenut tal-annessi. Il-kundizzjonijiet eżistenti taż-żamma tal-fornituri jibqgħu japplikaw.
+
+## Qabbad kaxxa tal-posta
+
+Konnessjoni sperimentali. Għad iridu jsiru l-konfigurazzjoni tal-fornitur u l-verifika fuq apparat reali.
+
+Il-fornitur se jitlob permess biex jaqra l-kaxxa tal-posta tiegħek, mhux messaġġ wieħed biss. Din il-konnessjoni taqra l-intestaturi tal-messaġġi biex tkun tista’ tagħżel messaġġ. L-oriġinal magħżul jitniżżel biss meta tagħżlu. It-tokens jibqgħu f’din is-sessjoni tal-app u ma jintbagħtux lis-server tagħna. Qabel nibagħtu l-oriġinal għall-analiżi, nitolbuk konferma separata. Meta tagħlaq din il-paġna, din il-konnessjoni lokali tintesa, iżda l-permess mogħti lill-fornitur ma jiġix revokat.
+
+Meta tagħżel messaġġ, l-oriġinal tiegħu jitniżżel fil-memorja. L-analiżi ma tibdiex qabel ma tikkonferma fuq l-iskrin li jmiss. L-HTML u l-links tal-messaġġ qatt ma jinfetħu.
+
+Iftaħ il-fornitur, agħżel il-kont u sib AI Scam Shield biex tneħħi l-aċċess. Ikkonferma hemm; il-ftuħ ta’ din il-paġna ma jirrevokax permessi. It-tneħħija tal-konnessjonijiet kollha tista’ taffettwa wkoll id-dħul fl-app. Il-fornitur iżomm il-kunsens; is-server tagħna ma jżommx reġistru ta’ permessi jew tokens tal-email.
 
 ## Kif tintuża l-informazzjoni
 
@@ -55,4 +65,4 @@ L-aġġornamenti se jiġu ppubblikati fl-app u f'din il-paġna b'data riveduta. 
 ## Kuntatt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

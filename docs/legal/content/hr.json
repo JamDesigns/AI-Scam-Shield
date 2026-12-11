@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Poveži poštanski sandučić",
+        "paragraphs": [
+          "Eksperimentalna veza. Još su potrebni postavljanje davatelja usluge i provjera na stvarnom uređaju.",
+          "Davatelj usluge zatražit će dopuštenje za čitanje vašeg poštanskog sandučića, a ne samo jedne poruke. Ova veza čita zaglavlja poruka kako biste mogli odabrati poruku. Izvornik odabrane poruke preuzima se tek kada je odaberete. Pristupni tokeni ostaju u ovoj sesiji aplikacije i ne šalju se našem poslužitelju. Prije slanja izvornika na analizu zasebno ćemo zatražiti vašu potvrdu. Zatvaranjem ove stranice zaboravlja se lokalna veza, ali se ne opoziva dopuštenje davatelja usluge.",
+          "Odabirom poruke njezin se izvornik preuzima u memoriju. Analiza ne počinje dok je ne potvrdite na sljedećem zaslonu. HTML sadržaj i poveznice u poruci nikada se ne otvaraju.",
+          "Otvorite pružatelja, odaberite račun i pronađite AI Scam Shield za uklanjanje pristupa. Potvrdite tamo; otvaranje ove stranice ne opoziva dozvole. Uklanjanje svih veza može utjecati i na prijavu u aplikaciju. Pružatelj čuva privolu; naš poslužitelj ne čuva registar dozvola ni tokene pošte."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kako se informacije upotrebljavaju",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Opseg i ograničenja e-pošte",
         "paragraphs": [
           "Analiza e-pošte zahtijeva dostupnu analizu umjetnom inteligencijom ili Premium i prihvaća izvorne datoteke .eml do 5 MiB. Djelomična je: privici, ugniježđene poruke, datoteke .msg te šifrirani ili zaštićeni sadržaj ne analiziraju se. HTML i skripte ne izvršavaju se, a poveznice i udaljeni resursi ne otvaraju se. Zaglavlja, uključujući tvrdnje SPF/DKIM, nisu provjerena. Provjere ne jamče otkrivanje svega skrivenog sadržaja, autentičnost ili sigurnost."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Poveži poštanski sandučić",
+        "paragraphs": [
+          "Eksperimentalna veza. Još su potrebni postavljanje davatelja usluge i provjera na stvarnom uređaju.",
+          "Davatelj usluge zatražit će dopuštenje za čitanje vašeg poštanskog sandučića, a ne samo jedne poruke. Ova veza čita zaglavlja poruka kako biste mogli odabrati poruku. Izvornik odabrane poruke preuzima se tek kada je odaberete. Pristupni tokeni ostaju u ovoj sesiji aplikacije i ne šalju se našem poslužitelju. Prije slanja izvornika na analizu zasebno ćemo zatražiti vašu potvrdu. Zatvaranjem ove stranice zaboravlja se lokalna veza, ali se ne opoziva dopuštenje davatelja usluge.",
+          "Odabirom poruke njezin se izvornik preuzima u memoriju. Analiza ne počinje dok je ne potvrdite na sljedećem zaslonu. HTML sadržaj i poveznice u poruci nikada se ne otvaraju.",
+          "Otvorite pružatelja, odaberite račun i pronađite AI Scam Shield za uklanjanje pristupa. Potvrdite tamo; otvaranje ove stranice ne opoziva dozvole. Uklanjanje svih veza može utjecati i na prijavu u aplikaciju. Pružatelj čuva privolu; naš poslužitelj ne čuva registar dozvola ni tokene pošte."
         ]
       },
       {

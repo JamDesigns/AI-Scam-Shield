@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Ligar uma caixa de correio",
+        "paragraphs": [
+          "Ligação experimental. Ainda é necessário configurar o fornecedor e validar o funcionamento num dispositivo real.",
+          "O fornecedor pedirá autorização para ler a sua caixa de correio, não apenas uma mensagem. Esta ligação lê os cabeçalhos das mensagens para que possa escolher uma mensagem. O original selecionado só é transferido quando o escolhe. Os tokens permanecem nesta sessão da aplicação e não são enviados para o nosso servidor. Antes de enviar o original para análise, pediremos uma confirmação separada. Ao fechar esta página, a ligação local é esquecida, mas a autorização concedida ao fornecedor não é revogada.",
+          "Ao selecionar uma mensagem, o respetivo original é transferido para a memória. A análise só começa depois de confirmar no ecrã seguinte. O HTML e as ligações da mensagem nunca são abertos.",
+          "Abre o fornecedor, escolhe a conta e procura AI Scam Shield para retirar o acesso. Confirma aí; abrir esta página não revoga permissões. Eliminar todas as ligações também pode afetar o início de sessão na app. O fornecedor conserva o consentimento; não guardamos registos de permissões nem tokens de correio no servidor."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Como são utilizadas as informações",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Âmbito e limitações do e-mail",
         "paragraphs": [
           "A análise de e-mail requer uma análise com IA disponível ou Premium e aceita ficheiros .eml originais até 5 MiB. É parcial: anexos, mensagens aninhadas, ficheiros .msg e conteúdo encriptado ou protegido não são analisados. HTML e scripts não são executados, nem são abertas ligações ou recursos remotos. Os cabeçalhos, incluindo alegações SPF/DKIM, não são verificados. As verificações não garantem detetar todo o conteúdo oculto, autenticidade ou segurança."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Ligar uma caixa de correio",
+        "paragraphs": [
+          "Ligação experimental. Ainda é necessário configurar o fornecedor e validar o funcionamento num dispositivo real.",
+          "O fornecedor pedirá autorização para ler a sua caixa de correio, não apenas uma mensagem. Esta ligação lê os cabeçalhos das mensagens para que possa escolher uma mensagem. O original selecionado só é transferido quando o escolhe. Os tokens permanecem nesta sessão da aplicação e não são enviados para o nosso servidor. Antes de enviar o original para análise, pediremos uma confirmação separada. Ao fechar esta página, a ligação local é esquecida, mas a autorização concedida ao fornecedor não é revogada.",
+          "Ao selecionar uma mensagem, o respetivo original é transferido para a memória. A análise só começa depois de confirmar no ecrã seguinte. O HTML e as ligações da mensagem nunca são abertos.",
+          "Abre o fornecedor, escolhe a conta e procura AI Scam Shield para retirar o acesso. Confirma aí; abrir esta página não revoga permissões. Eliminar todas as ligações também pode afetar o início de sessão na app. O fornecedor conserva o consentimento; não guardamos registos de permissões nem tokens de correio no servidor."
         ]
       },
       {

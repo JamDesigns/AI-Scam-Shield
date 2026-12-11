@@ -1,6 +1,6 @@
 # Pravila privatnosti – AI Scam Shield
 
-Posljednje ažuriranje: 2026-12-06
+Posljednje ažuriranje: 2026-12-11
 
 AI Scam Shield analizira tekst, URL-ove, slike i kratke videozapise kako bi prepoznao moguće prijevare i znakove manipulacije. Ova pravila opisuju informacije koje obrađuju aplikacija i njezine usluge.
 
@@ -17,6 +17,16 @@ Sadržaj za slanje birate lijepljenjem, odabirom datoteke ili dijeljenjem s apli
 ## Izvorne datoteke e-pošte
 
 Nakon vaše potvrde aplikacija šalje odabranu ili podijeljenu izvornu datoteku .eml, bez pristupa sandučiću. Obrađuju se zaglavlja, tekst, HTML, poveznice i metapodaci privitaka (naziv, vrsta, veličina), ne njihov sadržaj. Poslužitelj uklanja privremene datoteke nakon postupka, uključujući neuspjeh. Umjetnoj inteligenciji šalju se samo ograničeni izdvojeni sadržaj i pokazatelji. Povijest može zadržati ograničene sažetke, vrijednosti zaglavlja, poveznice, isječke skrivenog teksta, metapodatke i rezultate, nikada izvorni .eml, cijelo tijelo ili sadržaj privitaka. Postojeći uvjeti čuvanja podataka pružatelja i dalje vrijede.
+
+## Poveži poštanski sandučić
+
+Eksperimentalna veza. Još su potrebni postavljanje davatelja usluge i provjera na stvarnom uređaju.
+
+Davatelj usluge zatražit će dopuštenje za čitanje vašeg poštanskog sandučića, a ne samo jedne poruke. Ova veza čita zaglavlja poruka kako biste mogli odabrati poruku. Izvornik odabrane poruke preuzima se tek kada je odaberete. Pristupni tokeni ostaju u ovoj sesiji aplikacije i ne šalju se našem poslužitelju. Prije slanja izvornika na analizu zasebno ćemo zatražiti vašu potvrdu. Zatvaranjem ove stranice zaboravlja se lokalna veza, ali se ne opoziva dopuštenje davatelja usluge.
+
+Odabirom poruke njezin se izvornik preuzima u memoriju. Analiza ne počinje dok je ne potvrdite na sljedećem zaslonu. HTML sadržaj i poveznice u poruci nikada se ne otvaraju.
+
+Otvorite pružatelja, odaberite račun i pronađite AI Scam Shield za uklanjanje pristupa. Potvrdite tamo; otvaranje ove stranice ne opoziva dozvole. Uklanjanje svih veza može utjecati i na prijavu u aplikaciju. Pružatelj čuva privolu; naš poslužitelj ne čuva registar dozvola ni tokene pošte.
 
 ## Kako se informacije upotrebljavaju
 
@@ -55,4 +65,4 @@ Ažuriranja će biti objavljena u aplikaciji i na ovoj stranici s izmijenjenim d
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

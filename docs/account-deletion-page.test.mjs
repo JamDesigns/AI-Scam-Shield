@@ -10,6 +10,8 @@ test('external deletion resource covers every supported locale and ownership gui
   for (const locale of locales) assert.ok(html.includes(`data-locale="${locale}"`));
   assert.equal((html.match(/data-locale=/g) || []).length, locales.length);
   assert.ok(html.includes('mailto:'));
+  assert.ok(html.includes('mailto:aiscamshield@gmail.com'));
+  assert.equal(html.includes('joseangel.mosquera@gmail.com'), false);
   assert.ok(html.includes('verify ownership'));
   assert.ok(html.includes('not automatically cancelled'));
   assert.ok(html.includes('backup copies'));

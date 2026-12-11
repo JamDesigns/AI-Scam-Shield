@@ -1,6 +1,6 @@
 # Politique de confidentialité – AI Scam Shield
 
-Dernière mise à jour: 2026-12-06
+Dernière mise à jour: 2026-12-11
 
 AI Scam Shield analyse des textes, des URL, des images et de courtes vidéos afin de repérer d'éventuelles escroqueries et des signes de manipulation. Cette politique décrit les informations traitées par l'application et ses services.
 
@@ -17,6 +17,16 @@ Vous choisissez le contenu à envoyer en le collant, en sélectionnant un fichie
 ## Fichiers e-mail originaux
 
 Après votre confirmation, l'app envoie le .eml original sélectionné ou partagé, sans accéder à votre boîte de réception. Sont traités les en-têtes, le texte, le HTML, les liens et les métadonnées des pièces jointes (nom, type, taille), pas leur contenu. Le serveur supprime les fichiers temporaires après l'opération, y compris en cas d'échec. Seuls des extraits et indices limités sont envoyés à l'IA. L'historique peut conserver des résumés limités, valeurs d'en-têtes, liens, extraits de texte masqué, métadonnées et résultats, jamais le .eml original, le corps complet ou le contenu des pièces jointes. Les conditions de conservation des prestataires existants restent applicables.
+
+## Connecter une boîte mail
+
+Connexion expérimentale. La configuration du fournisseur et la validation sur un appareil réel restent nécessaires.
+
+Le fournisseur demandera l’autorisation de lire votre boîte mail, pas seulement un message. Cette connexion lit les en-têtes des messages pour vous permettre d’en choisir un. L’original du message sélectionné n’est téléchargé que lorsque vous le choisissez. Les jetons d’accès restent dans cette session de l’application et ne sont pas envoyés à notre serveur. Avant d’envoyer l’original pour analyse, nous vous demanderons une confirmation distincte. Fermer cette page oublie la connexion locale, mais ne révoque pas l’autorisation accordée au fournisseur.
+
+La sélection d’un message télécharge son original en mémoire. L’analyse ne commence qu’après votre confirmation sur l’écran suivant. Le code HTML et les liens du message ne sont jamais ouverts.
+
+Ouvrez votre fournisseur, choisissez le compte et cherchez AI Scam Shield pour retirer l’accès. Confirmez sur son site ; ouvrir cette page ne révoque aucun droit. Supprimer toutes les connexions peut aussi affecter la connexion à l’app. Le fournisseur conserve le consentement ; notre serveur ne conserve ni registre des autorisations ni jetons de messagerie.
 
 ## Utilisation des informations
 
@@ -55,4 +65,4 @@ Les mises à jour seront publiées dans l'application et sur cette page avec une
 ## Contact
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Pripojiť poštovú schránku",
+        "paragraphs": [
+          "Experimentálne pripojenie. Stále je potrebné nastavenie poskytovateľa a overenie na skutočnom zariadení.",
+          "Poskytovateľ požiada o povolenie čítať vašu poštovú schránku, nie iba jednu správu. Toto pripojenie číta hlavičky správ, aby ste si mohli vybrať správu. Originál vybranej správy sa stiahne až po jej výbere. Tokeny zostávajú v tejto relácii aplikácie a neposielajú sa na náš server. Pred odoslaním originálu na analýzu vás požiadame o samostatné potvrdenie. Zatvorením tejto stránky sa zabudne miestne pripojenie, no povolenie u poskytovateľa sa nezruší.",
+          "Výberom správy sa jej originál stiahne do pamäte. Analýza sa začne až po vašom potvrdení na nasledujúcej obrazovke. HTML správy ani odkazy sa nikdy neotvárajú.",
+          "Otvorte poskytovateľa, vyberte účet a nájdite AI Scam Shield na odstránenie prístupu. Potvrďte tam; otvorenie tejto stránky oprávnenia neodvolá. Odstránenie všetkých prepojení môže ovplyvniť aj prihlásenie do aplikácie. Súhlas uchováva poskytovateľ; náš server neukladá register oprávnení ani poštové tokeny."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Ako sa informácie používajú",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Rozsah a obmedzenia e-mailov",
         "paragraphs": [
           "Analýza e-mailov vyžaduje dostupnú analýzu AI alebo Premium a prijíma pôvodné súbory .eml do 5 MiB. Je čiastočná: prílohy, vnorené správy, súbory .msg ani šifrovaný alebo chránený obsah sa neanalyzujú. HTML ani skripty sa nespúšťajú a odkazy ani vzdialené zdroje sa neotvárajú. Hlavičky vrátane tvrdení SPF/DKIM nie sú overené. Kontroly nezaručujú odhalenie všetkého skrytého obsahu, pravosť ani bezpečnosť."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Pripojiť poštovú schránku",
+        "paragraphs": [
+          "Experimentálne pripojenie. Stále je potrebné nastavenie poskytovateľa a overenie na skutočnom zariadení.",
+          "Poskytovateľ požiada o povolenie čítať vašu poštovú schránku, nie iba jednu správu. Toto pripojenie číta hlavičky správ, aby ste si mohli vybrať správu. Originál vybranej správy sa stiahne až po jej výbere. Tokeny zostávajú v tejto relácii aplikácie a neposielajú sa na náš server. Pred odoslaním originálu na analýzu vás požiadame o samostatné potvrdenie. Zatvorením tejto stránky sa zabudne miestne pripojenie, no povolenie u poskytovateľa sa nezruší.",
+          "Výberom správy sa jej originál stiahne do pamäte. Analýza sa začne až po vašom potvrdení na nasledujúcej obrazovke. HTML správy ani odkazy sa nikdy neotvárajú.",
+          "Otvorte poskytovateľa, vyberte účet a nájdite AI Scam Shield na odstránenie prístupu. Potvrďte tam; otvorenie tejto stránky oprávnenia neodvolá. Odstránenie všetkých prepojení môže ovplyvniť aj prihlásenie do aplikácie. Súhlas uchováva poskytovateľ; náš server neukladá register oprávnení ani poštové tokeny."
         ]
       },
       {

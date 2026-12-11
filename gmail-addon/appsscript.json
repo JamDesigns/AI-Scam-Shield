@@ -1,0 +1,24 @@
+{
+  "timeZone": "Europe/Madrid",
+  "dependencies": {},
+  "exceptionLogging": "NONE",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/gmail.addons.execute",
+    "https://www.googleapis.com/auth/gmail.addons.current.message.action"
+  ],
+  "addOns": {
+    "common": {
+      "name": "AI Scam Shield RAW PoC",
+      "logoUrl": "https://www.gstatic.com/images/icons/material/system/2x/security_black_48dp.png"
+    },
+    "gmail": {
+      "contextualTriggers": [
+        {
+          "unconditional": {},
+          "onTriggerFunction": "onGmailMessageOpen"
+        }
+      ]
+    }
+  }
+}

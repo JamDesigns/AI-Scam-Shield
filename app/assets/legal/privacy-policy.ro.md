@@ -1,6 +1,6 @@
 # Politica de confidențialitate – AI Scam Shield
 
-Ultima actualizare: 2026-12-06
+Ultima actualizare: 2026-12-11
 
 AI Scam Shield analizează texte, URL-uri, imagini și videoclipuri scurte pentru a identifica posibile înșelătorii și semne de manipulare. Această politică descrie informațiile prelucrate de aplicație și de serviciile sale.
 
@@ -17,6 +17,16 @@ Alegeți conținutul de trimis prin lipire, selectarea unui fișier sau partajar
 ## Fișiere e-mail originale
 
 După confirmarea ta, aplicația încarcă fișierul .eml original selectat sau distribuit, fără acces la căsuța poștală. Sunt procesate antetele, textul, HTML, linkurile și metadatele atașamentelor (nume, tip, dimensiune), nu conținutul lor. Serverul elimină fișierele temporare după operație, inclusiv în caz de eroare. Către IA sunt trimise doar conținut extras și indicii limitate. Istoricul poate păstra rezumate limitate, valori ale antetelor, linkuri, fragmente de text ascuns, metadate și rezultate, niciodată fișierul .eml original, corpul complet sau conținutul atașamentelor. Condițiile existente de păstrare ale furnizorilor rămân aplicabile.
+
+## Conectează o căsuță poștală
+
+Conexiune experimentală. Sunt încă necesare configurarea furnizorului și verificarea pe un dispozitiv real.
+
+Furnizorul va solicita permisiunea de a citi căsuța ta poștală, nu doar un mesaj. Această conexiune citește antetele mesajelor pentru a-ți permite să alegi un mesaj. Originalul selectat este descărcat doar când îl alegi. Tokenurile rămân în această sesiune a aplicației și nu sunt trimise serverului nostru. Înainte de a trimite originalul pentru analiză, îți vom cere o confirmare separată. Închiderea acestei pagini elimină conexiunea locală, dar nu revocă permisiunea acordată furnizorului.
+
+Selectarea unui mesaj descarcă originalul său în memorie. Analiza începe doar după confirmarea ta în ecranul următor. Codul HTML și linkurile mesajului nu sunt deschise niciodată.
+
+Deschide furnizorul, alege contul și caută AI Scam Shield pentru a elimina accesul. Confirmă acolo; deschiderea acestei pagini nu revocă permisiunile. Eliminarea tuturor conexiunilor poate afecta și autentificarea în aplicație. Furnizorul păstrează consimțământul; serverul nostru nu păstrează un registru al permisiunilor sau tokenuri de e-mail.
 
 ## Cum sunt utilizate informațiile
 
@@ -55,4 +65,4 @@ Actualizările vor fi publicate în aplicație și pe această pagină cu o dat�
 ## Contact
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

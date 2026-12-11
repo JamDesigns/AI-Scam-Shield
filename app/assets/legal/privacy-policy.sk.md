@@ -1,6 +1,6 @@
 # Zásady ochrany osobných údajov – AI Scam Shield
 
-Posledná aktualizácia: 2026-12-06
+Posledná aktualizácia: 2026-12-11
 
 AI Scam Shield analyzuje text, adresy URL, obrázky a krátke videá s cieľom odhaliť možné podvody a známky manipulácie. Tieto zásady opisujú informácie spracúvané aplikáciou a jej službami.
 
@@ -17,6 +17,16 @@ Obsah na odoslanie vyberáte vložením, výberom súboru alebo zdieľaním s ap
 ## Pôvodné e-mailové súbory
 
 Po vašom potvrdení aplikácia odošle vybraný alebo zdieľaný pôvodný .eml, bez prístupu k schránke. Spracujú sa hlavičky, text, HTML, odkazy a metadáta príloh (názov, typ, veľkosť), nie ich obsah. Server po operácii odstráni dočasné súbory, aj v prípade chyby. AI dostane len obmedzený extrahovaný obsah a indície. História môže uchovávať obmedzené súhrny, hodnoty hlavičiek, odkazy, úryvky skrytého textu, metadáta a výsledky, nikdy pôvodný .eml, celé telo ani obsah príloh. Existujúce podmienky uchovávania údajov poskytovateľov naďalej platia.
+
+## Pripojiť poštovú schránku
+
+Experimentálne pripojenie. Stále je potrebné nastavenie poskytovateľa a overenie na skutočnom zariadení.
+
+Poskytovateľ požiada o povolenie čítať vašu poštovú schránku, nie iba jednu správu. Toto pripojenie číta hlavičky správ, aby ste si mohli vybrať správu. Originál vybranej správy sa stiahne až po jej výbere. Tokeny zostávajú v tejto relácii aplikácie a neposielajú sa na náš server. Pred odoslaním originálu na analýzu vás požiadame o samostatné potvrdenie. Zatvorením tejto stránky sa zabudne miestne pripojenie, no povolenie u poskytovateľa sa nezruší.
+
+Výberom správy sa jej originál stiahne do pamäte. Analýza sa začne až po vašom potvrdení na nasledujúcej obrazovke. HTML správy ani odkazy sa nikdy neotvárajú.
+
+Otvorte poskytovateľa, vyberte účet a nájdite AI Scam Shield na odstránenie prístupu. Potvrďte tam; otvorenie tejto stránky oprávnenia neodvolá. Odstránenie všetkých prepojení môže ovplyvniť aj prihlásenie do aplikácie. Súhlas uchováva poskytovateľ; náš server neukladá register oprávnení ani poštové tokeny.
 
 ## Ako sa informácie používajú
 
@@ -55,4 +65,4 @@ Aktualizácie budú zverejnené v aplikácii a na tejto stránke s upraveným d�
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

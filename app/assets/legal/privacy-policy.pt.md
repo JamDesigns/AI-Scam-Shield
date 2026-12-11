@@ -1,6 +1,6 @@
 # Política de Privacidade – AI Scam Shield
 
-Última atualização: 2026-12-06
+Última atualização: 2026-12-11
 
 O AI Scam Shield analisa texto, URL, imagens e vídeos curtos para identificar possíveis burlas e sinais de manipulação. Esta política descreve as informações tratadas pela aplicação e pelos seus serviços.
 
@@ -17,6 +17,16 @@ O utilizador escolhe o conteúdo a enviar colando-o, selecionando um ficheiro ou
 ## Ficheiros de e-mail originais
 
 Após a sua confirmação, a app envia o .eml original selecionado ou partilhado, sem aceder à caixa de correio. São processados cabeçalhos, texto, HTML, ligações e metadados dos anexos (nome, tipo, tamanho), não o seu conteúdo. O servidor remove os ficheiros temporários após a operação, incluindo em caso de falha. Apenas conteúdo extraído e indícios limitados são enviados à IA. O histórico pode conservar resumos limitados, valores de cabeçalhos, ligações, excertos de texto oculto, metadados e resultados, nunca o .eml original, o corpo completo ou o conteúdo dos anexos. Continuam a aplicar-se as condições de conservação dos fornecedores existentes.
+
+## Ligar uma caixa de correio
+
+Ligação experimental. Ainda é necessário configurar o fornecedor e validar o funcionamento num dispositivo real.
+
+O fornecedor pedirá autorização para ler a sua caixa de correio, não apenas uma mensagem. Esta ligação lê os cabeçalhos das mensagens para que possa escolher uma mensagem. O original selecionado só é transferido quando o escolhe. Os tokens permanecem nesta sessão da aplicação e não são enviados para o nosso servidor. Antes de enviar o original para análise, pediremos uma confirmação separada. Ao fechar esta página, a ligação local é esquecida, mas a autorização concedida ao fornecedor não é revogada.
+
+Ao selecionar uma mensagem, o respetivo original é transferido para a memória. A análise só começa depois de confirmar no ecrã seguinte. O HTML e as ligações da mensagem nunca são abertos.
+
+Abre o fornecedor, escolhe a conta e procura AI Scam Shield para retirar o acesso. Confirma aí; abrir esta página não revoga permissões. Eliminar todas as ligações também pode afetar o início de sessão na app. O fornecedor conserva o consentimento; não guardamos registos de permissões nem tokens de correio no servidor.
 
 ## Como são utilizadas as informações
 
@@ -55,4 +65,4 @@ As atualizações serão publicadas na aplicação e nesta página com uma data 
 ## Contacto
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

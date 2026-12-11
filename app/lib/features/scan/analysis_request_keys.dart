@@ -52,6 +52,11 @@ class AnalysisRequestKeys {
   static String textSignature(String input, String language) =>
       sha256.convert(utf8.encode('text\n$language\n$input')).toString();
 
+  /// Same signature as an imported .eml with the same bytes and language.
+  static String emailBytesSignature(List<int> bytes, String language) => sha256
+      .convert(utf8.encode('email\n$language\n\n${sha256.convert(bytes)}'))
+      .toString();
+
   static Future<String> fileSignature({
     required String path,
     required String modality,

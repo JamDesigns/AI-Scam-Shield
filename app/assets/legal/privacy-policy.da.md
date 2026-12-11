@@ -1,6 +1,6 @@
 # Privatlivspolitik – AI Scam Shield
 
-Senest opdateret: 2026-12-06
+Senest opdateret: 2026-12-11
 
 AI Scam Shield analyserer tekst, URL'er, billeder og korte videoer for at finde mulige svindelforsøg og tegn på manipulation. Denne politik beskriver de oplysninger, som appen og dens tjenester behandler.
 
@@ -17,6 +17,16 @@ Du vælger det indhold, du vil indsende, ved at indsætte det, vælge en fil ell
 ## Originale e-mailfiler
 
 Efter din bekræftelse uploader appen den originale .eml, du vælger eller deler, uden adgang til din indbakke. Mailhoveder, tekst, HTML, links og metadata om vedhæftninger (navn, type, størrelse) behandles, ikke deres indhold. Serveren fjerner midlertidige filer efter operationen, også ved fejl. Kun begrænset udtrukket indhold og tegn sendes til AI. Historikken kan gemme begrænsede resuméer, mailhovedværdier, links, uddrag af skjult tekst, metadata og resultater, aldrig den rå .eml, hele mailteksten eller vedhæftningernes indhold. Udbydernes eksisterende opbevaringsvilkår gælder fortsat.
+
+## Tilslut en postkasse
+
+Eksperimentel forbindelse. Udbyderen skal stadig konfigureres, og forbindelsen skal valideres på en rigtig enhed.
+
+Udbyderen vil bede om tilladelse til at læse din postkasse, ikke kun én besked. Denne forbindelse læser beskedernes headere, så du kan vælge en besked. Den valgte original hentes først, når du vælger beskeden. Adgangstokens bliver i denne appsession og sendes ikke til vores server. Før originalen sendes til analyse, beder vi om en særskilt bekræftelse. Når du lukker denne side, glemmes den lokale forbindelse, men udbyderens tilladelse tilbagekaldes ikke.
+
+Når du vælger en besked, hentes originalen til hukommelsen. Analysen starter først, når du bekræfter på den næste skærm. Beskedens HTML og links åbnes aldrig.
+
+Åbn din udbyder, vælg kontoen og find AI Scam Shield for at fjerne adgangen. Bekræft dér; åbning af denne side tilbagekalder ikke tilladelser. Fjernelse af alle forbindelser kan også påvirke login i appen. Udbyderen gemmer samtykket; vores server gemmer hverken et tilladelsesregister eller mailtokens.
 
 ## Sådan bruges oplysningerne
 
@@ -55,4 +65,4 @@ Opdateringer offentliggøres i appen og på denne side med en revideret dato. Ko
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

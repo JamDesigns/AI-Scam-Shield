@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Tilslut en postkasse",
+        "paragraphs": [
+          "Eksperimentel forbindelse. Udbyderen skal stadig konfigureres, og forbindelsen skal valideres på en rigtig enhed.",
+          "Udbyderen vil bede om tilladelse til at læse din postkasse, ikke kun én besked. Denne forbindelse læser beskedernes headere, så du kan vælge en besked. Den valgte original hentes først, når du vælger beskeden. Adgangstokens bliver i denne appsession og sendes ikke til vores server. Før originalen sendes til analyse, beder vi om en særskilt bekræftelse. Når du lukker denne side, glemmes den lokale forbindelse, men udbyderens tilladelse tilbagekaldes ikke.",
+          "Når du vælger en besked, hentes originalen til hukommelsen. Analysen starter først, når du bekræfter på den næste skærm. Beskedens HTML og links åbnes aldrig.",
+          "Åbn din udbyder, vælg kontoen og find AI Scam Shield for at fjerne adgangen. Bekræft dér; åbning af denne side tilbagekalder ikke tilladelser. Fjernelse af alle forbindelser kan også påvirke login i appen. Udbyderen gemmer samtykket; vores server gemmer hverken et tilladelsesregister eller mailtokens."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Sådan bruges oplysningerne",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "E-mailens omfang og begrænsninger",
         "paragraphs": [
           "E-mailanalyse kræver en tilgængelig AI-analyse eller Premium og accepterer originale .eml-filer op til 5 MiB. Analysen er delvis: vedhæftninger, indlejrede beskeder, .msg-filer og krypteret eller beskyttet indhold analyseres ikke. HTML og scripts udføres ikke, og links eller eksterne ressourcer åbnes ikke. Mailhoveder, herunder SPF/DKIM-påstande, er ikke verificeret. Kontroller garanterer ikke opdagelse af alt skjult indhold, ægthed eller sikkerhed."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Tilslut en postkasse",
+        "paragraphs": [
+          "Eksperimentel forbindelse. Udbyderen skal stadig konfigureres, og forbindelsen skal valideres på en rigtig enhed.",
+          "Udbyderen vil bede om tilladelse til at læse din postkasse, ikke kun én besked. Denne forbindelse læser beskedernes headere, så du kan vælge en besked. Den valgte original hentes først, når du vælger beskeden. Adgangstokens bliver i denne appsession og sendes ikke til vores server. Før originalen sendes til analyse, beder vi om en særskilt bekræftelse. Når du lukker denne side, glemmes den lokale forbindelse, men udbyderens tilladelse tilbagekaldes ikke.",
+          "Når du vælger en besked, hentes originalen til hukommelsen. Analysen starter først, når du bekræfter på den næste skærm. Beskedens HTML og links åbnes aldrig.",
+          "Åbn din udbyder, vælg kontoen og find AI Scam Shield for at fjerne adgangen. Bekræft dér; åbning af denne side tilbagekalder ikke tilladelser. Fjernelse af alle forbindelser kan også påvirke login i appen. Udbyderen gemmer samtykket; vores server gemmer hverken et tilladelsesregister eller mailtokens."
         ]
       },
       {

@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Een postvak verbinden",
+        "paragraphs": [
+          "Experimentele verbinding. De provider moet nog worden ingesteld en de werking moet op een echt apparaat worden gecontroleerd.",
+          "De provider vraagt toestemming om je postvak te lezen, niet alleen één bericht. Deze verbinding leest berichtkoppen zodat je een bericht kunt kiezen. Het gekozen origineel wordt pas gedownload wanneer je het selecteert. Tokens blijven in deze appsessie en worden niet naar onze server gestuurd. Voordat we het origineel voor analyse versturen, vragen we je afzonderlijk om bevestiging. Als je deze pagina sluit, wordt deze lokale verbinding vergeten, maar de toestemming bij de provider wordt niet ingetrokken.",
+          "Als je een bericht kiest, wordt het origineel naar het geheugen gedownload. De analyse begint pas nadat je dit op het volgende scherm bevestigt. De HTML en links in het bericht worden nooit geopend.",
+          "Open je provider, kies het account en zoek AI Scam Shield om toegang in te trekken. Bevestig daar; deze pagina openen trekt geen rechten in. Alle verbindingen verwijderen kan ook het aanmelden bij de app beïnvloeden. De provider bewaart je toestemming; onze server bewaart geen toestemmingsregister of e-mailtokens."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Hoe informatie wordt gebruikt",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Bereik en beperkingen van e-mail",
         "paragraphs": [
           "E-mailanalyse vereist een beschikbare AI-analyse of Premium en accepteert oorspronkelijke .eml-bestanden tot 5 MiB. De analyse is gedeeltelijk: bijlagen, geneste berichten, .msg-bestanden en versleutelde of beveiligde inhoud worden niet geanalyseerd. HTML en scripts worden niet uitgevoerd en links of externe bronnen worden niet geopend. Headers, inclusief SPF/DKIM-claims, zijn niet geverifieerd. Controles garanderen niet dat alle verborgen inhoud wordt gevonden, of dat de inhoud echt of veilig is."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Een postvak verbinden",
+        "paragraphs": [
+          "Experimentele verbinding. De provider moet nog worden ingesteld en de werking moet op een echt apparaat worden gecontroleerd.",
+          "De provider vraagt toestemming om je postvak te lezen, niet alleen één bericht. Deze verbinding leest berichtkoppen zodat je een bericht kunt kiezen. Het gekozen origineel wordt pas gedownload wanneer je het selecteert. Tokens blijven in deze appsessie en worden niet naar onze server gestuurd. Voordat we het origineel voor analyse versturen, vragen we je afzonderlijk om bevestiging. Als je deze pagina sluit, wordt deze lokale verbinding vergeten, maar de toestemming bij de provider wordt niet ingetrokken.",
+          "Als je een bericht kiest, wordt het origineel naar het geheugen gedownload. De analyse begint pas nadat je dit op het volgende scherm bevestigt. De HTML en links in het bericht worden nooit geopend.",
+          "Open je provider, kies het account en zoek AI Scam Shield om toegang in te trekken. Bevestig daar; deze pagina openen trekt geen rechten in. Alle verbindingen verwijderen kan ook het aanmelden bij de app beïnvloeden. De provider bewaart je toestemming; onze server bewaart geen toestemmingsregister of e-mailtokens."
         ]
       },
       {
