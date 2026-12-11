@@ -33,3 +33,16 @@ The preceding targeted Flutter suite passed 239 tests. Release preparation repea
 Update the existing Play installation without uninstalling. Verify retained preferences, session, history and Premium identity. Test Google authorization, cancellation, selecting a synthetic message, cancelling analysis without quota consumption, explicit analysis confirmation, leaving the selector, and permission withdrawal. Validate subscription status using the actual Play account; the Xiaomi's local test entitlement is not a Play purchase.
 
 Distribute only to the existing Alpha closed-testing track. Do not change production access, countries, testers, billing, provider approvals or signing keys as part of this release.
+
+## Verified artifact and submission — 11 December 2026
+
+- Code commit: `43ce621ae348634b0b707ab27ebd27350d281ad5`, merged into main through [PR #32](https://github.com/JamDesigns/AI-Scam-Shield/pull/32), merge commit `9a8834acf24c192d1a67360c0079c22543195aef`.
+- [GitHub CI run 36](https://github.com/JamDesigns/AI-Scam-Shield/actions/runs/48768961068): all jobs passed. Final local Flutter suite: 594 passed; 25 optional visual tests skipped (separate physical evidence above). Full analyzer: no issues. Seven legal tests and generated-output checks passed.
+- AAB: `AI-Scam-Shield-3.4.1-13-play.aab`, 129,915,879 bytes. SHA-256: `55b00863c87ccc04cbf598b0131f23f2c34107f50db9b70f1103295d8aa39867`.
+- Upload certificate SHA-256: `7f6821d3c305dbaccd2b376cc8773c320fdea5c698a202e37d51a17b54fb5a77`, identical to version 12. All eight protected configuration/signing/environment files matched their previous hashes; Android permissions and SDK range remain unchanged. OAuth activities and Java dependencies are the reviewed additions from this branch.
+- Bundle validation and signature verification passed. Bundle alignment is `PAGE_ALIGNMENT_16K`; all required 64-bit ELF checks passed; all 87 generated diagnostic APKs passed `zipalign -c -P 16 4`. No runtime 16 KB device acceptance is claimed.
+- All 25 packaged catalogs/privacy documents matched source. All 50 public GitHub Pages legal documents matched the updated source after deployment.
+- Google Play accepted the AAB as version `13 (3.4.1)`, API 24+, target 36, three ABIs. The review screen reported no lost compatible devices.
+- Submitted one Alpha change at 100% of the existing closed-testing audience. Publication management was already disabled and was not changed. The observed final state was **Changes in review**, with automatic checks pending before Google's review. Submission is not approval or confirmed Play availability. No production rollout was requested.
+
+Local verification outputs are retained under ignored `local-validation/outputs/release-13-*`. The S22 must wait for Play availability and then update its existing installation; mailbox, purchase and deletion acceptance remain pending as described above.
