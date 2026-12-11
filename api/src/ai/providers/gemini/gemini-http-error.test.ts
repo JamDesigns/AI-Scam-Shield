@@ -31,11 +31,11 @@ describe("bounded Gemini HTTP error diagnostics", () => {
     expect(cancel).toHaveBeenCalledOnce();
   });
   it("propagates safe diagnostics from the actual adapter without retrying", async () => {
-    const fetchMock = vi.fn(async () => response({ status: "UNAVAILABLE", message: "High demand private@example.invalid" }));
+    const fetchMock = vi.fn(async () => response({ status: "PERMISSION_DENIED", message: "private@example.invalid" }, 403));
     vi.stubGlobal("fetch", fetchMock);
     try {
       const provider = new GeminiAiProvider({ baseUrl: "https://generativelanguage.googleapis.com/v1beta", model: "fixture", apiKey: "synthetic" });
-      await expect(provider.requestJson({ prompt: "synthetic", schema: { type: "object", properties: {} } })).rejects.toMatchObject({ upstreamReason: "capacity" });
+      await expect(provider.requestJson({ prompt: "synthetic", schema: { type: "object", properties: {} } })).rejects.toMatchObject({ upstreamRpcStatus: "PERMISSION_DENIED" });
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally { vi.unstubAllGlobals(); }
   });

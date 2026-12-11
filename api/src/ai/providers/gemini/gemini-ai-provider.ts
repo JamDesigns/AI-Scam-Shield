@@ -1,7 +1,23 @@
 import type { AiProvider, AiProviderRequest } from "../../ai-provider.js";
 import { outputTokenLimit, reportUsage, tokenCount } from "../../provider-usage.js";
 import { withDeadline } from "../../../runtime-deadline.js";
-import { geminiHttpError } from "./gemini-http-error.js";
+import { GeminiHttpError, geminiHttpError } from "./gemini-http-error.js";
+
+function retryPause(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const abort = () => {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", abort);
+      reject(signal.reason);
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", abort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", abort, { once: true });
+    if (signal.aborted) abort();
+  });
+}
 
 export type GeminiAiProviderConfig = {
   baseUrl: string;
@@ -47,7 +63,22 @@ export class GeminiAiProvider implements AiProvider {
   }
 
   async requestJson<T = unknown>(params: AiProviderRequest): Promise<T> {
-    return withDeadline((signal) => this.performRequest<T>({ ...params, signal }), params, "Gemini request");
+    const deadlineAt = Date.now() + (params.timeoutMs ?? 80_000);
+    return withDeadline(async (signal) => {
+      for (let attempt = 0; ; attempt++) {
+        signal.throwIfAborted();
+        try { return await this.performRequest<T>({ ...params, signal }); }
+        catch (error) {
+          signal.throwIfAborted();
+          // Retry only an explicit unavailable response: no replay after success,
+          // ambiguous network failures, timeouts, quota errors or content refusals.
+          if (!(error instanceof GeminiHttpError) || error.upstreamStatus !== 503 || attempt >= 2) throw error;
+          const delayMs = Math.max(1000 * 2 ** attempt + Math.floor(Math.random() * 251), error.retryAfterMs ?? 0);
+          if (delayMs >= deadlineAt - Date.now()) throw error;
+          await retryPause(delayMs, signal);
+        }
+      }
+    }, params, "Gemini request");
   }
 
   private async performRequest<T>(params: AiProviderRequest): Promise<T> {

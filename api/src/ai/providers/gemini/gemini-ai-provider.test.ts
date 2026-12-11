@@ -51,7 +51,7 @@ describe("Gemini native provider", () => {
     respond(body);
     await expect(new GeminiAiProvider(config).requestJson(request)).rejects.toThrow();
   });
-  it("does not expose HTTP error bodies or retry paid calls", async () => {
+  it("does not expose HTTP error bodies or retry quota failures", async () => {
     const fetchMock = vi.fn(async () => ({ ok: false, status: 429, text: async () => "sensitive synthetic upstream body" }));
     vi.stubGlobal("fetch", fetchMock);
     await expect(new GeminiAiProvider(config).requestJson(request)).rejects.toThrow("Gemini request failed (429)");

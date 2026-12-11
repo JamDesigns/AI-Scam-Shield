@@ -93,7 +93,7 @@ Each adapter can report a typed `AiProviderUsage` to an optional per-request `on
 
 The observer is also called before rejecting a truncated/blocked/invalid assessment when the provider returned usage. It must not change user quota accounting. A failing observer cannot change the analysis result. There is no global mutable `lastUsage`, which would mix simultaneous device requests. Index/database persistence and cost dashboards are separate integration work; this patch does not claim they already exist.
 
-For per-operation metering, the coordinator can wrap the provider at the operation boundary and inject `onUsage` into every `requestJson` invocation. Use the server operation ID and attempt ID outside the public assessment object. Do not log prompts, media, transcripts, API keys or raw errors. Do not count HTTP failures without usage as zero-cost: reconcile them against provider usage exports. Provider errors are sanitized; no automatic retries are added because retries can create extra charges.
+For per-operation metering, the coordinator can wrap the provider at the operation boundary and inject `onUsage` into every `requestJson` invocation. Use the server operation ID and attempt ID outside the public assessment object. Do not log prompts, media, transcripts, API keys or raw errors. Do not count HTTP failures without usage as zero-cost: reconcile them against provider usage exports. Provider errors are sanitized. Since 11 December 2026, Gemini retries explicit HTTP 503 responses at most twice within the original deadline; other errors and providers are not retried. See [availability retry limits and billing considerations](gemini-availability-retries.md).
 
 ## Current public price references
 

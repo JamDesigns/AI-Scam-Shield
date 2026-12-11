@@ -1,6 +1,7 @@
 import type pg from "pg";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { completeScanOperation, failScanOperation, reserveScanOperation, type ScanReservation } from "./scan-operations.js";
+import { GeminiAiProvider } from "./ai/providers/gemini/gemini-ai-provider.js";
 
 // A transactional in-memory PostgreSQL double. The row lock really blocks concurrent clients;
 // there is no real DB, migration, provider or user data in these tests.
@@ -82,6 +83,26 @@ async function reserve(store: TransactionalStore, key: string, kind: "text" | "i
 }
 
 describe("atomic operation lifecycle", () => {
+  it("keeps Gemini's internal saturation retries inside one charged email operation", async () => {
+    const store = new TransactionalStore();
+    const operation = await reserve(store, "gemini-saturation", "email");
+    const fetchMock = vi.fn()
+      .mockImplementationOnce(() => new Response('{"error":{"status":"UNAVAILABLE"}}', { status: 503 }))
+      .mockImplementationOnce(() => new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"result":"ok"}' }] } }] })));
+    vi.useFakeTimers(); vi.spyOn(Math, "random").mockReturnValue(0); vi.stubGlobal("fetch", fetchMock);
+    try {
+      const provider = new GeminiAiProvider({ baseUrl: "https://generativelanguage.googleapis.com/v1beta", model: "fixture", apiKey: "synthetic" });
+      const pending = provider.requestJson({ prompt: "synthetic", schema: { type: "object", properties: {} } });
+      expect(store.scans).toBe(0); expect(store.aiScans).toBe(0);
+      await vi.advanceTimersByTimeAsync(1000);
+      const analysis = await pending;
+      const result = await completeScanOperation(store.pool(), operation, event, { analysis }, 3);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(store.scans).toBe(1); expect(store.aiScans).toBe(1); expect(store.events.size).toBe(1);
+      expect(await reserveScanOperation(store.pool(), params("gemini-saturation", "email"))).toMatchObject({ replay: true, response: result });
+      expect(store.scans).toBe(1);
+    } finally { vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.useRealTimers(); }
+  });
   it("charges one email import once across retries and preserves the remaining classic quota", async () => {
     const store = new TransactionalStore();
     const failed = await reserve(store, "email-retry", "email");
