@@ -1,9 +1,18 @@
+import { GeminiHttpError, type GeminiFailureReason } from "./ai/providers/gemini/gemini-http-error.js";
+
 /** Fixed labels only: never return provider payloads, mail, URLs or credentials. */
 export function providerFailureDiagnostic(error: unknown): {
   failureKind: "http" | "blocked" | "incomplete" | "invalid_response" | "timeout" | "network" | "unknown";
   upstreamStatus?: number;
+  upstreamRpcStatus?: string;
+  upstreamReason?: GeminiFailureReason;
 } {
   if (!(error instanceof Error)) return { failureKind: "unknown" };
+  if (error instanceof GeminiHttpError) return {
+    failureKind: "http", upstreamStatus: error.upstreamStatus,
+    ...(error.upstreamRpcStatus ? { upstreamRpcStatus: error.upstreamRpcStatus } : {}),
+    upstreamReason: error.upstreamReason,
+  };
   const message = error.message.slice(0, 256);
   const http = /^(?:Gemini|OpenAI|Ollama) request failed \(([45]\d{2})\)$/.exec(message);
   if (http) return { failureKind: "http", upstreamStatus: Number(http[1]) };

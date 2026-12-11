@@ -1,6 +1,7 @@
 import type { AiProvider, AiProviderRequest } from "../../ai-provider.js";
 import { outputTokenLimit, reportUsage, tokenCount } from "../../provider-usage.js";
 import { withDeadline } from "../../../runtime-deadline.js";
+import { geminiHttpError } from "./gemini-http-error.js";
 
 export type GeminiAiProviderConfig = {
   baseUrl: string;
@@ -79,7 +80,7 @@ export class GeminiAiProvider implements AiProvider {
         },
       }),
     });
-    if (!response.ok) throw new Error(`Gemini request failed (${response.status})`);
+    if (!response.ok) throw await geminiHttpError(response);
     let body: GeminiResponse;
     try { body = await response.json() as GeminiResponse; }
     catch { throw new Error("Gemini returned an invalid response body"); }
