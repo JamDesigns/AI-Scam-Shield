@@ -18,6 +18,8 @@ You choose the content to submit by pasting, selecting a file or sharing with th
 
 After your confirmation, the app uploads the original .eml you select or share, not your inbox. Headers, text, HTML, links and attachment metadata (name, type, size) are processed, not attachment contents. The server removes temporary files after the operation, including failures. Only bounded extracted content and evidence go to AI. History may retain bounded summaries, header values, links, hidden-text excerpts, attachment metadata and results, never the raw .eml, full body or attachment contents. Existing provider-retention conditions still apply.
 
+Public DNS records are queried to check signatures and domain policies; the email content is not sent in these queries.
+
 ## Connect a mailbox
 
 Experimental connection. Provider setup and real-device validation are still required.

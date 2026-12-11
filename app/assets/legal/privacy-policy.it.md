@@ -18,6 +18,8 @@ Scegli tu il contenuto da inviare incollandolo, selezionando un file o condivide
 
 Dopo la tua conferma, l'app carica il .eml originale selezionato o condiviso, senza accedere alla casella di posta. Vengono elaborati intestazioni, testo, HTML, link e metadati degli allegati (nome, tipo, dimensione), non il loro contenuto. Il server rimuove i file temporanei dopo l'operazione, anche in caso di errore. All'IA vengono inviati solo estratti e indizi limitati. La cronologia può conservare riepiloghi limitati, valori delle intestazioni, link, estratti di testo nascosto, metadati e risultati, mai il .eml originale, il corpo completo o il contenuto degli allegati. Restano valide le condizioni di conservazione dei fornitori esistenti.
 
+Vengono consultati record DNS pubblici per verificare firme e criteri del dominio; il contenuto dell’email non viene inviato in queste richieste.
+
 ## Collega una casella e-mail
 
 Connessione sperimentale. Sono ancora necessarie la configurazione del provider e la verifica su un dispositivo reale.

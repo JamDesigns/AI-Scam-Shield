@@ -18,6 +18,8 @@ A beküldendő tartalmat beillesztéssel, fájl kiválasztásával vagy az alkal
 
 Megerősítése után az alkalmazás feltölti a kiválasztott vagy megosztott eredeti .eml-fájlt, postaláda-hozzáférés nélkül. Fejléceket, szöveget, HTML-t, hivatkozásokat és melléklet-metaadatokat (név, típus, méret) dolgoz fel, nem a mellékletek tartalmát. A kiszolgáló a művelet után, hiba esetén is eltávolítja az ideiglenes fájlokat. Az MI csak korlátozott kivonatokat és jeleket kap. Az előzmények korlátozott összefoglalókat, fejlécértékeket, hivatkozásokat, rejtett szövegrészleteket, metaadatokat és eredményeket tárolhatnak, az eredeti .eml-fájlt, a teljes levéltörzset és mellékleteket nem. A szolgáltatók meglévő adatmegőrzési feltételei továbbra is érvényesek.
 
+Az aláírások és domainszabályok ellenőrzéséhez nyilvános DNS-rekordokat kérdezünk le; a levél tartalmát ezekkel nem küldjük el.
+
 ## Postafiók csatlakoztatása
 
 Kísérleti kapcsolat. Még szükséges a szolgáltató beállítása és az ellenőrzés valódi eszközön.

@@ -18,6 +18,8 @@ Du vælger det indhold, du vil indsende, ved at indsætte det, vælge en fil ell
 
 Efter din bekræftelse uploader appen den originale .eml, du vælger eller deler, uden adgang til din indbakke. Mailhoveder, tekst, HTML, links og metadata om vedhæftninger (navn, type, størrelse) behandles, ikke deres indhold. Serveren fjerner midlertidige filer efter operationen, også ved fejl. Kun begrænset udtrukket indhold og tegn sendes til AI. Historikken kan gemme begrænsede resuméer, mailhovedværdier, links, uddrag af skjult tekst, metadata og resultater, aldrig den rå .eml, hele mailteksten eller vedhæftningernes indhold. Udbydernes eksisterende opbevaringsvilkår gælder fortsat.
 
+Offentlige DNS-poster forespørges for at kontrollere signaturer og domænepolitikker; mailens indhold sendes ikke i disse forespørgsler.
+
 ## Tilslut en postkasse
 
 Eksperimentel forbindelse. Udbyderen skal stadig konfigureres, og forbindelsen skal valideres på en rigtig enhed.

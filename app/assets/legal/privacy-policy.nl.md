@@ -18,6 +18,8 @@ U kiest de inhoud die u indient door deze te plakken, een bestand te selecteren 
 
 Na je bevestiging uploadt de app het oorspronkelijke .eml-bestand dat je selecteert of deelt, zonder toegang tot je inbox. Headers, tekst, HTML, links en bijlagemetadata (naam, type, grootte) worden verwerkt, geen bijlage-inhoud. De server verwijdert tijdelijke bestanden na de bewerking, ook bij fouten. Alleen begrensde uitgelezen inhoud en aanwijzingen gaan naar AI. De geschiedenis kan begrensde samenvattingen, headerwaarden, links, fragmenten verborgen tekst, metadata en resultaten bewaren, nooit het ruwe .eml-bestand, de volledige berichtinhoud of bijlage-inhoud. De bestaande bewaarvoorwaarden van aanbieders blijven gelden.
 
+Openbare DNS-records worden opgevraagd om handtekeningen en domeinbeleid te controleren; de e-mailinhoud wordt niet met deze verzoeken verstuurd.
+
 ## Een postvak verbinden
 
 Experimentele verbinding. De provider moet nog worden ingesteld en de werking moet op een echt apparaat worden gecontroleerd.

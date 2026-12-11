@@ -18,6 +18,8 @@ O utilizador escolhe o conteúdo a enviar colando-o, selecionando um ficheiro ou
 
 Após a sua confirmação, a app envia o .eml original selecionado ou partilhado, sem aceder à caixa de correio. São processados cabeçalhos, texto, HTML, ligações e metadados dos anexos (nome, tipo, tamanho), não o seu conteúdo. O servidor remove os ficheiros temporários após a operação, incluindo em caso de falha. Apenas conteúdo extraído e indícios limitados são enviados à IA. O histórico pode conservar resumos limitados, valores de cabeçalhos, ligações, excertos de texto oculto, metadados e resultados, nunca o .eml original, o corpo completo ou o conteúdo dos anexos. Continuam a aplicar-se as condições de conservação dos fornecedores existentes.
 
+São consultados registos DNS públicos para verificar assinaturas e políticas do domínio; o conteúdo do email não é enviado nessas consultas.
+
 ## Ligar uma caixa de correio
 
 Ligação experimental. Ainda é necessário configurar o fornecedor e validar o funcionamento num dispositivo real.

@@ -18,6 +18,8 @@ Wybierasz treści do przesłania, wklejając je, wybierając plik lub udostępni
 
 Po Twoim potwierdzeniu aplikacja przesyła wybrany lub udostępniony oryginalny plik .eml, bez dostępu do skrzynki odbiorczej. Przetwarzane są nagłówki, tekst, HTML, linki i metadane załączników (nazwa, typ, rozmiar), nie ich zawartość. Serwer usuwa pliki tymczasowe po operacji, także w razie błędu. Do AI trafiają tylko ograniczone wyodrębnione treści i przesłanki. Historia może przechowywać ograniczone podsumowania, wartości nagłówków, linki, fragmenty ukrytego tekstu, metadane i wyniki, nigdy oryginalny .eml, pełną treść wiadomości ani zawartość załączników. Nadal obowiązują dotychczasowe warunki przechowywania danych dostawców.
 
+Publiczne rekordy DNS służą do sprawdzania podpisów i zasad domeny; treść wiadomości nie jest wysyłana w tych zapytaniach.
+
 ## Połącz skrzynkę pocztową
 
 Połączenie eksperymentalne. Nadal wymaga konfiguracji dostawcy i sprawdzenia na rzeczywistym urządzeniu.

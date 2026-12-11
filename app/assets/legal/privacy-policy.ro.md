@@ -18,6 +18,8 @@ Alegeți conținutul de trimis prin lipire, selectarea unui fișier sau partajar
 
 După confirmarea ta, aplicația încarcă fișierul .eml original selectat sau distribuit, fără acces la căsuța poștală. Sunt procesate antetele, textul, HTML, linkurile și metadatele atașamentelor (nume, tip, dimensiune), nu conținutul lor. Serverul elimină fișierele temporare după operație, inclusiv în caz de eroare. Către IA sunt trimise doar conținut extras și indicii limitate. Istoricul poate păstra rezumate limitate, valori ale antetelor, linkuri, fragmente de text ascuns, metadate și rezultate, niciodată fișierul .eml original, corpul complet sau conținutul atașamentelor. Condițiile existente de păstrare ale furnizorilor rămân aplicabile.
 
+Sunt consultate înregistrări DNS publice pentru verificarea semnăturilor și politicilor domeniului; conținutul e-mailului nu este trimis în aceste cereri.
+
 ## Conectează o căsuță poștală
 
 Conexiune experimentală. Sunt încă necesare configurarea furnizorului și verificarea pe un dispozitiv real.

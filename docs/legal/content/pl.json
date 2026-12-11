@@ -27,7 +27,8 @@
         "id": "email",
         "title": "Oryginalne pliki e-mail",
         "paragraphs": [
-          "Po Twoim potwierdzeniu aplikacja przesyła wybrany lub udostępniony oryginalny plik .eml, bez dostępu do skrzynki odbiorczej. Przetwarzane są nagłówki, tekst, HTML, linki i metadane załączników (nazwa, typ, rozmiar), nie ich zawartość. Serwer usuwa pliki tymczasowe po operacji, także w razie błędu. Do AI trafiają tylko ograniczone wyodrębnione treści i przesłanki. Historia może przechowywać ograniczone podsumowania, wartości nagłówków, linki, fragmenty ukrytego tekstu, metadane i wyniki, nigdy oryginalny .eml, pełną treść wiadomości ani zawartość załączników. Nadal obowiązują dotychczasowe warunki przechowywania danych dostawców."
+          "Po Twoim potwierdzeniu aplikacja przesyła wybrany lub udostępniony oryginalny plik .eml, bez dostępu do skrzynki odbiorczej. Przetwarzane są nagłówki, tekst, HTML, linki i metadane załączników (nazwa, typ, rozmiar), nie ich zawartość. Serwer usuwa pliki tymczasowe po operacji, także w razie błędu. Do AI trafiają tylko ograniczone wyodrębnione treści i przesłanki. Historia może przechowywać ograniczone podsumowania, wartości nagłówków, linki, fragmenty ukrytego tekstu, metadane i wyniki, nigdy oryginalny .eml, pełną treść wiadomości ani zawartość załączników. Nadal obowiązują dotychczasowe warunki przechowywania danych dostawców.",
+          "Publiczne rekordy DNS służą do sprawdzania podpisów i zasad domeny; treść wiadomości nie jest wysyłana w tych zapytaniach."
         ]
       },
       {
