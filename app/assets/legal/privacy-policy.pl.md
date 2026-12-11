@@ -1,6 +1,6 @@
 # Polityka prywatności – AI Scam Shield
 
-Ostatnia aktualizacja: 2026-12-06
+Ostatnia aktualizacja: 2026-12-11
 
 AI Scam Shield analizuje teksty, adresy URL, obrazy i krótkie filmy, aby rozpoznawać możliwe oszustwa i oznaki manipulacji. Niniejsza polityka opisuje informacje przetwarzane przez aplikację i jej usługi.
 
@@ -17,6 +17,16 @@ Wybierasz treści do przesłania, wklejając je, wybierając plik lub udostępni
 ## Oryginalne pliki e-mail
 
 Po Twoim potwierdzeniu aplikacja przesyła wybrany lub udostępniony oryginalny plik .eml, bez dostępu do skrzynki odbiorczej. Przetwarzane są nagłówki, tekst, HTML, linki i metadane załączników (nazwa, typ, rozmiar), nie ich zawartość. Serwer usuwa pliki tymczasowe po operacji, także w razie błędu. Do AI trafiają tylko ograniczone wyodrębnione treści i przesłanki. Historia może przechowywać ograniczone podsumowania, wartości nagłówków, linki, fragmenty ukrytego tekstu, metadane i wyniki, nigdy oryginalny .eml, pełną treść wiadomości ani zawartość załączników. Nadal obowiązują dotychczasowe warunki przechowywania danych dostawców.
+
+## Połącz skrzynkę pocztową
+
+Połączenie eksperymentalne. Nadal wymaga konfiguracji dostawcy i sprawdzenia na rzeczywistym urządzeniu.
+
+Dostawca poprosi o zgodę na odczyt skrzynki pocztowej, a nie tylko jednej wiadomości. To połączenie odczytuje nagłówki wiadomości, aby umożliwić Ci wybór wiadomości. Wybrany oryginał jest pobierany dopiero po jego wybraniu. Tokeny pozostają w tej sesji aplikacji i nie są wysyłane na nasz serwer. Przed wysłaniem oryginału do analizy poprosimy Cię o osobne potwierdzenie. Zamknięcie tej strony powoduje zapomnienie lokalnego połączenia, ale nie cofa uprawnień u dostawcy.
+
+Wybranie wiadomości powoduje pobranie jej oryginału do pamięci. Analiza rozpocznie się dopiero po potwierdzeniu na następnym ekranie. Kod HTML wiadomości i odnośniki nigdy nie są otwierane.
+
+Otwórz dostawcę, wybierz konto i znajdź AI Scam Shield, aby usunąć dostęp. Potwierdź tam; otwarcie tej strony nie cofa uprawnień. Usunięcie wszystkich połączeń może też wpłynąć na logowanie do aplikacji. Zgodę przechowuje dostawca; nasz serwer nie przechowuje rejestru uprawnień ani tokenów poczty.
 
 ## Sposób wykorzystania informacji
 
@@ -55,4 +65,4 @@ Aktualizacje będą publikowane w aplikacji i na tej stronie ze zmienioną datą
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

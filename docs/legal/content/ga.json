@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Ceangail bosca poist",
+        "paragraphs": [
+          "Ceangal turgnamhach. Ní mór an soláthraí a chumrú agus an ceangal a bhailíochtú ar ghléas fíor fós.",
+          "Iarrfaidh an soláthraí cead chun do bhosca poist a léamh, ní teachtaireacht amháin. Léann an ceangal seo ceanntásca na dteachtaireachtaí ionas gur féidir leat teachtaireacht a roghnú. Ní íoslódáiltear bunleagan na teachtaireachta roghnaithe go dtí go roghnaíonn tú í. Fanann na comharthaí rochtana sa seisiún seo den aip agus ní sheoltar chuig ár bhfreastalaí iad. Sula seolfar an bunleagan le haghaidh anailíse, iarrfaimid deimhniú ar leith ort. Má dhúnann tú an leathanach seo, déanfar dearmad ar an gceangal áitiúil, ach ní chúlghairfear cead an tsoláthraí.",
+          "Nuair a roghnaíonn tú teachtaireacht, íoslódáiltear a bunleagan sa chuimhne. Ní thosaíonn an anailís go dtí go ndeimhníonn tú í ar an gcéad scáileán eile. Ní osclaítear HTML ná naisc na teachtaireachta riamh.",
+          "Oscail do sholáthraí, roghnaigh an cuntas agus aimsigh AI Scam Shield chun rochtain a bhaint. Deimhnigh ansin; ní chúlghaireann oscailt an leathanaigh seo ceadanna. D’fhéadfadh baint gach naisc cur isteach ar shíniú isteach san aip freisin. Coinníonn an soláthraí an toiliú; ní choinníonn ár bhfreastalaí clár ceadanna ná comharthaí ríomhphoist."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "An chaoi a n-úsáidtear faisnéis",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Raon agus teorainneacha ríomhphoist",
         "paragraphs": [
           "Éilíonn anailís ríomhphoist anailís IS atá ar fáil nó Premium agus glacann sí le bunchomhaid .eml suas le 5 MiB. Is anailís pháirteach í: ní dhéantar anailís ar cheangaltáin, teachtaireachtaí neadaithe, comhaid .msg ná ábhar criptithe nó cosanta. Ní ritear HTML ná scripteanna agus ní osclaítear naisc ná acmhainní cianda. Níl ceanntásca, lena n-áirítear éilimh SPF/DKIM, fíoraithe. Ní ráthaíonn seiceálacha go n-aimseofar gach ábhar folaithe, ná barántúlacht nó sábháilteacht."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Ceangail bosca poist",
+        "paragraphs": [
+          "Ceangal turgnamhach. Ní mór an soláthraí a chumrú agus an ceangal a bhailíochtú ar ghléas fíor fós.",
+          "Iarrfaidh an soláthraí cead chun do bhosca poist a léamh, ní teachtaireacht amháin. Léann an ceangal seo ceanntásca na dteachtaireachtaí ionas gur féidir leat teachtaireacht a roghnú. Ní íoslódáiltear bunleagan na teachtaireachta roghnaithe go dtí go roghnaíonn tú í. Fanann na comharthaí rochtana sa seisiún seo den aip agus ní sheoltar chuig ár bhfreastalaí iad. Sula seolfar an bunleagan le haghaidh anailíse, iarrfaimid deimhniú ar leith ort. Má dhúnann tú an leathanach seo, déanfar dearmad ar an gceangal áitiúil, ach ní chúlghairfear cead an tsoláthraí.",
+          "Nuair a roghnaíonn tú teachtaireacht, íoslódáiltear a bunleagan sa chuimhne. Ní thosaíonn an anailís go dtí go ndeimhníonn tú í ar an gcéad scáileán eile. Ní osclaítear HTML ná naisc na teachtaireachta riamh.",
+          "Oscail do sholáthraí, roghnaigh an cuntas agus aimsigh AI Scam Shield chun rochtain a bhaint. Deimhnigh ansin; ní chúlghaireann oscailt an leathanaigh seo ceadanna. D’fhéadfadh baint gach naisc cur isteach ar shíniú isteach san aip freisin. Coinníonn an soláthraí an toiliú; ní choinníonn ár bhfreastalaí clár ceadanna ná comharthaí ríomhphoist."
         ]
       },
       {

@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Połącz skrzynkę pocztową",
+        "paragraphs": [
+          "Połączenie eksperymentalne. Nadal wymaga konfiguracji dostawcy i sprawdzenia na rzeczywistym urządzeniu.",
+          "Dostawca poprosi o zgodę na odczyt skrzynki pocztowej, a nie tylko jednej wiadomości. To połączenie odczytuje nagłówki wiadomości, aby umożliwić Ci wybór wiadomości. Wybrany oryginał jest pobierany dopiero po jego wybraniu. Tokeny pozostają w tej sesji aplikacji i nie są wysyłane na nasz serwer. Przed wysłaniem oryginału do analizy poprosimy Cię o osobne potwierdzenie. Zamknięcie tej strony powoduje zapomnienie lokalnego połączenia, ale nie cofa uprawnień u dostawcy.",
+          "Wybranie wiadomości powoduje pobranie jej oryginału do pamięci. Analiza rozpocznie się dopiero po potwierdzeniu na następnym ekranie. Kod HTML wiadomości i odnośniki nigdy nie są otwierane.",
+          "Otwórz dostawcę, wybierz konto i znajdź AI Scam Shield, aby usunąć dostęp. Potwierdź tam; otwarcie tej strony nie cofa uprawnień. Usunięcie wszystkich połączeń może też wpłynąć na logowanie do aplikacji. Zgodę przechowuje dostawca; nasz serwer nie przechowuje rejestru uprawnień ani tokenów poczty."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Sposób wykorzystania informacji",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Zakres i ograniczenia e-maili",
         "paragraphs": [
           "Analiza e-maila wymaga dostępnej analizy AI lub Premium i przyjmuje oryginalne pliki .eml do 5 MiB. Jest częściowa: załączniki, zagnieżdżone wiadomości, pliki .msg i treści zaszyfrowane lub chronione nie są analizowane. HTML ani skrypty nie są uruchamiane, a linki i zasoby zdalne nie są otwierane. Nagłówki, w tym twierdzenia SPF/DKIM, nie są weryfikowane. Kontrole nie gwarantują wykrycia całej ukrytej treści, autentyczności ani bezpieczeństwa."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Połącz skrzynkę pocztową",
+        "paragraphs": [
+          "Połączenie eksperymentalne. Nadal wymaga konfiguracji dostawcy i sprawdzenia na rzeczywistym urządzeniu.",
+          "Dostawca poprosi o zgodę na odczyt skrzynki pocztowej, a nie tylko jednej wiadomości. To połączenie odczytuje nagłówki wiadomości, aby umożliwić Ci wybór wiadomości. Wybrany oryginał jest pobierany dopiero po jego wybraniu. Tokeny pozostają w tej sesji aplikacji i nie są wysyłane na nasz serwer. Przed wysłaniem oryginału do analizy poprosimy Cię o osobne potwierdzenie. Zamknięcie tej strony powoduje zapomnienie lokalnego połączenia, ale nie cofa uprawnień u dostawcy.",
+          "Wybranie wiadomości powoduje pobranie jej oryginału do pamięci. Analiza rozpocznie się dopiero po potwierdzeniu na następnym ekranie. Kod HTML wiadomości i odnośniki nigdy nie są otwierane.",
+          "Otwórz dostawcę, wybierz konto i znajdź AI Scam Shield, aby usunąć dostęp. Potwierdź tam; otwarcie tej strony nie cofa uprawnień. Usunięcie wszystkich połączeń może też wpłynąć na logowanie do aplikacji. Zgodę przechowuje dostawca; nasz serwer nie przechowuje rejestru uprawnień ani tokenów poczty."
         ]
       },
       {

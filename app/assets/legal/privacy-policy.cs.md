@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů – AI Scam Shield
 
-Poslední aktualizace: 2026-12-06
+Poslední aktualizace: 2026-12-11
 
 AI Scam Shield analyzuje text, adresy URL, obrázky a krátká videa s cílem odhalit možné podvody a známky manipulace. Tyto zásady popisují informace zpracovávané aplikací a jejími službami.
 
@@ -17,6 +17,16 @@ Obsah k odeslání vybíráte vložením, výběrem souboru nebo sdílením s ap
 ## Původní e-mailové soubory
 
 Po vašem potvrzení aplikace odešle vybraný nebo sdílený původní .eml, bez přístupu ke schránce. Zpracovávají se hlavičky, text, HTML, odkazy a metadata příloh (název, typ, velikost), ne jejich obsah. Server po operaci odstraní dočasné soubory, i při chybě. AI obdrží pouze omezený extrahovaný obsah a indicie. Historie může uchovávat omezené souhrny, hodnoty hlaviček, odkazy, úryvky skrytého textu, metadata příloh a výsledky, nikdy původní .eml, celé tělo ani obsah příloh. Stávající podmínky uchovávání údajů poskytovatelů nadále platí.
+
+## Připojit poštovní schránku
+
+Experimentální připojení. Stále je nutné nastavení poskytovatele a ověření na skutečném zařízení.
+
+Poskytovatel požádá o oprávnění číst vaši poštovní schránku, ne jen jednu zprávu. Toto připojení čte hlavičky zpráv, abyste mohli vybrat e-mail. Originál vybrané zprávy se stáhne až po jejím výběru. Přístupové tokeny zůstávají v této relaci aplikace a neodesílají se na náš server. Před odesláním originálu k analýze vás zvlášť požádáme o potvrzení. Zavřením této stránky se zapomene místní připojení, ale oprávnění udělené poskytovateli se neodvolá.
+
+Výběrem zprávy se její originál stáhne do paměti. Analýza začne až po potvrzení na další obrazovce. HTML obsah ani odkazy ve zprávě se nikdy neotevírají.
+
+Otevřete poskytovatele, vyberte účet a najděte AI Scam Shield pro odebrání přístupu. Potvrďte tam; otevření této stránky oprávnění neodvolá. Odebrání všech propojení může ovlivnit i přihlášení do aplikace. Souhlas uchovává poskytovatel; náš server neukládá registr oprávnění ani poštovní tokeny.
 
 ## Jak se informace používají
 
@@ -55,4 +65,4 @@ Aktualizace budou zveřejněny v aplikaci a na této stránce s upraveným datem
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

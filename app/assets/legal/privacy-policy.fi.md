@@ -1,6 +1,6 @@
 # Tietosuojakäytäntö – AI Scam Shield
 
-Päivitetty viimeksi: 2026-12-06
+Päivitetty viimeksi: 2026-12-11
 
 AI Scam Shield analysoi tekstiä, URL-osoitteita, kuvia ja lyhyitä videoita tunnistaakseen mahdollisia huijauksia ja merkkejä manipuloinnista. Tässä käytännössä kuvataan sovelluksen ja sen palvelujen käsittelemät tiedot.
 
@@ -17,6 +17,16 @@ Valitset lähetettävän sisällön liittämällä sen, valitsemalla tiedoston t
 ## Alkuperäiset sähköpostitiedostot
 
 Vahvistuksesi jälkeen sovellus lähettää valitsemasi tai jakamasi alkuperäisen .eml-tiedoston ilman pääsyä postilaatikkoosi. Käsittely kattaa otsakkeet, tekstin, HTML:n, linkit ja liitteiden metatiedot (nimi, tyyppi, koko), ei liitteiden sisältöä. Palvelin poistaa väliaikaistiedostot toiminnon jälkeen, myös virhetilanteissa. Tekoälylle lähetetään vain rajattuja poimittuja sisältöjä ja havaintoja. Historia voi säilyttää rajattuja yhteenvetoja, otsaketietoja, linkkejä, piilotetun tekstin otteita, metatietoja ja tuloksia, ei alkuperäistä .eml-tiedostoa, koko viestiä tai liitteiden sisältöä. Palveluntarjoajien nykyiset säilytysehdot ovat edelleen voimassa.
+
+## Yhdistä postilaatikko
+
+Kokeellinen yhteys. Palveluntarjoaja on vielä määritettävä ja yhteys testattava oikealla laitteella.
+
+Palveluntarjoaja pyytää lupaa lukea postilaatikkoasi, ei vain yhtä viestiä. Tämä yhteys lukee viestien otsaketiedot, jotta voit valita viestin. Valitun viestin alkuperäinen versio ladataan vasta, kun valitset sen. Käyttöoikeustunnukset pysyvät tässä sovellusistunnossa, eikä niitä lähetetä palvelimellemme. Ennen alkuperäisen viestin lähettämistä analysoitavaksi pyydämme sinulta erillisen vahvistuksen. Tämän sivun sulkeminen unohtaa paikallisen yhteyden, mutta ei peruuta palveluntarjoajalle annettua lupaa.
+
+Viestin valitseminen lataa sen alkuperäisen version muistiin. Analyysi alkaa vasta, kun vahvistat sen seuraavassa näkymässä. Viestin HTML-sisältöä tai linkkejä ei koskaan avata.
+
+Avaa palveluntarjoaja, valitse tili ja etsi AI Scam Shield poistaaksesi käyttöoikeuden. Vahvista siellä; tämän sivun avaaminen ei peru oikeuksia. Kaikkien yhteyksien poistaminen voi vaikuttaa myös sovellukseen kirjautumiseen. Palveluntarjoaja säilyttää suostumuksen; palvelimemme ei tallenna oikeusrekisteriä eikä sähköpostin tunnuksia.
 
 ## Tietojen käyttö
 
@@ -55,4 +65,4 @@ Päivitykset julkaistaan sovelluksessa ja tällä sivulla uuden päiväyksen kan
 ## Yhteystiedot
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

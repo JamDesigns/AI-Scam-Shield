@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Conectar un buzón",
+        "paragraphs": [
+          "Conexión experimental. Aún requiere configurar el proveedor y validarla en un dispositivo real.",
+          "El proveedor solicitará permiso para leer tu buzón, no solo un mensaje. Esta conexión lee las cabeceras para que puedas elegir un correo. Solo descarga el original seleccionado cuando lo eliges. Los tokens permanecen en esta sesión de la app y no se envían a nuestro servidor. Antes de enviar el original para analizarlo, pediremos tu confirmación por separado. Cerrar esta pantalla olvida esta conexión local, pero no revoca el permiso del proveedor.",
+          "Al elegir un correo se descarga su original a la memoria. El análisis no empieza hasta que confirmes en la siguiente pantalla. No se abren el HTML ni los enlaces del mensaje.",
+          "Abre tu proveedor, elige la cuenta y busca AI Scam Shield para retirar el acceso. Debes confirmar allí; abrir esta página no revoca permisos. Eliminar todas las conexiones también puede afectar al inicio de sesión de la app. El proveedor conserva el consentimiento; nosotros no guardamos un registro de permisos ni tokens de correo en el servidor."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Cómo se utiliza la información",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Alcance y limitaciones del correo",
         "paragraphs": [
           "El análisis de correo requiere un análisis con IA disponible o Premium y admite archivos originales .eml de hasta 5 MiB. Es parcial: no se analizan adjuntos, mensajes anidados, archivos .msg ni contenido cifrado o protegido. No se ejecutan HTML ni scripts, ni se abren enlaces o recursos remotos. Las cabeceras, incluidas las afirmaciones SPF/DKIM, no se verifican. Las comprobaciones no garantizan detectar todo el contenido oculto ni la autenticidad o seguridad."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Conectar un buzón",
+        "paragraphs": [
+          "Conexión experimental. Aún requiere configurar el proveedor y validarla en un dispositivo real.",
+          "El proveedor solicitará permiso para leer tu buzón, no solo un mensaje. Esta conexión lee las cabeceras para que puedas elegir un correo. Solo descarga el original seleccionado cuando lo eliges. Los tokens permanecen en esta sesión de la app y no se envían a nuestro servidor. Antes de enviar el original para analizarlo, pediremos tu confirmación por separado. Cerrar esta pantalla olvida esta conexión local, pero no revoca el permiso del proveedor.",
+          "Al elegir un correo se descarga su original a la memoria. El análisis no empieza hasta que confirmes en la siguiente pantalla. No se abren el HTML ni los enlaces del mensaje.",
+          "Abre tu proveedor, elige la cuenta y busca AI Scam Shield para retirar el acceso. Debes confirmar allí; abrir esta página no revoca permisos. Eliminar todas las conexiones también puede afectar al inicio de sesión de la app. El proveedor conserva el consentimiento; nosotros no guardamos un registro de permisos ni tokens de correo en el servidor."
         ]
       },
       {

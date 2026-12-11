@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Collega una casella e-mail",
+        "paragraphs": [
+          "Connessione sperimentale. Sono ancora necessarie la configurazione del provider e la verifica su un dispositivo reale.",
+          "Il provider richiederà il permesso di leggere la tua casella, non un solo messaggio. Questa connessione legge le intestazioni per consentirti di scegliere un messaggio. L’originale selezionato viene scaricato solo quando lo scegli. I token rimangono in questa sessione dell’app e non vengono inviati al nostro server. Prima di inviare l’originale per l’analisi, ti chiederemo una conferma separata. Chiudendo questa pagina dimentichi la connessione locale, ma non revochi il permesso concesso al provider.",
+          "Selezionando un messaggio, il suo originale viene scaricato in memoria. L’analisi inizia solo dopo la tua conferma nella schermata successiva. Il codice HTML del messaggio e i link non vengono mai aperti.",
+          "Apri il provider, scegli l’account e cerca AI Scam Shield per revocare l’accesso. Conferma sul suo sito: aprire questa pagina non revoca permessi. Rimuovere tutte le connessioni può influire anche sull’accesso all’app. Il provider conserva il consenso; il nostro server non conserva registri dei permessi né token della posta."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Come vengono utilizzate le informazioni",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Ambito e limiti delle e-mail",
         "paragraphs": [
           "L'analisi e-mail richiede un'analisi IA disponibile o Premium e accetta file .eml originali fino a 5 MiB. È parziale: allegati, messaggi annidati, file .msg e contenuti crittografati o protetti non vengono analizzati. HTML e script non vengono eseguiti e link o risorse remote non vengono aperti. Le intestazioni, comprese le affermazioni SPF/DKIM, non sono verificate. I controlli non garantiscono il rilevamento di tutti i contenuti nascosti, l'autenticità o la sicurezza."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Collega una casella e-mail",
+        "paragraphs": [
+          "Connessione sperimentale. Sono ancora necessarie la configurazione del provider e la verifica su un dispositivo reale.",
+          "Il provider richiederà il permesso di leggere la tua casella, non un solo messaggio. Questa connessione legge le intestazioni per consentirti di scegliere un messaggio. L’originale selezionato viene scaricato solo quando lo scegli. I token rimangono in questa sessione dell’app e non vengono inviati al nostro server. Prima di inviare l’originale per l’analisi, ti chiederemo una conferma separata. Chiudendo questa pagina dimentichi la connessione locale, ma non revochi il permesso concesso al provider.",
+          "Selezionando un messaggio, il suo originale viene scaricato in memoria. L’analisi inizia solo dopo la tua conferma nella schermata successiva. Il codice HTML del messaggio e i link non vengono mai aperti.",
+          "Apri il provider, scegli l’account e cerca AI Scam Shield per revocare l’accesso. Conferma sul suo sito: aprire questa pagina non revoca permessi. Rimuovere tutte le connessioni può influire anche sull’accesso all’app. Il provider conserva il consenso; il nostro server non conserva registri dei permessi né token della posta."
         ]
       },
       {

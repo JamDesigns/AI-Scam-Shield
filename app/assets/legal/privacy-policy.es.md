@@ -1,6 +1,6 @@
 # Política de privacidad – AI Scam Shield
 
-Última actualización: 2026-12-06
+Última actualización: 2026-12-11
 
 AI Scam Shield analiza textos, URL, imágenes y vídeos cortos para identificar posibles estafas e indicios de manipulación. Esta política describe la información que procesan la app y sus servicios.
 
@@ -17,6 +17,16 @@ Tú eliges el contenido que envías al pegar, seleccionar un archivo o compartir
 ## Archivos de correo originales
 
 Tras tu confirmación, la app envía el .eml original que selecciones o compartas, sin acceder a tu buzón. Se procesan cabeceras, texto, HTML, enlaces y metadatos de adjuntos (nombre, tipo, tamaño), no su contenido. El servidor elimina los archivos temporales al terminar la operación, también si falla. Solo se envían a la IA contenido extraído e indicios acotados. El historial puede conservar resúmenes limitados, valores de cabeceras, enlaces, extractos de texto oculto, metadatos de adjuntos y resultados, nunca el .eml original, el cuerpo completo ni el contenido de adjuntos. Siguen aplicándose las condiciones de conservación de los proveedores existentes.
+
+## Conectar un buzón
+
+Conexión experimental. Aún requiere configurar el proveedor y validarla en un dispositivo real.
+
+El proveedor solicitará permiso para leer tu buzón, no solo un mensaje. Esta conexión lee las cabeceras para que puedas elegir un correo. Solo descarga el original seleccionado cuando lo eliges. Los tokens permanecen en esta sesión de la app y no se envían a nuestro servidor. Antes de enviar el original para analizarlo, pediremos tu confirmación por separado. Cerrar esta pantalla olvida esta conexión local, pero no revoca el permiso del proveedor.
+
+Al elegir un correo se descarga su original a la memoria. El análisis no empieza hasta que confirmes en la siguiente pantalla. No se abren el HTML ni los enlaces del mensaje.
+
+Abre tu proveedor, elige la cuenta y busca AI Scam Shield para retirar el acceso. Debes confirmar allí; abrir esta página no revoca permisos. Eliminar todas las conexiones también puede afectar al inicio de sesión de la app. El proveedor conserva el consentimiento; nosotros no guardamos un registro de permisos ni tokens de correo en el servidor.
 
 ## Cómo se utiliza la información
 
@@ -55,4 +65,4 @@ Las actualizaciones se publicarán en la app y en esta página con una fecha rev
 ## Contacto
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

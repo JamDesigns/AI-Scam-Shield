@@ -1,6 +1,6 @@
 # Datenschutzerklärung – AI Scam Shield
 
-Zuletzt aktualisiert: 2026-12-06
+Zuletzt aktualisiert: 2026-12-11
 
 AI Scam Shield analysiert Texte, URLs, Bilder und kurze Videos, um mögliche Betrugsversuche und Anzeichen von Manipulation zu erkennen. Diese Erklärung beschreibt die Informationen, die von der App und ihren Diensten verarbeitet werden.
 
@@ -17,6 +17,16 @@ Sie wählen die zu übermittelnden Inhalte aus, indem Sie sie einfügen, eine Da
 ## Original-E-Mail-Dateien
 
 Nach deiner Bestätigung lädt die App die von dir ausgewählte oder geteilte Originaldatei im .eml-Format hoch, ohne Postfachzugriff. Verarbeitet werden Header, Text, HTML, Links und Anhangsmetadaten (Name, Typ, Größe), keine Anhangsinhalte. Der Server entfernt temporäre Dateien nach dem Vorgang, auch bei Fehlern. Nur begrenzte extrahierte Inhalte und Hinweise gehen an KI. Der Verlauf kann begrenzte Zusammenfassungen, Headerwerte, Links, Auszüge verborgenen Textes, Anhangsmetadaten und Ergebnisse speichern, niemals die rohe .eml-Datei, den vollständigen Nachrichtentext oder Anhangsinhalte. Die bestehenden Aufbewahrungsbedingungen der Anbieter gelten weiterhin.
+
+## Ein Postfach verbinden
+
+Experimentelle Verbindung. Die Einrichtung des Anbieters und die Prüfung auf einem echten Gerät stehen noch aus.
+
+Der Anbieter fordert die Berechtigung an, dein Postfach zu lesen, nicht nur eine einzelne Nachricht. Diese Verbindung liest die Nachrichtenkopfzeilen, damit du eine E-Mail auswählen kannst. Das ausgewählte Original wird erst heruntergeladen, wenn du die Nachricht auswählst. Zugriffstokens bleiben in dieser App-Sitzung und werden nicht an unseren Server gesendet. Bevor wir das Original zur Analyse senden, bitten wir dich um eine separate Bestätigung. Durch das Schließen dieser Seite wird die lokale Verbindung vergessen, die Berechtigung beim Anbieter aber nicht widerrufen.
+
+Wenn du eine Nachricht auswählst, wird ihr Original in den Arbeitsspeicher geladen. Die Analyse beginnt erst nach deiner Bestätigung auf dem nächsten Bildschirm. HTML-Inhalte und Links der Nachricht werden nie geöffnet.
+
+Öffne deinen Anbieter, wähle das Konto und suche AI Scam Shield, um den Zugriff zu entziehen. Bestätige dort; das Öffnen dieser Seite widerruft keine Berechtigung. Alle Verbindungen zu entfernen kann auch die App-Anmeldung betreffen. Der Anbieter verwaltet die Einwilligung; unser Server speichert weder Berechtigungsregister noch E-Mail-Tokens.
 
 ## Verwendung der Informationen
 
@@ -55,4 +65,4 @@ Aktualisierungen werden mit einem überarbeiteten Datum in der App und auf diese
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

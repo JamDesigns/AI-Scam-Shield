@@ -316,6 +316,8 @@ void main() {
               home: ScanPage(),
             ));
         if (scenario == 'picker-success') {
+          await tester.tap(find.byKey(const ValueKey('scan-mode-email')));
+          await tester.pumpAndSettle();
           await tester.scrollUntilVisible(
               find.byKey(const Key('email-pick')), 180,
               scrollable: find.byType(Scrollable).first);
@@ -355,6 +357,16 @@ void main() {
         }
         expect(find.byType(EmailUploadDialog), findsOneWidget);
         expect(uploads, 0);
+        // Shared emails select their mode, and consent remains a busy operation.
+        expect(find.byType(TextField), findsNothing);
+        for (final mode in ['text', 'image', 'video', 'email']) {
+          expect(
+              tester
+                  .widget<OutlinedButton>(
+                      find.byKey(ValueKey('scan-mode-$mode')))
+                  .onPressed,
+              isNull);
+        }
         if (scenario == 'warm-queue') {
           tester.binding.channelBuffers.push(
               AppPlatform.channel.name,

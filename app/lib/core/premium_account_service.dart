@@ -84,6 +84,8 @@ class PremiumAccountStatus {
       required this.activeOnThisDevice,
       required this.isPremium,
       this.accountId,
+      this.expiresAt,
+      this.subscriptionSyncPending = false,
       this.deletionAvailable = false,
       this.revenueCatAppUserId});
   final bool linked;
@@ -91,6 +93,8 @@ class PremiumAccountStatus {
   final bool isPremium;
   final bool deletionAvailable;
   final String? accountId;
+  final DateTime? expiresAt;
+  final bool subscriptionSyncPending;
   final String? revenueCatAppUserId;
   factory PremiumAccountStatus.fromJson(Map<String, dynamic> value) =>
       PremiumAccountStatus(
@@ -99,6 +103,10 @@ class PremiumAccountStatus {
           isPremium: value['isPremium'] == true,
           deletionAvailable: value['deletionAvailable'] == true,
           accountId: value['accountId'] as String?,
+          expiresAt: value['expiresAt'] is String
+              ? DateTime.tryParse(value['expiresAt'] as String)
+              : null,
+          subscriptionSyncPending: value['syncPending'] == true,
           revenueCatAppUserId: value['revenueCatAppUserId'] as String?);
 }
 

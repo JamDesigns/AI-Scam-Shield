@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Prijungti pašto dėžutę",
+        "paragraphs": [
+          "Eksperimentinis ryšys. Dar reikia sukonfigūruoti paslaugų teikėją ir patikrinti veikimą tikrame įrenginyje.",
+          "Paslaugų teikėjas paprašys leidimo skaityti visą pašto dėžutę, o ne vieną laišką. Šis ryšys skaito laiškų antraštes, kad galėtumėte pasirinkti laišką. Pasirinkto laiško originalas atsisiunčiamas tik jį pasirinkus. Prieigos raktai lieka tik šiame programėlės seanse ir nėra siunčiami į mūsų serverį. Prieš siųsdami originalą analizei, atskirai paprašysime jūsų patvirtinimo. Uždarius šį puslapį, vietinis ryšys pamirštamas, bet paslaugų teikėjui suteiktas leidimas neatšaukiamas.",
+          "Pasirinkus laišką, jo originalas atsisiunčiamas į atmintį. Analizė nepradedama, kol jos nepatvirtinate kitame lange. Laiško HTML ir nuorodos niekada neatidaromi.",
+          "Atverkite paslaugos teikėją, pasirinkite paskyrą ir raskite AI Scam Shield, kad pašalintumėte prieigą. Patvirtinkite ten; šio puslapio atvėrimas leidimų neatšaukia. Visų ryšių pašalinimas gali paveikti ir prisijungimą prie programėlės. Sutikimą saugo teikėjas; mūsų serveris nesaugo leidimų registro ar pašto prieigos žetonų."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kaip naudojama informacija",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "El. laiškų analizės apimtis ir ribotumai",
         "paragraphs": [
           "El. laiškų analizei reikia prieinamos DI analizės arba Premium; priimami originalūs .eml failai iki 5 MiB. Analizė dalinė: priedai, įdėtieji pranešimai, .msg failai ir šifruotas ar apsaugotas turinys neanalizuojami. HTML ir scenarijai nevykdomi, nuorodos ir nuotoliniai ištekliai neatveriami. Antraštės, įskaitant SPF/DKIM teiginius, netikrinamos. Patikros negarantuoja viso paslėpto turinio aptikimo, autentiškumo ar saugumo."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Prijungti pašto dėžutę",
+        "paragraphs": [
+          "Eksperimentinis ryšys. Dar reikia sukonfigūruoti paslaugų teikėją ir patikrinti veikimą tikrame įrenginyje.",
+          "Paslaugų teikėjas paprašys leidimo skaityti visą pašto dėžutę, o ne vieną laišką. Šis ryšys skaito laiškų antraštes, kad galėtumėte pasirinkti laišką. Pasirinkto laiško originalas atsisiunčiamas tik jį pasirinkus. Prieigos raktai lieka tik šiame programėlės seanse ir nėra siunčiami į mūsų serverį. Prieš siųsdami originalą analizei, atskirai paprašysime jūsų patvirtinimo. Uždarius šį puslapį, vietinis ryšys pamirštamas, bet paslaugų teikėjui suteiktas leidimas neatšaukiamas.",
+          "Pasirinkus laišką, jo originalas atsisiunčiamas į atmintį. Analizė nepradedama, kol jos nepatvirtinate kitame lange. Laiško HTML ir nuorodos niekada neatidaromi.",
+          "Atverkite paslaugos teikėją, pasirinkite paskyrą ir raskite AI Scam Shield, kad pašalintumėte prieigą. Patvirtinkite ten; šio puslapio atvėrimas leidimų neatšaukia. Visų ryšių pašalinimas gali paveikti ir prisijungimą prie programėlės. Sutikimą saugo teikėjas; mūsų serveris nesaugo leidimų registro ar pašto prieigos žetonų."
         ]
       },
       {

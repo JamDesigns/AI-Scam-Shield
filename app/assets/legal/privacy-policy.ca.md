@@ -1,6 +1,6 @@
 # Política de privacitat – AI Scam Shield
 
-Darrera actualització: 2026-12-06
+Darrera actualització: 2026-12-11
 
 AI Scam Shield analitza text, URL, imatges i vídeos curts per identificar possibles estafes i indicis de manipulació. Aquesta política descriu la informació tractada per l'aplicació i els seus serveis.
 
@@ -17,6 +17,16 @@ Trieu el contingut que voleu enviar enganxant-lo, seleccionant un fitxer o compa
 ## Fitxers de correu originals
 
 Després de la teva confirmació, l'app envia el .eml original que seleccionis o comparteixis, sense accedir a la bústia. Es processen capçaleres, text, HTML, enllaços i metadades dels adjunts (nom, tipus, mida), no el seu contingut. El servidor elimina els fitxers temporals quan acaba l'operació, també si falla. Només s'envien a la IA contingut extret i indicis acotats. L'historial pot conservar resums limitats, valors de capçaleres, enllaços, extractes de text ocult, metadades d'adjunts i resultats, mai el .eml original, el cos complet ni el contingut d'adjunts. Continuen aplicant-se les condicions de conservació dels proveïdors existents.
+
+## Connecta una bústia de correu
+
+Connexió experimental. Encara cal configurar el proveïdor i validar-la en un dispositiu real.
+
+El proveïdor demanarà permís per llegir la teva bústia, no només un missatge. Aquesta connexió llegeix les capçaleres perquè puguis triar un correu. Només es descarrega l’original del missatge seleccionat quan el tries. Els testimonis d’accés es mantenen en aquesta sessió de l’aplicació i no s’envien al nostre servidor. Abans d’enviar l’original per analitzar-lo, et demanarem una confirmació separada. Tancar aquesta pàgina oblida la connexió local, però no revoca el permís del proveïdor.
+
+En triar un missatge, se’n descarrega l’original a la memòria. L’anàlisi no comença fins que ho confirmes a la pantalla següent. No s’obren mai l’HTML ni els enllaços del missatge.
+
+Obre el proveïdor, tria el compte i busca AI Scam Shield per retirar l’accés. Confirma-ho allà; obrir aquesta pàgina no revoca permisos. Eliminar totes les connexions també pot afectar l’inici de sessió de l’app. El proveïdor conserva el consentiment; no guardem cap registre de permisos ni tokens de correu al servidor.
 
 ## Com s'utilitza la informació
 
@@ -55,4 +65,4 @@ Les actualitzacions es publicaran a l'aplicació i en aquesta pàgina amb una da
 ## Contacte
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

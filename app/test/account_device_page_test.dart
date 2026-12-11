@@ -72,12 +72,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(labels.deleteMessage), findsOneWidget);
     expect(service.deletions, 0);
-    await tester.tap(find.text(labels.cancel));
+    await tester.ensureVisible(find.text(labels.keepAccount));
+    await tester.tap(find.text(labels.keepAccount));
     await tester.pumpAndSettle();
     expect(service.deletions, 0);
     await tester.tap(button);
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, labels.deleteAccount));
+    await tester.ensureVisible(find.byKey(const ValueKey('deletion-continue')));
+    await tester.tap(find.byKey(const ValueKey('deletion-continue')));
     await tester.pumpAndSettle();
     expect(service.deletions, 1);
     expect(find.text(labels.deleteAccepted), findsOneWidget);

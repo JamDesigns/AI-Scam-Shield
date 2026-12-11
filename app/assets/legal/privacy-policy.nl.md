@@ -1,6 +1,6 @@
 # Privacybeleid – AI Scam Shield
 
-Laatst bijgewerkt: 2026-12-06
+Laatst bijgewerkt: 2026-12-11
 
 AI Scam Shield analyseert tekst, URL's, afbeeldingen en korte video's om mogelijke oplichting en tekenen van manipulatie te herkennen. Dit beleid beschrijft de informatie die de app en de bijbehorende diensten verwerken.
 
@@ -17,6 +17,16 @@ U kiest de inhoud die u indient door deze te plakken, een bestand te selecteren 
 ## Oorspronkelijke e-mailbestanden
 
 Na je bevestiging uploadt de app het oorspronkelijke .eml-bestand dat je selecteert of deelt, zonder toegang tot je inbox. Headers, tekst, HTML, links en bijlagemetadata (naam, type, grootte) worden verwerkt, geen bijlage-inhoud. De server verwijdert tijdelijke bestanden na de bewerking, ook bij fouten. Alleen begrensde uitgelezen inhoud en aanwijzingen gaan naar AI. De geschiedenis kan begrensde samenvattingen, headerwaarden, links, fragmenten verborgen tekst, metadata en resultaten bewaren, nooit het ruwe .eml-bestand, de volledige berichtinhoud of bijlage-inhoud. De bestaande bewaarvoorwaarden van aanbieders blijven gelden.
+
+## Een postvak verbinden
+
+Experimentele verbinding. De provider moet nog worden ingesteld en de werking moet op een echt apparaat worden gecontroleerd.
+
+De provider vraagt toestemming om je postvak te lezen, niet alleen één bericht. Deze verbinding leest berichtkoppen zodat je een bericht kunt kiezen. Het gekozen origineel wordt pas gedownload wanneer je het selecteert. Tokens blijven in deze appsessie en worden niet naar onze server gestuurd. Voordat we het origineel voor analyse versturen, vragen we je afzonderlijk om bevestiging. Als je deze pagina sluit, wordt deze lokale verbinding vergeten, maar de toestemming bij de provider wordt niet ingetrokken.
+
+Als je een bericht kiest, wordt het origineel naar het geheugen gedownload. De analyse begint pas nadat je dit op het volgende scherm bevestigt. De HTML en links in het bericht worden nooit geopend.
+
+Open je provider, kies het account en zoek AI Scam Shield om toegang in te trekken. Bevestig daar; deze pagina openen trekt geen rechten in. Alle verbindingen verwijderen kan ook het aanmelden bij de app beïnvloeden. De provider bewaart je toestemming; onze server bewaart geen toestemmingsregister of e-mailtokens.
 
 ## Hoe informatie wordt gebruikt
 
@@ -55,4 +65,4 @@ Updates worden in de app en op deze pagina gepubliceerd met een aangepaste datum
 ## Contact
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

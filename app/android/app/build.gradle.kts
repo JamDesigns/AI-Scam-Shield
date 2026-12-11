@@ -38,6 +38,13 @@ android {
         jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
+    packaging {
+        resources {
+            // JavaMail and Activation both ship these notices; retain both copies.
+            merges += setOf("META-INF/NOTICE.md", "META-INF/LICENSE.md")
+        }
+    }
+
     signingConfigs {
         create("release") {
             if (releaseSigningRequested) {

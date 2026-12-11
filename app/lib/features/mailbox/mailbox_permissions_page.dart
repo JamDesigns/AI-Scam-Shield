@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../i18n/app_localizations.dart';
+import '../../design/shield_design.dart';
 
 /// No account lookup, permission registry or revocation callback is needed.
 /// The user completes withdrawal directly with the provider. Opening its page
@@ -34,7 +35,7 @@ class _MailboxPermissionsPageState extends State<MailboxPermissionsPage> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(t.t('mailbox.permissions'))),
+      appBar: readableAppBar(context, t.t('mailbox.permissions')),
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(16), children: [
           Text(t.t('mailbox.withdrawNotice')),

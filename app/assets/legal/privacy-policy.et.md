@@ -1,6 +1,6 @@
 # Privaatsuspoliitika – AI Scam Shield
 
-Viimati uuendatud: 2026-12-06
+Viimati uuendatud: 2026-12-11
 
 AI Scam Shield analüüsib teksti, URL-e, pilte ja lühivideoid, et tuvastada võimalikke pettusi ning manipuleerimise märke. See poliitika kirjeldab teavet, mida rakendus ja selle teenused töötlevad.
 
@@ -17,6 +17,16 @@ Valite ise esitatava sisu, kleepides selle, valides faili või jagades seda rake
 ## Algsed e-kirjafailid
 
 Pärast sinu kinnitust laadib rakendus üles sinu valitud või jagatud algse .eml-faili, postkastile ligi pääsemata. Töödeldakse päiseid, teksti, HTML-i, linke ja manuste metaandmeid (nimi, tüüp, suurus), mitte manuste sisu. Server eemaldab ajutised failid pärast toimingut, ka vea korral. Tehisintellektile saadetakse ainult piiratud eraldatud sisu ja tunnused. Ajalugu võib säilitada piiratud kokkuvõtteid, päiseid, linke, peidetud teksti lõike, metaandmeid ja tulemusi, mitte algset .eml-faili, kogu kirja ega manuste sisu. Teenusepakkujate olemasolevad säilitustingimused kehtivad edasi.
+
+## Ühenda postkast
+
+Katsetusjärgus ühendus. Teenusepakkuja tuleb veel seadistada ja ühendust päris seadmes kontrollida.
+
+Teenusepakkuja küsib luba lugeda sinu postkasti, mitte ainult üht kirja. See ühendus loeb kirjade päiseid, et saaksid kirja valida. Valitud kirja originaal laaditakse alla alles selle valimisel. Juurdepääsutõendid jäävad sellesse rakenduse seanssi ja neid ei saadeta meie serverisse. Enne originaali analüüsimiseks saatmist küsime sinult eraldi kinnitust. Selle lehe sulgemisel unustatakse kohalik ühendus, kuid teenusepakkujale antud luba ei tühistata.
+
+Kirja valimisel laaditakse selle originaal mällu. Analüüs algab alles pärast kinnitamist järgmisel kuval. Kirja HTML-sisu ega linke ei avata kunagi.
+
+Ava teenusepakkuja, vali konto ja otsi AI Scam Shield, et juurdepääs eemaldada. Kinnita seal; selle lehe avamine õigusi ei tühista. Kõigi ühenduste eemaldamine võib mõjutada ka rakendusse sisselogimist. Nõusolekut hoiab teenusepakkuja; meie server ei säilita õiguste registrit ega e-posti pääsutõendeid.
 
 ## Teabe kasutamine
 
@@ -55,4 +65,4 @@ Uuendused avaldatakse rakenduses ja sellel lehel koos muudetud kuupäevaga. AI S
 ## Kontakt
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

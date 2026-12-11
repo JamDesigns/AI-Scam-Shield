@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Connect a mailbox",
+        "paragraphs": [
+          "Experimental connection. Provider setup and real-device validation are still required.",
+          "The provider will request permission to read your mailbox, not just one message. This connection reads message headers to let you choose a message. The selected original is downloaded only when you choose it. Tokens stay in this app session and are not sent to our server. Before sending the original for analysis, we will ask for your confirmation separately. Closing this page forgets this local connection but does not revoke the provider permission.",
+          "Selecting a message downloads its original to memory. No analysis starts until you confirm on the next screen. Message HTML and links are never opened.",
+          "Open your provider, choose the account and find AI Scam Shield to remove access. Confirm there; opening this page does not revoke permissions. Removing all connections may also affect app sign-in. The provider holds your consent; we keep no permission registry or mailbox tokens on our server."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "How information is used",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Email scope and limitations",
         "paragraphs": [
           "Email analysis requires an available AI analysis or Premium and accepts original .eml files up to 5 MiB. It is partial: attachments, nested messages, .msg files and encrypted or protected content are not analyzed. HTML and scripts are not executed; links and remote resources are not opened. Headers, including SPF/DKIM claims, are unverified. Checks cannot guarantee detection of all hidden content, authenticity or safety."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Connect a mailbox",
+        "paragraphs": [
+          "Experimental connection. Provider setup and real-device validation are still required.",
+          "The provider will request permission to read your mailbox, not just one message. This connection reads message headers to let you choose a message. The selected original is downloaded only when you choose it. Tokens stay in this app session and are not sent to our server. Before sending the original for analysis, we will ask for your confirmation separately. Closing this page forgets this local connection but does not revoke the provider permission.",
+          "Selecting a message downloads its original to memory. No analysis starts until you confirm on the next screen. Message HTML and links are never opened.",
+          "Open your provider, choose the account and find AI Scam Shield to remove access. Confirm there; opening this page does not revoke permissions. Removing all connections may also affect app sign-in. The provider holds your consent; we keep no permission registry or mailbox tokens on our server."
         ]
       },
       {

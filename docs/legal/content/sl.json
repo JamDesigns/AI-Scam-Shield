@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Poveži poštni predal",
+        "paragraphs": [
+          "Poskusna povezava. Še vedno sta potrebni nastavitev ponudnika in preveritev na pravi napravi.",
+          "Ponudnik bo zahteval dovoljenje za branje vašega poštnega predala, ne le enega sporočila. Ta povezava bere glave sporočil, da lahko izberete sporočilo. Izvirnik izbranega sporočila se prenese šele, ko ga izberete. Žetoni ostanejo v tej seji aplikacije in se ne pošiljajo v naš strežnik. Pred pošiljanjem izvirnika v analizo bomo zahtevali ločeno potrditev. Ko zaprete to stran, se lokalna povezava pozabi, vendar se dovoljenje pri ponudniku ne prekliče.",
+          "Ko izberete sporočilo, se njegov izvirnik prenese v pomnilnik. Analiza se začne šele po vaši potrditvi na naslednjem zaslonu. HTML sporočila in povezave se nikoli ne odpirajo.",
+          "Odprite ponudnika, izberite račun in poiščite AI Scam Shield za odstranitev dostopa. Potrdite tam; odprtje te strani ne prekliče dovoljenj. Odstranitev vseh povezav lahko vpliva tudi na prijavo v aplikacijo. Soglasje hrani ponudnik; naš strežnik ne hrani registra dovoljenj ali poštnih žetonov."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kako se informacije uporabljajo",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Obseg in omejitve e-pošte",
         "paragraphs": [
           "Analiza e-pošte zahteva razpoložljivo analizo z umetno inteligenco ali Premium in sprejema izvirne datoteke .eml do 5 MiB. Je delna: priloge, ugnezdena sporočila, datoteke .msg ter šifrirana ali zaščitena vsebina se ne analizirajo. HTML in skripti se ne izvajajo, povezave in oddaljeni viri se ne odpirajo. Glave, tudi trditve SPF/DKIM, niso preverjene. Pregledi ne zagotavljajo odkritja vse skrite vsebine, pristnosti ali varnosti."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Poveži poštni predal",
+        "paragraphs": [
+          "Poskusna povezava. Še vedno sta potrebni nastavitev ponudnika in preveritev na pravi napravi.",
+          "Ponudnik bo zahteval dovoljenje za branje vašega poštnega predala, ne le enega sporočila. Ta povezava bere glave sporočil, da lahko izberete sporočilo. Izvirnik izbranega sporočila se prenese šele, ko ga izberete. Žetoni ostanejo v tej seji aplikacije in se ne pošiljajo v naš strežnik. Pred pošiljanjem izvirnika v analizo bomo zahtevali ločeno potrditev. Ko zaprete to stran, se lokalna povezava pozabi, vendar se dovoljenje pri ponudniku ne prekliče.",
+          "Ko izberete sporočilo, se njegov izvirnik prenese v pomnilnik. Analiza se začne šele po vaši potrditvi na naslednjem zaslonu. HTML sporočila in povezave se nikoli ne odpirajo.",
+          "Odprite ponudnika, izberite račun in poiščite AI Scam Shield za odstranitev dostopa. Potrdite tam; odprtje te strani ne prekliče dovoljenj. Odstranitev vseh povezav lahko vpliva tudi na prijavo v aplikacijo. Soglasje hrani ponudnik; naš strežnik ne hrani registra dovoljenj ali poštnih žetonov."
         ]
       },
       {

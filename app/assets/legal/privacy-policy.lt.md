@@ -1,6 +1,6 @@
 # Privatumo politika – AI Scam Shield
 
-Paskutinį kartą atnaujinta: 2026-12-06
+Paskutinį kartą atnaujinta: 2026-12-11
 
 AI Scam Shield analizuoja tekstą, URL adresus, vaizdus ir trumpus vaizdo įrašus, kad nustatytų galimą sukčiavimą ir manipuliavimo požymius. Šioje politikoje aprašoma informacija, kurią tvarko programėlė ir jos paslaugos.
 
@@ -17,6 +17,16 @@ Pateikiamą turinį pasirenkate jį įklijuodami, pasirinkdami failą arba bendr
 ## Originalūs el. laiškų failai
 
 Po jūsų patvirtinimo programa įkelia pasirinktą ar bendrinamą originalų .eml failą, neprisijungdama prie pašto dėžutės. Apdorojamos antraštės, tekstas, HTML, nuorodos ir priedų metaduomenys (pavadinimas, tipas, dydis), ne priedų turinys. Serveris po operacijos, taip pat ir klaidos atveju, pašalina laikinuosius failus. DI siunčiamos tik ribotos ištraukos ir požymiai. Istorijoje gali būti saugomos ribotos santraukos, antraštės, nuorodos, paslėpto teksto ištraukos, metaduomenys ir rezultatai, niekada originalus .eml, visas laiškas ar priedų turinys. Esamos paslaugų teikėjų duomenų saugojimo sąlygos lieka galioti.
+
+## Prijungti pašto dėžutę
+
+Eksperimentinis ryšys. Dar reikia sukonfigūruoti paslaugų teikėją ir patikrinti veikimą tikrame įrenginyje.
+
+Paslaugų teikėjas paprašys leidimo skaityti visą pašto dėžutę, o ne vieną laišką. Šis ryšys skaito laiškų antraštes, kad galėtumėte pasirinkti laišką. Pasirinkto laiško originalas atsisiunčiamas tik jį pasirinkus. Prieigos raktai lieka tik šiame programėlės seanse ir nėra siunčiami į mūsų serverį. Prieš siųsdami originalą analizei, atskirai paprašysime jūsų patvirtinimo. Uždarius šį puslapį, vietinis ryšys pamirštamas, bet paslaugų teikėjui suteiktas leidimas neatšaukiamas.
+
+Pasirinkus laišką, jo originalas atsisiunčiamas į atmintį. Analizė nepradedama, kol jos nepatvirtinate kitame lange. Laiško HTML ir nuorodos niekada neatidaromi.
+
+Atverkite paslaugos teikėją, pasirinkite paskyrą ir raskite AI Scam Shield, kad pašalintumėte prieigą. Patvirtinkite ten; šio puslapio atvėrimas leidimų neatšaukia. Visų ryšių pašalinimas gali paveikti ir prisijungimą prie programėlės. Sutikimą saugo teikėjas; mūsų serveris nesaugo leidimų registro ar pašto prieigos žetonų.
 
 ## Kaip naudojama informacija
 
@@ -55,4 +65,4 @@ Atnaujinimai bus skelbiami programėlėje ir šiame puslapyje su pakeista data. 
 ## Kontaktai
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

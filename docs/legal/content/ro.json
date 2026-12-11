@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Conectează o căsuță poștală",
+        "paragraphs": [
+          "Conexiune experimentală. Sunt încă necesare configurarea furnizorului și verificarea pe un dispozitiv real.",
+          "Furnizorul va solicita permisiunea de a citi căsuța ta poștală, nu doar un mesaj. Această conexiune citește antetele mesajelor pentru a-ți permite să alegi un mesaj. Originalul selectat este descărcat doar când îl alegi. Tokenurile rămân în această sesiune a aplicației și nu sunt trimise serverului nostru. Înainte de a trimite originalul pentru analiză, îți vom cere o confirmare separată. Închiderea acestei pagini elimină conexiunea locală, dar nu revocă permisiunea acordată furnizorului.",
+          "Selectarea unui mesaj descarcă originalul său în memorie. Analiza începe doar după confirmarea ta în ecranul următor. Codul HTML și linkurile mesajului nu sunt deschise niciodată.",
+          "Deschide furnizorul, alege contul și caută AI Scam Shield pentru a elimina accesul. Confirmă acolo; deschiderea acestei pagini nu revocă permisiunile. Eliminarea tuturor conexiunilor poate afecta și autentificarea în aplicație. Furnizorul păstrează consimțământul; serverul nostru nu păstrează un registru al permisiunilor sau tokenuri de e-mail."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Cum sunt utilizate informațiile",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Domeniul și limitele e-mailului",
         "paragraphs": [
           "Analiza e-mailului necesită o analiză IA disponibilă sau Premium și acceptă fișiere .eml originale de cel mult 5 MiB. Este parțială: atașamentele, mesajele imbricate, fișierele .msg și conținutul criptat sau protejat nu sunt analizate. HTML și scripturile nu sunt executate, iar linkurile sau resursele la distanță nu sunt deschise. Antetele, inclusiv afirmațiile SPF/DKIM, nu sunt verificate. Verificările nu garantează detectarea întregului conținut ascuns, autenticitatea sau siguranța."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Conectează o căsuță poștală",
+        "paragraphs": [
+          "Conexiune experimentală. Sunt încă necesare configurarea furnizorului și verificarea pe un dispozitiv real.",
+          "Furnizorul va solicita permisiunea de a citi căsuța ta poștală, nu doar un mesaj. Această conexiune citește antetele mesajelor pentru a-ți permite să alegi un mesaj. Originalul selectat este descărcat doar când îl alegi. Tokenurile rămân în această sesiune a aplicației și nu sunt trimise serverului nostru. Înainte de a trimite originalul pentru analiză, îți vom cere o confirmare separată. Închiderea acestei pagini elimină conexiunea locală, dar nu revocă permisiunea acordată furnizorului.",
+          "Selectarea unui mesaj descarcă originalul său în memorie. Analiza începe doar după confirmarea ta în ecranul următor. Codul HTML și linkurile mesajului nu sunt deschise niciodată.",
+          "Deschide furnizorul, alege contul și caută AI Scam Shield pentru a elimina accesul. Confirmă acolo; deschiderea acestei pagini nu revocă permisiunile. Eliminarea tuturor conexiunilor poate afecta și autentificarea în aplicație. Furnizorul păstrează consimțământul; serverul nostru nu păstrează un registru al permisiunilor sau tokenuri de e-mail."
         ]
       },
       {

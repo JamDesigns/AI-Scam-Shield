@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Ein Postfach verbinden",
+        "paragraphs": [
+          "Experimentelle Verbindung. Die Einrichtung des Anbieters und die Prüfung auf einem echten Gerät stehen noch aus.",
+          "Der Anbieter fordert die Berechtigung an, dein Postfach zu lesen, nicht nur eine einzelne Nachricht. Diese Verbindung liest die Nachrichtenkopfzeilen, damit du eine E-Mail auswählen kannst. Das ausgewählte Original wird erst heruntergeladen, wenn du die Nachricht auswählst. Zugriffstokens bleiben in dieser App-Sitzung und werden nicht an unseren Server gesendet. Bevor wir das Original zur Analyse senden, bitten wir dich um eine separate Bestätigung. Durch das Schließen dieser Seite wird die lokale Verbindung vergessen, die Berechtigung beim Anbieter aber nicht widerrufen.",
+          "Wenn du eine Nachricht auswählst, wird ihr Original in den Arbeitsspeicher geladen. Die Analyse beginnt erst nach deiner Bestätigung auf dem nächsten Bildschirm. HTML-Inhalte und Links der Nachricht werden nie geöffnet.",
+          "Öffne deinen Anbieter, wähle das Konto und suche AI Scam Shield, um den Zugriff zu entziehen. Bestätige dort; das Öffnen dieser Seite widerruft keine Berechtigung. Alle Verbindungen zu entfernen kann auch die App-Anmeldung betreffen. Der Anbieter verwaltet die Einwilligung; unser Server speichert weder Berechtigungsregister noch E-Mail-Tokens."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Verwendung der Informationen",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Umfang und Grenzen der E-Mail-Analyse",
         "paragraphs": [
           "Die E-Mail-Analyse erfordert eine verfügbare KI-Analyse oder Premium und akzeptiert Originaldateien im .eml-Format bis 5 MiB. Sie ist teilweise: Anhänge, verschachtelte Nachrichten, .msg-Dateien sowie verschlüsselte oder geschützte Inhalte werden nicht analysiert. HTML und Skripte werden nicht ausgeführt; Links und entfernte Ressourcen werden nicht geöffnet. Header einschließlich SPF/DKIM-Angaben sind ungeprüft. Prüfungen garantieren weder die Erkennung aller verborgenen Inhalte noch Echtheit oder Sicherheit."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Ein Postfach verbinden",
+        "paragraphs": [
+          "Experimentelle Verbindung. Die Einrichtung des Anbieters und die Prüfung auf einem echten Gerät stehen noch aus.",
+          "Der Anbieter fordert die Berechtigung an, dein Postfach zu lesen, nicht nur eine einzelne Nachricht. Diese Verbindung liest die Nachrichtenkopfzeilen, damit du eine E-Mail auswählen kannst. Das ausgewählte Original wird erst heruntergeladen, wenn du die Nachricht auswählst. Zugriffstokens bleiben in dieser App-Sitzung und werden nicht an unseren Server gesendet. Bevor wir das Original zur Analyse senden, bitten wir dich um eine separate Bestätigung. Durch das Schließen dieser Seite wird die lokale Verbindung vergessen, die Berechtigung beim Anbieter aber nicht widerrufen.",
+          "Wenn du eine Nachricht auswählst, wird ihr Original in den Arbeitsspeicher geladen. Die Analyse beginnt erst nach deiner Bestätigung auf dem nächsten Bildschirm. HTML-Inhalte und Links der Nachricht werden nie geöffnet.",
+          "Öffne deinen Anbieter, wähle das Konto und suche AI Scam Shield, um den Zugriff zu entziehen. Bestätige dort; das Öffnen dieser Seite widerruft keine Berechtigung. Alle Verbindungen zu entfernen kann auch die App-Anmeldung betreffen. Der Anbieter verwaltet die Einwilligung; unser Server speichert weder Berechtigungsregister noch E-Mail-Tokens."
         ]
       },
       {

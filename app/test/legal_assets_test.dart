@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -32,14 +33,16 @@ void main() {
 
   test('privacy policies load from the real bundle in every app language',
       () async {
+    final config = jsonDecode(File('../docs/legal/config.json').readAsStringSync())
+        as Map<String, dynamic>;
     for (final locale in locales) {
       final content = await rootBundle.loadString(
         'assets/legal/privacy-policy.$locale.md',
       );
       expect(content, contains('AI Scam Shield'), reason: locale);
-      expect(content, contains('2026-12-06'), reason: locale);
+      expect(content, contains(config['updatedOn'] as String), reason: locale);
       expect(content, contains('Firebase Analytics'), reason: locale);
-      expect(content, contains('mailto:joseangel.mosquera@gmail.com'),
+      expect(content, contains('mailto:${config['contactEmail']}'),
           reason: locale);
     }
   });

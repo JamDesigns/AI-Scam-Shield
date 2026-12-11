@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Yhdistä postilaatikko",
+        "paragraphs": [
+          "Kokeellinen yhteys. Palveluntarjoaja on vielä määritettävä ja yhteys testattava oikealla laitteella.",
+          "Palveluntarjoaja pyytää lupaa lukea postilaatikkoasi, ei vain yhtä viestiä. Tämä yhteys lukee viestien otsaketiedot, jotta voit valita viestin. Valitun viestin alkuperäinen versio ladataan vasta, kun valitset sen. Käyttöoikeustunnukset pysyvät tässä sovellusistunnossa, eikä niitä lähetetä palvelimellemme. Ennen alkuperäisen viestin lähettämistä analysoitavaksi pyydämme sinulta erillisen vahvistuksen. Tämän sivun sulkeminen unohtaa paikallisen yhteyden, mutta ei peruuta palveluntarjoajalle annettua lupaa.",
+          "Viestin valitseminen lataa sen alkuperäisen version muistiin. Analyysi alkaa vasta, kun vahvistat sen seuraavassa näkymässä. Viestin HTML-sisältöä tai linkkejä ei koskaan avata.",
+          "Avaa palveluntarjoaja, valitse tili ja etsi AI Scam Shield poistaaksesi käyttöoikeuden. Vahvista siellä; tämän sivun avaaminen ei peru oikeuksia. Kaikkien yhteyksien poistaminen voi vaikuttaa myös sovellukseen kirjautumiseen. Palveluntarjoaja säilyttää suostumuksen; palvelimemme ei tallenna oikeusrekisteriä eikä sähköpostin tunnuksia."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Tietojen käyttö",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Sähköpostianalyysin laajuus ja rajoitukset",
         "paragraphs": [
           "Sähköpostianalyysi edellyttää käytettävissä olevaa tekoälyanalyysiä tai Premiumia ja hyväksyy alkuperäiset .eml-tiedostot enintään 5 MiB:n kokoisina. Analyysi on osittainen: liitteitä, sisäkkäisiä viestejä, .msg-tiedostoja tai salattua tai suojattua sisältöä ei analysoida. HTML:ää ja skriptejä ei suoriteta eikä linkkejä tai etäresursseja avata. Otsakkeita, myös SPF/DKIM-väitteitä, ei vahvisteta. Tarkistukset eivät takaa kaiken piilotetun sisällön löytämistä, aitoutta tai turvallisuutta."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Yhdistä postilaatikko",
+        "paragraphs": [
+          "Kokeellinen yhteys. Palveluntarjoaja on vielä määritettävä ja yhteys testattava oikealla laitteella.",
+          "Palveluntarjoaja pyytää lupaa lukea postilaatikkoasi, ei vain yhtä viestiä. Tämä yhteys lukee viestien otsaketiedot, jotta voit valita viestin. Valitun viestin alkuperäinen versio ladataan vasta, kun valitset sen. Käyttöoikeustunnukset pysyvät tässä sovellusistunnossa, eikä niitä lähetetä palvelimellemme. Ennen alkuperäisen viestin lähettämistä analysoitavaksi pyydämme sinulta erillisen vahvistuksen. Tämän sivun sulkeminen unohtaa paikallisen yhteyden, mutta ei peruuta palveluntarjoajalle annettua lupaa.",
+          "Viestin valitseminen lataa sen alkuperäisen version muistiin. Analyysi alkaa vasta, kun vahvistat sen seuraavassa näkymässä. Viestin HTML-sisältöä tai linkkejä ei koskaan avata.",
+          "Avaa palveluntarjoaja, valitse tili ja etsi AI Scam Shield poistaaksesi käyttöoikeuden. Vahvista siellä; tämän sivun avaaminen ei peru oikeuksia. Kaikkien yhteyksien poistaminen voi vaikuttaa myös sovellukseen kirjautumiseen. Palveluntarjoaja säilyttää suostumuksen; palvelimemme ei tallenna oikeusrekisteriä eikä sähköpostin tunnuksia."
         ]
       },
       {

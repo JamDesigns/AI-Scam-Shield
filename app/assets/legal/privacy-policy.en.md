@@ -1,6 +1,6 @@
 # Privacy Policy – AI Scam Shield
 
-Last updated: 2026-12-06
+Last updated: 2026-12-11
 
 AI Scam Shield analyses text, URLs, images and short videos to identify possible scams and signs of manipulation. This policy describes the information processed by the app and its services.
 
@@ -17,6 +17,16 @@ You choose the content to submit by pasting, selecting a file or sharing with th
 ## Original email files
 
 After your confirmation, the app uploads the original .eml you select or share, not your inbox. Headers, text, HTML, links and attachment metadata (name, type, size) are processed, not attachment contents. The server removes temporary files after the operation, including failures. Only bounded extracted content and evidence go to AI. History may retain bounded summaries, header values, links, hidden-text excerpts, attachment metadata and results, never the raw .eml, full body or attachment contents. Existing provider-retention conditions still apply.
+
+## Connect a mailbox
+
+Experimental connection. Provider setup and real-device validation are still required.
+
+The provider will request permission to read your mailbox, not just one message. This connection reads message headers to let you choose a message. The selected original is downloaded only when you choose it. Tokens stay in this app session and are not sent to our server. Before sending the original for analysis, we will ask for your confirmation separately. Closing this page forgets this local connection but does not revoke the provider permission.
+
+Selecting a message downloads its original to memory. No analysis starts until you confirm on the next screen. Message HTML and links are never opened.
+
+Open your provider, choose the account and find AI Scam Shield to remove access. Confirm there; opening this page does not revoke permissions. Removing all connections may also affect app sign-in. The provider holds your consent; we keep no permission registry or mailbox tokens on our server.
 
 ## How information is used
 
@@ -55,4 +65,4 @@ Updates will be published in the app and on this page with a revised date. The c
 ## Contact
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

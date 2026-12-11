@@ -1,6 +1,6 @@
 # Informativa sulla privacy – AI Scam Shield
 
-Ultimo aggiornamento: 2026-12-06
+Ultimo aggiornamento: 2026-12-11
 
 AI Scam Shield analizza testi, URL, immagini e brevi video per individuare possibili truffe e segni di manipolazione. Questa informativa descrive le informazioni trattate dall'app e dai suoi servizi.
 
@@ -17,6 +17,16 @@ Scegli tu il contenuto da inviare incollandolo, selezionando un file o condivide
 ## File e-mail originali
 
 Dopo la tua conferma, l'app carica il .eml originale selezionato o condiviso, senza accedere alla casella di posta. Vengono elaborati intestazioni, testo, HTML, link e metadati degli allegati (nome, tipo, dimensione), non il loro contenuto. Il server rimuove i file temporanei dopo l'operazione, anche in caso di errore. All'IA vengono inviati solo estratti e indizi limitati. La cronologia può conservare riepiloghi limitati, valori delle intestazioni, link, estratti di testo nascosto, metadati e risultati, mai il .eml originale, il corpo completo o il contenuto degli allegati. Restano valide le condizioni di conservazione dei fornitori esistenti.
+
+## Collega una casella e-mail
+
+Connessione sperimentale. Sono ancora necessarie la configurazione del provider e la verifica su un dispositivo reale.
+
+Il provider richiederà il permesso di leggere la tua casella, non un solo messaggio. Questa connessione legge le intestazioni per consentirti di scegliere un messaggio. L’originale selezionato viene scaricato solo quando lo scegli. I token rimangono in questa sessione dell’app e non vengono inviati al nostro server. Prima di inviare l’originale per l’analisi, ti chiederemo una conferma separata. Chiudendo questa pagina dimentichi la connessione locale, ma non revochi il permesso concesso al provider.
+
+Selezionando un messaggio, il suo originale viene scaricato in memoria. L’analisi inizia solo dopo la tua conferma nella schermata successiva. Il codice HTML del messaggio e i link non vengono mai aperti.
+
+Apri il provider, scegli l’account e cerca AI Scam Shield per revocare l’accesso. Conferma sul suo sito: aprire questa pagina non revoca permessi. Rimuovere tutte le connessioni può influire anche sull’accesso all’app. Il provider conserva il consenso; il nostro server non conserva registri dei permessi né token della posta.
 
 ## Come vengono utilizzate le informazioni
 
@@ -55,4 +65,4 @@ Gli aggiornamenti saranno pubblicati nell'app e su questa pagina con una data ag
 ## Contatti
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

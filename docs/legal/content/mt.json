@@ -31,6 +31,16 @@
         ]
       },
       {
+        "id": "mailbox",
+        "title": "Qabbad kaxxa tal-posta",
+        "paragraphs": [
+          "Konnessjoni sperimentali. Għad iridu jsiru l-konfigurazzjoni tal-fornitur u l-verifika fuq apparat reali.",
+          "Il-fornitur se jitlob permess biex jaqra l-kaxxa tal-posta tiegħek, mhux messaġġ wieħed biss. Din il-konnessjoni taqra l-intestaturi tal-messaġġi biex tkun tista’ tagħżel messaġġ. L-oriġinal magħżul jitniżżel biss meta tagħżlu. It-tokens jibqgħu f’din is-sessjoni tal-app u ma jintbagħtux lis-server tagħna. Qabel nibagħtu l-oriġinal għall-analiżi, nitolbuk konferma separata. Meta tagħlaq din il-paġna, din il-konnessjoni lokali tintesa, iżda l-permess mogħti lill-fornitur ma jiġix revokat.",
+          "Meta tagħżel messaġġ, l-oriġinal tiegħu jitniżżel fil-memorja. L-analiżi ma tibdiex qabel ma tikkonferma fuq l-iskrin li jmiss. L-HTML u l-links tal-messaġġ qatt ma jinfetħu.",
+          "Iftaħ il-fornitur, agħżel il-kont u sib AI Scam Shield biex tneħħi l-aċċess. Ikkonferma hemm; il-ftuħ ta’ din il-paġna ma jirrevokax permessi. It-tneħħija tal-konnessjonijiet kollha tista’ taffettwa wkoll id-dħul fl-app. Il-fornitur iżomm il-kunsens; is-server tagħna ma jżommx reġistru ta’ permessi jew tokens tal-email."
+        ]
+      },
+      {
         "id": "purposes",
         "title": "Kif tintuża l-informazzjoni",
         "paragraphs": [
@@ -109,6 +119,16 @@
         "title": "Ambitu u limitazzjonijiet tal-email",
         "paragraphs": [
           "L-analiżi tal-email teħtieġ analiżi IA disponibbli jew Premium u taċċetta fajls oriġinali .eml sa 5 MiB. Hija parzjali: annessi, messaġġi mdaħħla, fajls .msg u kontenut kriptat jew protett ma jiġux analizzati. HTML u skripts ma jitħaddmux, u links jew riżorsi remoti ma jinfetħux. L-intestaturi, inklużi stqarrijiet SPF/DKIM, mhumiex ivverifikati. Il-kontrolli ma jiggarantixxux li jinstab il-kontenut moħbi kollu, l-awtentiċità jew is-sigurtà."
+        ]
+      },
+      {
+        "id": "mailbox",
+        "title": "Qabbad kaxxa tal-posta",
+        "paragraphs": [
+          "Konnessjoni sperimentali. Għad iridu jsiru l-konfigurazzjoni tal-fornitur u l-verifika fuq apparat reali.",
+          "Il-fornitur se jitlob permess biex jaqra l-kaxxa tal-posta tiegħek, mhux messaġġ wieħed biss. Din il-konnessjoni taqra l-intestaturi tal-messaġġi biex tkun tista’ tagħżel messaġġ. L-oriġinal magħżul jitniżżel biss meta tagħżlu. It-tokens jibqgħu f’din is-sessjoni tal-app u ma jintbagħtux lis-server tagħna. Qabel nibagħtu l-oriġinal għall-analiżi, nitolbuk konferma separata. Meta tagħlaq din il-paġna, din il-konnessjoni lokali tintesa, iżda l-permess mogħti lill-fornitur ma jiġix revokat.",
+          "Meta tagħżel messaġġ, l-oriġinal tiegħu jitniżżel fil-memorja. L-analiżi ma tibdiex qabel ma tikkonferma fuq l-iskrin li jmiss. L-HTML u l-links tal-messaġġ qatt ma jinfetħu.",
+          "Iftaħ il-fornitur, agħżel il-kont u sib AI Scam Shield biex tneħħi l-aċċess. Ikkonferma hemm; il-ftuħ ta’ din il-paġna ma jirrevokax permessi. It-tneħħija tal-konnessjonijiet kollha tista’ taffettwa wkoll id-dħul fl-app. Il-fornitur iżomm il-kunsens; is-server tagħna ma jżommx reġistru ta’ permessi jew tokens tal-email."
         ]
       },
       {

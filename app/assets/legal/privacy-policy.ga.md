@@ -1,6 +1,6 @@
 # Beartas Príobháideachais – AI Scam Shield
 
-Nuashonraithe go deireanach: 2026-12-06
+Nuashonraithe go deireanach: 2026-12-11
 
 Déanann AI Scam Shield anailís ar théacs, URLanna, íomhánna agus físeáin ghearra chun camscéimeanna féideartha agus comharthaí ionramhála a aithint. Déantar cur síos sa bheartas seo ar an bhfaisnéis a phróiseálann an aip agus a seirbhísí.
 
@@ -17,6 +17,16 @@ Roghnaíonn tú an t-ábhar atá le seoladh tríd é a ghreamú, comhad a roghn�
 ## Bunchomhaid ríomhphoist
 
 Tar éis do dheimhnithe, uaslódálann an aip an bunchomhad .eml a roghnaíonn nó a roinneann tú, gan rochtain ar do bhosca isteach. Próiseáiltear ceanntásca, téacs, HTML, naisc agus meiteashonraí ceangaltán (ainm, cineál, méid), ní a n-ábhar. Baintear comhaid shealadacha tar éis na hoibríochta, fiú má theipeann uirthi. Ní sheoltar chuig an IS ach ábhar agus fianaise theoranta. Féadfaidh an stair achoimrí teoranta, ceanntásca, naisc, sleachta téacs fholaithe, meiteashonraí agus torthaí a choinneáil, ní an bunchomhad .eml, an corp iomlán ná ábhar ceangaltán. Tá coinníollacha coinneála reatha na soláthraithe fós i bhfeidhm.
+
+## Ceangail bosca poist
+
+Ceangal turgnamhach. Ní mór an soláthraí a chumrú agus an ceangal a bhailíochtú ar ghléas fíor fós.
+
+Iarrfaidh an soláthraí cead chun do bhosca poist a léamh, ní teachtaireacht amháin. Léann an ceangal seo ceanntásca na dteachtaireachtaí ionas gur féidir leat teachtaireacht a roghnú. Ní íoslódáiltear bunleagan na teachtaireachta roghnaithe go dtí go roghnaíonn tú í. Fanann na comharthaí rochtana sa seisiún seo den aip agus ní sheoltar chuig ár bhfreastalaí iad. Sula seolfar an bunleagan le haghaidh anailíse, iarrfaimid deimhniú ar leith ort. Má dhúnann tú an leathanach seo, déanfar dearmad ar an gceangal áitiúil, ach ní chúlghairfear cead an tsoláthraí.
+
+Nuair a roghnaíonn tú teachtaireacht, íoslódáiltear a bunleagan sa chuimhne. Ní thosaíonn an anailís go dtí go ndeimhníonn tú í ar an gcéad scáileán eile. Ní osclaítear HTML ná naisc na teachtaireachta riamh.
+
+Oscail do sholáthraí, roghnaigh an cuntas agus aimsigh AI Scam Shield chun rochtain a bhaint. Deimhnigh ansin; ní chúlghaireann oscailt an leathanaigh seo ceadanna. D’fhéadfadh baint gach naisc cur isteach ar shíniú isteach san aip freisin. Coinníonn an soláthraí an toiliú; ní choinníonn ár bhfreastalaí clár ceadanna ná comharthaí ríomhphoist.
 
 ## An chaoi a n-úsáidtear faisnéis
 
@@ -55,4 +65,4 @@ Foilseofar nuashonruithe san aip agus ar an leathanach seo le dáta athbhreithni
 ## Teagmháil
 
 JamDesigns  
-[joseangel.mosquera@gmail.com](mailto:joseangel.mosquera@gmail.com)
+[aiscamshield@gmail.com](mailto:aiscamshield@gmail.com)

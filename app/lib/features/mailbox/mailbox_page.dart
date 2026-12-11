@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../i18n/app_localizations.dart';
+import '../../design/shield_design.dart';
 import 'mailbox_authorization.dart';
 import 'mailbox_client.dart';
 import 'mailbox_permissions_page.dart';
@@ -202,7 +203,7 @@ class _MailboxPageState extends State<MailboxPage> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(t.t('mailbox.open')), actions: [
+      appBar: readableAppBar(context, t.t('mailbox.open'), actions: [
         IconButton(
             tooltip: t.t('mailbox.permissions'),
             icon: const Icon(Icons.no_accounts_outlined),
