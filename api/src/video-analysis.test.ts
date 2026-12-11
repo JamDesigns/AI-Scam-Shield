@@ -1061,7 +1061,7 @@ describe("POST /email-analysis", () => {
     const upload = payload();
     const response = await app.inject({ method: "POST", url: "/email-analysis", headers: upload.headers, payload: upload.body });
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toMatchObject({ category: "high_risk", email: { status: "partial_scan", headerVerification: "not_verified", hiddenText: ["Preview"], signals: ["hidden_content_present", "link_target_mismatch"] } });
+    expect(response.json()).toMatchObject({ category: "high_risk", email: { status: "partial_scan", headerVerification: "partially_verified", authentication: { spf: { status: "not_verifiable" }, helpUrl: "https://support.google.com/mail/answer/180707" }, hiddenText: ["Preview"], signals: ["hidden_content_present", "link_target_mismatch"] } });
     expect(mocks.reserveScanOperation).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ kind: "email", idempotencyKey: "email-import-key" }));
     expect(mocks.completeScanOperation).toHaveBeenCalledTimes(1);
     expect(emailTemporaryFiles).toEqual([[]]);

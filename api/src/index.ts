@@ -4,6 +4,7 @@ import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { MAX_EMAIL_BYTES, parseEmail, analyzeEmailWithAI } from "./email-analysis.js";
+import { verifyEmailAuthentication } from "./email-authentication.js";
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
 import multipart from "@fastify/multipart";
@@ -514,6 +515,9 @@ app.post("/email-analysis", async (req, reply) => {
     return await executeScan(req, reply, "email", digest, async (operation, signal) => {
       if (!operation.aiUsed || !aiProvider) throw new ScanPolicyError("ai_unavailable", 503);
       const parsed = await parseEmail(raw, signal);
+      parsed.evidence.authentication = await verifyEmailAuthentication(raw, signal);
+      parsed.evidence.headerVerification = "partially_verified";
+      parsed.evidence.limitations = parsed.evidence.limitations.filter(value => value !== "headers_not_verified");
       let analysis = await providerCall(providerSignal => analyzeEmailWithAI({ provider: aiProvider, parsed, outputLanguage, signal: providerSignal }), "ai_unavailable", signal);
       analysis = await providerCall(providerSignal => translationService.analysis(analysis, outputLanguage, providerSignal), "translation_unavailable", signal);
       return { event: eventForAnalysis("[email]", analysis, true), response: { riskScore: analysis.riskScore,

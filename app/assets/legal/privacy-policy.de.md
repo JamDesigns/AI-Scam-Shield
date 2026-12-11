@@ -18,6 +18,8 @@ Sie wählen die zu übermittelnden Inhalte aus, indem Sie sie einfügen, eine Da
 
 Nach deiner Bestätigung lädt die App die von dir ausgewählte oder geteilte Originaldatei im .eml-Format hoch, ohne Postfachzugriff. Verarbeitet werden Header, Text, HTML, Links und Anhangsmetadaten (Name, Typ, Größe), keine Anhangsinhalte. Der Server entfernt temporäre Dateien nach dem Vorgang, auch bei Fehlern. Nur begrenzte extrahierte Inhalte und Hinweise gehen an KI. Der Verlauf kann begrenzte Zusammenfassungen, Headerwerte, Links, Auszüge verborgenen Textes, Anhangsmetadaten und Ergebnisse speichern, niemals die rohe .eml-Datei, den vollständigen Nachrichtentext oder Anhangsinhalte. Die bestehenden Aufbewahrungsbedingungen der Anbieter gelten weiterhin.
 
+Zur Prüfung von Signaturen und Domainrichtlinien werden öffentliche DNS-Einträge abgefragt; der E-Mail-Inhalt wird dabei nicht übertragen.
+
 ## Ein Postfach verbinden
 
 Experimentelle Verbindung. Die Einrichtung des Anbieters und die Prüfung auf einem echten Gerät stehen noch aus.

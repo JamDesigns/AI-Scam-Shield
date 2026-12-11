@@ -18,6 +18,8 @@ Trieu el contingut que voleu enviar enganxant-lo, seleccionant un fitxer o compa
 
 Després de la teva confirmació, l'app envia el .eml original que seleccionis o comparteixis, sense accedir a la bústia. Es processen capçaleres, text, HTML, enllaços i metadades dels adjunts (nom, tipus, mida), no el seu contingut. El servidor elimina els fitxers temporals quan acaba l'operació, també si falla. Només s'envien a la IA contingut extret i indicis acotats. L'historial pot conservar resums limitats, valors de capçaleres, enllaços, extractes de text ocult, metadades d'adjunts i resultats, mai el .eml original, el cos complet ni el contingut d'adjunts. Continuen aplicant-se les condicions de conservació dels proveïdors existents.
 
+Es consulten registres DNS públics per comprovar signatures i polítiques del domini; el contingut del correu no s’envia en aquestes consultes.
+
 ## Connecta una bústia de correu
 
 Connexió experimental. Encara cal configurar el proveïdor i validar-la en un dispositiu real.

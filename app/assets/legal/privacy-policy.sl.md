@@ -18,6 +18,8 @@ Vsebino za pošiljanje izberete z lepljenjem, izbiro datoteke ali deljenjem z ap
 
 Po vaši potrditvi aplikacija naloži izbrano ali deljeno izvirno datoteko .eml, brez dostopa do nabiralnika. Obdelajo se glave, besedilo, HTML, povezave in metapodatki prilog (ime, vrsta, velikost), ne vsebina prilog. Strežnik po postopku odstrani začasne datoteke, tudi ob napaki. Umetni inteligenci se pošljejo le omejeni izvlečki in pokazatelji. Zgodovina lahko hrani omejene povzetke, vrednosti glav, povezave, odlomke skritega besedila, metapodatke in rezultate, nikoli izvirnega .eml, celotnega telesa ali vsebine prilog. Obstoječi pogoji hrambe ponudnikov še naprej veljajo.
 
+Za preverjanje podpisov in pravil domene se poizveduje po javnih zapisih DNS; vsebina e-pošte se s temi poizvedbami ne pošilja.
+
 ## Poveži poštni predal
 
 Poskusna povezava. Še vedno sta potrebni nastavitev ponudnika in preveritev na pravi napravi.

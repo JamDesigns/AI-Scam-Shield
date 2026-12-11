@@ -27,7 +27,8 @@
         "id": "email",
         "title": "Sākotnējie e-pasta faili",
         "paragraphs": [
-          "Pēc jūsu apstiprinājuma lietotne augšupielādē atlasīto vai kopīgoto sākotnējo .eml failu, nepiekļūstot iesūtnei. Tiek apstrādātas galvenes, teksts, HTML, saites un pielikumu metadati (nosaukums, tips, lielums), nevis pielikumu saturs. Serveris pēc darbības, arī kļūmes gadījumā, noņem pagaidu failus. MI tiek nosūtīti tikai ierobežoti izvilkumi un pazīmes. Vēsturē var saglabāt ierobežotus kopsavilkumus, galvenes, saites, slēptā teksta fragmentus, metadatus un rezultātus, nekad sākotnējo .eml, visu pamattekstu vai pielikumu saturu. Pakalpojumu sniedzēju esošie glabāšanas nosacījumi joprojām ir spēkā."
+          "Pēc jūsu apstiprinājuma lietotne augšupielādē atlasīto vai kopīgoto sākotnējo .eml failu, nepiekļūstot iesūtnei. Tiek apstrādātas galvenes, teksts, HTML, saites un pielikumu metadati (nosaukums, tips, lielums), nevis pielikumu saturs. Serveris pēc darbības, arī kļūmes gadījumā, noņem pagaidu failus. MI tiek nosūtīti tikai ierobežoti izvilkumi un pazīmes. Vēsturē var saglabāt ierobežotus kopsavilkumus, galvenes, saites, slēptā teksta fragmentus, metadatus un rezultātus, nekad sākotnējo .eml, visu pamattekstu vai pielikumu saturu. Pakalpojumu sniedzēju esošie glabāšanas nosacījumi joprojām ir spēkā.",
+          "Parakstu un domēna politiku pārbaudei tiek vaicāti publiski DNS ieraksti; e-pasta saturs šajos vaicājumos netiek sūtīts."
         ]
       },
       {

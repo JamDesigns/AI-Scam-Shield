@@ -18,6 +18,8 @@ Valite ise esitatava sisu, kleepides selle, valides faili või jagades seda rake
 
 Pärast sinu kinnitust laadib rakendus üles sinu valitud või jagatud algse .eml-faili, postkastile ligi pääsemata. Töödeldakse päiseid, teksti, HTML-i, linke ja manuste metaandmeid (nimi, tüüp, suurus), mitte manuste sisu. Server eemaldab ajutised failid pärast toimingut, ka vea korral. Tehisintellektile saadetakse ainult piiratud eraldatud sisu ja tunnused. Ajalugu võib säilitada piiratud kokkuvõtteid, päiseid, linke, peidetud teksti lõike, metaandmeid ja tulemusi, mitte algset .eml-faili, kogu kirja ega manuste sisu. Teenusepakkujate olemasolevad säilitustingimused kehtivad edasi.
 
+Allkirjade ja domeenireeglite kontrollimiseks päritakse avalikke DNS-kirjeid; e-kirja sisu nende päringutega ei saadeta.
+
 ## Ühenda postkast
 
 Katsetusjärgus ühendus. Teenusepakkuja tuleb veel seadistada ja ühendust päris seadmes kontrollida.

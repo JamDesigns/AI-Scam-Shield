@@ -1828,7 +1828,11 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
                             result: _emailAnalysisResult!.assessment,
                             scopeNotice: [
                               t.t('email.scope'),
-                              t.t('email.limitation.headers_not_verified'),
+                              if (_emailAnalysisResult!.hasAuthentication) ...[
+                                t.t('email.auth.caution'),
+                                EmailAnalysisResult.authenticationHelpUrl,
+                              ] else
+                                t.t('email.limitation.headers_not_verified'),
                               t.t('email.limitation.links_not_visited'),
                               t.t('email.limitation.attachments_not_analyzed'),
                             ].join('\n'),

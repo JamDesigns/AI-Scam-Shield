@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../i18n/app_localizations.dart';
 import 'scan_models.dart';
 
@@ -8,6 +9,12 @@ class EmailAnalysisResult {
   final ScanResult assessment;
   final Map<String, dynamic> evidence;
   static const maxBytes = 5 * 1024 * 1024;
+  static const authenticationHelpUrl =
+      'https://support.google.com/mail/answer/180707';
+  Map<String, dynamic> get authentication => evidence['authentication'] is Map
+      ? Map<String, dynamic>.from(evidence['authentication'] as Map)
+      : const {};
+  bool get hasAuthentication => authentication.isNotEmpty;
   factory EmailAnalysisResult.fromJson(Map<String, dynamic> json) =>
       EmailAnalysisResult(
           ScanResult.fromJson(json),
@@ -46,6 +53,8 @@ class EmailUploadDialog extends StatelessWidget {
           Text('${t.t('email.size')}: ${(size / 1024).toStringAsFixed(1)} KB'),
           const SizedBox(height: 16),
           Text(t.t('email.processingNotice')),
+          const SizedBox(height: 8),
+          Text(t.t('email.auth.dnsNotice')),
         ],
       )),
       actions: [
@@ -90,7 +99,10 @@ class EmailEvidenceCard extends StatelessWidget {
                 Text(t.t('email.scope'),
                     style: Theme.of(context).textTheme.titleLarge),
                 // This scope warning is unconditional, even when optional evidence is absent.
-                Text(t.t('email.limitation.headers_not_verified')),
+                if (result.hasAuthentication)
+                  EmailAuthenticationDetails(result: result)
+                else
+                  Text(t.t('email.limitation.headers_not_verified')),
                 for (final entry in {
                   'subject': 'email.subject',
                   'from': 'email.from',
@@ -123,5 +135,83 @@ class EmailEvidenceCard extends StatelessWidget {
                       : t.t('email.scope')),
               ],
             )));
+  }
+}
+
+/// Only the fixed Google help URL is actionable; message URLs remain inert.
+class EmailAuthenticationDetails extends StatelessWidget {
+  const EmailAuthenticationDetails({super.key, required this.result});
+  final EmailAnalysisResult result;
+  static const statuses = {
+    'pass',
+    'fail',
+    'softfail',
+    'neutral',
+    'none',
+    'temperror',
+    'permerror',
+    'not_verifiable'
+  };
+  static const sources = {'dns_signature', 'signed_provider', 'unavailable'};
+  static const limitations = {
+    'smtp_context_unavailable',
+    'partial_signature_coverage',
+    'authentication_limits',
+    'authentication_unavailable',
+    'dmarc_incomplete'
+  };
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final authentication = result.authentication;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 12),
+        Text(t.t('email.auth.title'),
+            style: Theme.of(context).textTheme.titleMedium),
+        for (final method in ['spf', 'dkim', 'dmarc']) ...[
+          const SizedBox(height: 8),
+          Builder(builder: (context) {
+            final check = authentication[method] is Map
+                ? authentication[method] as Map
+                : const {};
+            final code = statuses.contains(check['status'])
+                ? check['status'] as String
+                : 'not_verifiable';
+            final source = sources.contains(check['source'])
+                ? check['source'] as String
+                : 'unavailable';
+            return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                      '${method.toUpperCase()}: ${t.t('email.auth.status.$code')}'),
+                  Text(t.t('email.auth.source.$source'),
+                      style: Theme.of(context).textTheme.bodySmall),
+                ]);
+          }),
+        ],
+        const SizedBox(height: 12),
+        Text(t.t('email.auth.caution')),
+        if (authentication['limitations'] is List)
+          for (final limit in authentication['limitations'] as List)
+            if (limitations.contains(limit))
+              Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(t.t('email.auth.limitation.$limit'))),
+        TextButton.icon(
+          key: const Key('email-auth-google-help'),
+          onPressed: () async {
+            await launchUrl(
+                Uri.parse(EmailAnalysisResult.authenticationHelpUrl),
+                mode: LaunchMode.externalApplication);
+          },
+          icon: const Icon(Icons.open_in_new, size: 18),
+          label: Text(t.t('email.auth.googleHelp')),
+        ),
+        const SelectableText(EmailAnalysisResult.authenticationHelpUrl),
+      ],
+    );
   }
 }

@@ -22,13 +22,26 @@ void main() {
     'email.limitation.nested_message_not_analyzed',
     'email.limitation.unsupported_content_not_analyzed',
     'email.limitation.content_truncated',
+    'email.auth.title',
+    'email.auth.caution',
+    'email.auth.googleHelp',
+    'email.auth.dnsNotice',
+    'email.auth.status.not_verifiable',
+    'email.auth.source.dns_signature',
+    'email.auth.source.signed_provider',
+    'email.auth.source.unavailable',
+    'email.auth.limitation.smtp_context_unavailable',
+    'email.auth.limitation.partial_signature_coverage',
+    'email.auth.limitation.authentication_limits',
+    'email.auth.limitation.authentication_unavailable',
+    'email.auth.limitation.dmarc_incomplete',
   ];
   for (final locale in AppLocalizations.supportedLocales) {
-    test('${locale.languageCode} explicitly translates email consent and limits',
+    test(
+        '${locale.languageCode} explicitly translates email consent and limits',
         () {
-      final catalog = jsonDecode(
-              File('assets/i18n/${locale.languageCode}.json').readAsStringSync())
-          as Map<String, dynamic>;
+      final catalog = jsonDecode(File('assets/i18n/${locale.languageCode}.json')
+          .readAsStringSync()) as Map<String, dynamic>;
       for (final key in disclosures) {
         expect(catalog[key], isA<String>(), reason: key);
         expect((catalog[key] as String).trim(), isNotEmpty, reason: key);

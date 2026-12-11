@@ -18,6 +18,8 @@ Vous choisissez le contenu à envoyer en le collant, en sélectionnant un fichie
 
 Après votre confirmation, l'app envoie le .eml original sélectionné ou partagé, sans accéder à votre boîte de réception. Sont traités les en-têtes, le texte, le HTML, les liens et les métadonnées des pièces jointes (nom, type, taille), pas leur contenu. Le serveur supprime les fichiers temporaires après l'opération, y compris en cas d'échec. Seuls des extraits et indices limités sont envoyés à l'IA. L'historique peut conserver des résumés limités, valeurs d'en-têtes, liens, extraits de texte masqué, métadonnées et résultats, jamais le .eml original, le corps complet ou le contenu des pièces jointes. Les conditions de conservation des prestataires existants restent applicables.
 
+Des enregistrements DNS publics sont interrogés pour vérifier les signatures et les règles du domaine ; le contenu du courriel n’est pas envoyé dans ces requêtes.
+
 ## Connecter une boîte mail
 
 Connexion expérimentale. La configuration du fournisseur et la validation sur un appareil réel restent nécessaires.

@@ -18,6 +18,8 @@ Sadržaj za slanje birate lijepljenjem, odabirom datoteke ili dijeljenjem s apli
 
 Nakon vaše potvrde aplikacija šalje odabranu ili podijeljenu izvornu datoteku .eml, bez pristupa sandučiću. Obrađuju se zaglavlja, tekst, HTML, poveznice i metapodaci privitaka (naziv, vrsta, veličina), ne njihov sadržaj. Poslužitelj uklanja privremene datoteke nakon postupka, uključujući neuspjeh. Umjetnoj inteligenciji šalju se samo ograničeni izdvojeni sadržaj i pokazatelji. Povijest može zadržati ograničene sažetke, vrijednosti zaglavlja, poveznice, isječke skrivenog teksta, metapodatke i rezultate, nikada izvorni .eml, cijelo tijelo ili sadržaj privitaka. Postojeći uvjeti čuvanja podataka pružatelja i dalje vrijede.
 
+Javni DNS zapisi provjeravaju se radi potpisa i pravila domene; sadržaj e-pošte ne šalje se u tim upitima.
+
 ## Poveži poštanski sandučić
 
 Eksperimentalna veza. Još su potrebni postavljanje davatelja usluge i provjera na stvarnom uređaju.

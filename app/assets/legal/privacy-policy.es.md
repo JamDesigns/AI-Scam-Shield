@@ -18,6 +18,8 @@ Tú eliges el contenido que envías al pegar, seleccionar un archivo o compartir
 
 Tras tu confirmación, la app envía el .eml original que selecciones o compartas, sin acceder a tu buzón. Se procesan cabeceras, texto, HTML, enlaces y metadatos de adjuntos (nombre, tipo, tamaño), no su contenido. El servidor elimina los archivos temporales al terminar la operación, también si falla. Solo se envían a la IA contenido extraído e indicios acotados. El historial puede conservar resúmenes limitados, valores de cabeceras, enlaces, extractos de texto oculto, metadatos de adjuntos y resultados, nunca el .eml original, el cuerpo completo ni el contenido de adjuntos. Siguen aplicándose las condiciones de conservación de los proveedores existentes.
 
+Se consultan registros DNS públicos para comprobar firmas y políticas del dominio; el contenido del correo no se envía en esas consultas.
+
 ## Conectar un buzón
 
 Conexión experimental. Aún requiere configurar el proveedor y validarla en un dispositivo real.

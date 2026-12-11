@@ -18,6 +18,8 @@ Obsah na odoslanie vyberáte vložením, výberom súboru alebo zdieľaním s ap
 
 Po vašom potvrdení aplikácia odošle vybraný alebo zdieľaný pôvodný .eml, bez prístupu k schránke. Spracujú sa hlavičky, text, HTML, odkazy a metadáta príloh (názov, typ, veľkosť), nie ich obsah. Server po operácii odstráni dočasné súbory, aj v prípade chyby. AI dostane len obmedzený extrahovaný obsah a indície. História môže uchovávať obmedzené súhrny, hodnoty hlavičiek, odkazy, úryvky skrytého textu, metadáta a výsledky, nikdy pôvodný .eml, celé telo ani obsah príloh. Existujúce podmienky uchovávania údajov poskytovateľov naďalej platia.
 
+Na kontrolu podpisov a pravidiel domény sa dopytujeme verejných záznamov DNS; obsah e-mailu sa v týchto dopytoch neposiela.
+
 ## Pripojiť poštovú schránku
 
 Experimentálne pripojenie. Stále je potrebné nastavenie poskytovateľa a overenie na skutočnom zariadení.

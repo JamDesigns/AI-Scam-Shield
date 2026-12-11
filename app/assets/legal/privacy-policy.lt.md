@@ -18,6 +18,8 @@ Pateikiamą turinį pasirenkate jį įklijuodami, pasirinkdami failą arba bendr
 
 Po jūsų patvirtinimo programa įkelia pasirinktą ar bendrinamą originalų .eml failą, neprisijungdama prie pašto dėžutės. Apdorojamos antraštės, tekstas, HTML, nuorodos ir priedų metaduomenys (pavadinimas, tipas, dydis), ne priedų turinys. Serveris po operacijos, taip pat ir klaidos atveju, pašalina laikinuosius failus. DI siunčiamos tik ribotos ištraukos ir požymiai. Istorijoje gali būti saugomos ribotos santraukos, antraštės, nuorodos, paslėpto teksto ištraukos, metaduomenys ir rezultatai, niekada originalus .eml, visas laiškas ar priedų turinys. Esamos paslaugų teikėjų duomenų saugojimo sąlygos lieka galioti.
 
+Parašams ir domeno taisyklėms tikrinti užklausiami vieši DNS įrašai; laiško turinys su šiomis užklausomis nesiunčiamas.
+
 ## Prijungti pašto dėžutę
 
 Eksperimentinis ryšys. Dar reikia sukonfigūruoti paslaugų teikėją ir patikrinti veikimą tikrame įrenginyje.

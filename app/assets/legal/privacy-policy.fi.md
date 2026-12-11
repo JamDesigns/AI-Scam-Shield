@@ -18,6 +18,8 @@ Valitset lähetettävän sisällön liittämällä sen, valitsemalla tiedoston t
 
 Vahvistuksesi jälkeen sovellus lähettää valitsemasi tai jakamasi alkuperäisen .eml-tiedoston ilman pääsyä postilaatikkoosi. Käsittely kattaa otsakkeet, tekstin, HTML:n, linkit ja liitteiden metatiedot (nimi, tyyppi, koko), ei liitteiden sisältöä. Palvelin poistaa väliaikaistiedostot toiminnon jälkeen, myös virhetilanteissa. Tekoälylle lähetetään vain rajattuja poimittuja sisältöjä ja havaintoja. Historia voi säilyttää rajattuja yhteenvetoja, otsaketietoja, linkkejä, piilotetun tekstin otteita, metatietoja ja tuloksia, ei alkuperäistä .eml-tiedostoa, koko viestiä tai liitteiden sisältöä. Palveluntarjoajien nykyiset säilytysehdot ovat edelleen voimassa.
 
+Allekirjoitusten ja verkkotunnuskäytäntöjen tarkistamiseen käytetään julkisia DNS-tietueita; sähköpostin sisältöä ei lähetetä näissä kyselyissä.
+
 ## Yhdistä postilaatikko
 
 Kokeellinen yhteys. Palveluntarjoaja on vielä määritettävä ja yhteys testattava oikealla laitteella.
