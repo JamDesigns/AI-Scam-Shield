@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Účet a aktivní telefon",
+        "paragraphs": [
+          "Přihlášením přes Google vznikne účet AI Scam Shield. Firebase Authentication zpracovává údaje z vašeho profilu Google a e-mail. Naše služba propojuje váš uživatelský identifikátor Firebase s účtem, používáním a předplatným.",
+          "Smazat účet a data na všech propojených telefonech? Tento krok nelze vrátit. Předplatná Google Play nebudou zrušena: spravujte je samostatně, chcete-li zastavit platby. Je nutné ověření Google.",
+          "Zrušení obnovení zachová Premium do konce zaplaceného období. Žádost o odstranění okamžitě ukončí všechny propojené relace; nezruší obnovení ani nepožádá o vrácení peněz.",
+          "Pokud se vrátíte, smazaná data nelze obnovit. Každý stále platný nákup je nutné obnovit a ověřit samostatně."
+        ]
+      },
+      {
         "id": "email",
         "title": "Původní e-mailové soubory",
         "paragraphs": [

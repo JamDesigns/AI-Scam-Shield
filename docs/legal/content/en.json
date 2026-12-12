@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Account and active phone",
+        "paragraphs": [
+          "Signing in with Google creates an AI Scam Shield account. Firebase Authentication processes your Google profile information and email. Our service links your Firebase user identifier to your account, usage and subscription.",
+          "Delete your account and data on all linked phones? This cannot be undone. Google Play subscriptions are not cancelled: manage them separately to stop charges. Google verification is required.",
+          "Cancelling renewal keeps Premium until the paid period ends. Requesting account deletion closes all linked sessions immediately; it does not cancel renewal or request a refund.",
+          "If you return, deleted data cannot be recovered. Any remaining purchase must be restored and verified separately."
+        ]
+      },
+      {
         "id": "email",
         "title": "Original email files",
         "paragraphs": [

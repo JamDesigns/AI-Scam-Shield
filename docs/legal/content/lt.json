@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Paskyra ir aktyvus telefonas",
+        "paragraphs": [
+          "Prisijungus per Google sukuriama AI Scam Shield paskyra. Firebase Authentication tvarko jūsų Google profilio informaciją ir el. pašto adresą. Mūsų paslauga susieja jūsų Firebase naudotojo identifikatorių su paskyra, naudojimu ir prenumerata.",
+          "Ištrinti paskyrą ir duomenis visuose susietuose telefonuose? Šio veiksmo atšaukti negalima. Google Play prenumeratos neatšaukiamos: norėdami sustabdyti mokėjimus, tvarkykite jas atskirai. Būtinas Google patvirtinimas.",
+          "Atšaukus pratęsimą, Premium lieka iki apmokėto laikotarpio pabaigos. Ištrynimo užklausa iš karto uždaro visus susietus seansus; ji neatšaukia pratęsimo ir neprašo grąžinti pinigų.",
+          "Jei grįšite, ištrintų duomenų atkurti nepavyks. Kiekvieną dar galiojantį pirkinį reikia atkurti ir patikrinti atskirai."
+        ]
+      },
+      {
         "id": "email",
         "title": "Originalūs el. laiškų failai",
         "paragraphs": [

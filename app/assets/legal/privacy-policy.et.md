@@ -1,6 +1,6 @@
 # Privaatsuspoliitika – AI Scam Shield
 
-Viimati uuendatud: 2026-12-11
+Viimati uuendatud: 2026-12-12
 
 AI Scam Shield analüüsib teksti, URL-e, pilte ja lühivideoid, et tuvastada võimalikke pettusi ning manipuleerimise märke. See poliitika kirjeldab teavet, mida rakendus ja selle teenused töötlevad.
 
@@ -13,6 +13,16 @@ Valite ise esitatava sisu, kleepides selle, valides faili või jagades seda rake
 - Kasutusloendurid, ajatemplid, riskihinnangud, kuni 160 märgi pikkused teksti eelvaated, analüüsitulemused ja meediatöötluse metaandmed.
 - Tellimuste tunnused, kasutusõiguse olek ning ostude kontrollimiseks vajalik teave toote, keskkonna ja aegumise kohta.
 - Tehnilised päringuandmed ja turvalogid. Firebase Analytics töötleb praeguses rakenduses ka rakenduse ja seadme teavet ning kasutussündmusi.
+
+## Konto ja aktiivne telefon
+
+Google’iga sisselogimine loob AI Scam Shieldi konto. Firebase Authentication töötleb teie Google’i profiiliandmeid ja e-posti aadressi. Meie teenus seob teie Firebase’i kasutajatunnuse konto, kasutuse ja tellimusega.
+
+Kas kustutada konto ja andmed kõigis seotud telefonides? Seda ei saa tagasi võtta. Google Play tellimusi ei tühistata: maksete peatamiseks halda neid eraldi. Vajalik on Google’i kinnitus.
+
+Uuendamise tühistamisel säilib Premium tasutud perioodi lõpuni. Kustutamistaotlus sulgeb kohe kõik seotud seansid; see ei tühista uuendamist ega taotle tagasimakset.
+
+Kui naased, ei saa kustutatud andmeid taastada. Iga veel kehtiv ost tuleb eraldi taastada ja kinnitada.
 
 ## Algsed e-kirjafailid
 

@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Konto och aktiv telefon",
+        "paragraphs": [
+          "Inloggning med Google skapar ett AI Scam Shield-konto. Firebase Authentication behandlar dina Google-profiluppgifter och din e-postadress. Vår tjänst kopplar ditt Firebase-användar-id till ditt konto, din användning och din prenumeration.",
+          "Radera kontot och data på alla länkade telefoner? Detta kan inte ångras. Google Play-prenumerationer avslutas inte: hantera dem separat för att stoppa betalningar. Google-verifiering krävs.",
+          "Om du avslutar förnyelsen behålls Premium till den betalda periodens slut. En begäran om radering stänger alla länkade sessioner direkt; den avslutar inte förnyelsen och begär ingen återbetalning.",
+          "Om du återvänder kan raderade data inte återställas. Ett fortfarande giltigt köp måste återställas och verifieras separat."
+        ]
+      },
+      {
         "id": "email",
         "title": "Ursprungliga e-postfiler",
         "paragraphs": [

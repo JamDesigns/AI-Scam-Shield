@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Cont și telefon activ",
+        "paragraphs": [
+          "Autentificarea cu Google creează un cont AI Scam Shield. Firebase Authentication prelucrează datele profilului Google și adresa de e-mail. Serviciul nostru asociază identificatorul de utilizator Firebase cu contul, utilizarea și abonamentul tău.",
+          "Ștergi contul și datele de pe toate telefoanele asociate? Acțiunea este ireversibilă. Abonamentele Google Play nu sunt anulate: gestionează-le separat pentru a opri plățile. Este necesară verificarea Google.",
+          "Anularea reînnoirii păstrează Premium până la sfârșitul perioadei plătite. Cererea de ștergere închide imediat toate sesiunile asociate; nu anulează reînnoirea și nu solicită rambursarea.",
+          "Dacă revii, datele șterse nu pot fi recuperate. Orice achiziție încă valabilă trebuie restabilită și verificată separat."
+        ]
+      },
+      {
         "id": "email",
         "title": "Fișiere e-mail originale",
         "paragraphs": [

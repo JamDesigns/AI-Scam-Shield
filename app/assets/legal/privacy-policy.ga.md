@@ -1,6 +1,6 @@
 # Beartas Príobháideachais – AI Scam Shield
 
-Nuashonraithe go deireanach: 2026-12-11
+Nuashonraithe go deireanach: 2026-12-12
 
 Déanann AI Scam Shield anailís ar théacs, URLanna, íomhánna agus físeáin ghearra chun camscéimeanna féideartha agus comharthaí ionramhála a aithint. Déantar cur síos sa bheartas seo ar an bhfaisnéis a phróiseálann an aip agus a seirbhísí.
 
@@ -13,6 +13,16 @@ Roghnaíonn tú an t-ábhar atá le seoladh tríd é a ghreamú, comhad a roghn�
 - Áiritheoirí úsáide, stampaí ama, measúnuithe riosca, réamhamhairc téacs suas le 160 carachtar, torthaí anailíse agus meiteashonraí próiseála meán.
 - Aitheantóirí síntiúis, stádas teidlíochta, táirge, timpeallacht agus faisnéis éaga a theastaíonn chun ceannacháin a fhíorú.
 - Sonraí teicniúla na n-iarratas agus logaí slándála. Próiseálann Firebase Analytics faisnéis faoin aip agus faoin ngléas agus imeachtaí úsáide san aip reatha freisin.
+
+## Cuntas agus fón gníomhach
+
+Cruthaítear cuntas AI Scam Shield nuair a shíníonn tú isteach le Google. Próiseálann Firebase Authentication sonraí do phróifíle Google agus do sheoladh ríomhphoist. Ceanglaíonn ár seirbhís d’aitheantóir úsáideora Firebase le do chuntas, d’úsáid agus do shíntiús.
+
+An bhfuil tú ag iarraidh do chuntas agus do shonraí a scriosadh ar gach fón nasctha? Ní féidir é seo a chealú. Ní chuirtear síntiúis Google Play ar ceal: bainistigh iad ar leithligh chun stop a chur le táillí. Teastaíonn fíorú Google.
+
+Má chealaíonn tú an athnuachan, fanann Premium go deireadh na tréimhse íoctha. Dúnann iarratas scriosta gach seisiún nasctha láithreach; ní chealaíonn sé an athnuachan ná ní iarrann sé aisíocaíocht.
+
+Má fhilleann tú, ní féidir sonraí scriosta a aisghabháil. Caithfear aon cheannachán atá bailí fós a athchóiriú agus a fhíorú ar leithligh.
 
 ## Bunchomhaid ríomhphoist
 

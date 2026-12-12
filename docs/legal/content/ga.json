@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Cuntas agus fón gníomhach",
+        "paragraphs": [
+          "Cruthaítear cuntas AI Scam Shield nuair a shíníonn tú isteach le Google. Próiseálann Firebase Authentication sonraí do phróifíle Google agus do sheoladh ríomhphoist. Ceanglaíonn ár seirbhís d’aitheantóir úsáideora Firebase le do chuntas, d’úsáid agus do shíntiús.",
+          "An bhfuil tú ag iarraidh do chuntas agus do shonraí a scriosadh ar gach fón nasctha? Ní féidir é seo a chealú. Ní chuirtear síntiúis Google Play ar ceal: bainistigh iad ar leithligh chun stop a chur le táillí. Teastaíonn fíorú Google.",
+          "Má chealaíonn tú an athnuachan, fanann Premium go deireadh na tréimhse íoctha. Dúnann iarratas scriosta gach seisiún nasctha láithreach; ní chealaíonn sé an athnuachan ná ní iarrann sé aisíocaíocht.",
+          "Má fhilleann tú, ní féidir sonraí scriosta a aisghabháil. Caithfear aon cheannachán atá bailí fós a athchóiriú agus a fhíorú ar leithligh."
+        ]
+      },
+      {
         "id": "email",
         "title": "Bunchomhaid ríomhphoist",
         "paragraphs": [

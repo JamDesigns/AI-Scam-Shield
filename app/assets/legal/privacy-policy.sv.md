@@ -1,6 +1,6 @@
 # Integritetspolicy – AI Scam Shield
 
-Senast uppdaterad: 2026-12-11
+Senast uppdaterad: 2026-12-12
 
 AI Scam Shield analyserar text, webbadresser, bilder och korta videor för att identifiera möjliga bedrägerier och tecken på manipulation. Den här policyn beskriver den information som behandlas av appen och dess tjänster.
 
@@ -13,6 +13,16 @@ Du väljer vilket innehåll du vill skicka genom att klistra in det, välja en f
 - Användningsräknare, tidsstämplar, riskbedömningar, textförhandsvisningar på upp till 160 tecken, analysresultat och metadata om mediebearbetning.
 - Prenumerationsidentifierare, status för åtkomsträttigheter samt produkt-, miljö- och utgångsinformation som behövs för att verifiera köp.
 - Tekniska begärandedata och säkerhetsloggar. Firebase Analytics behandlar även app- och enhetsinformation samt användningshändelser i den nuvarande appen.
+
+## Konto och aktiv telefon
+
+Inloggning med Google skapar ett AI Scam Shield-konto. Firebase Authentication behandlar dina Google-profiluppgifter och din e-postadress. Vår tjänst kopplar ditt Firebase-användar-id till ditt konto, din användning och din prenumeration.
+
+Radera kontot och data på alla länkade telefoner? Detta kan inte ångras. Google Play-prenumerationer avslutas inte: hantera dem separat för att stoppa betalningar. Google-verifiering krävs.
+
+Om du avslutar förnyelsen behålls Premium till den betalda periodens slut. En begäran om radering stänger alla länkade sessioner direkt; den avslutar inte förnyelsen och begär ingen återbetalning.
+
+Om du återvänder kan raderade data inte återställas. Ett fortfarande giltigt köp måste återställas och verifieras separat.
 
 ## Ursprungliga e-postfiler
 

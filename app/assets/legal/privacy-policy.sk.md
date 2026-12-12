@@ -1,6 +1,6 @@
 # Zásady ochrany osobných údajov – AI Scam Shield
 
-Posledná aktualizácia: 2026-12-11
+Posledná aktualizácia: 2026-12-12
 
 AI Scam Shield analyzuje text, adresy URL, obrázky a krátke videá s cieľom odhaliť možné podvody a známky manipulácie. Tieto zásady opisujú informácie spracúvané aplikáciou a jej službami.
 
@@ -13,6 +13,16 @@ Obsah na odoslanie vyberáte vložením, výberom súboru alebo zdieľaním s ap
 - Počítadlá používania, časové pečiatky, hodnotenia rizika, textové náhľady s dĺžkou do 160 znakov, výsledky analýz a metadáta spracovania médií.
 - Identifikátory predplatného, stav nároku na prístup, údaje o produkte, prostredí a uplynutí platnosti potrebné na overenie nákupov.
 - Technické údaje požiadaviek a bezpečnostné denníky. Firebase Analytics v súčasnej aplikácii spracúva aj informácie o aplikácii/zariadení a udalosti používania.
+
+## Účet a aktívny telefón
+
+Prihlásením cez Google vznikne účet AI Scam Shield. Firebase Authentication spracúva údaje vášho profilu Google a e-mail. Naša služba prepája váš identifikátor používateľa Firebase s účtom, používaním a predplatným.
+
+Odstrániť účet a údaje zo všetkých prepojených telefónov? Tento krok nemožno vrátiť. Predplatné Google Play sa nezruší: spravujte ho samostatne, aby ste zastavili platby. Vyžaduje sa overenie Google.
+
+Zrušenie obnovenia zachová Premium do konca zaplateného obdobia. Žiadosť o odstránenie ihneď ukončí všetky prepojené relácie; nezruší obnovenie ani nepožiada o vrátenie peňazí.
+
+Ak sa vrátite, vymazané údaje nemožno obnoviť. Každý stále platný nákup treba obnoviť a overiť samostatne.
 
 ## Pôvodné e-mailové súbory
 

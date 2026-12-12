@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Tili ja aktiivinen puhelin",
+        "paragraphs": [
+          "Google-kirjautuminen luo AI Scam Shield -tilin. Firebase Authentication käsittelee Google-profiilisi tietoja ja sähköpostiosoitettasi. Palvelumme yhdistää Firebase-käyttäjätunnuksesi tiliisi, käyttöösi ja tilaukseesi.",
+          "Poistetaanko tili ja tiedot kaikista liitetyistä puhelimista? Tätä ei voi perua. Google Play -tilauksia ei peruta: hallitse niitä erikseen maksujen lopettamiseksi. Google-vahvistus vaaditaan.",
+          "Uusimisen peruminen säilyttää Premiumin maksetun kauden loppuun. Poistopyyntö sulkee kaikki linkitetyt istunnot heti; se ei peru uusimista eikä pyydä hyvitystä.",
+          "Jos palaat, poistettuja tietoja ei voi palauttaa. Yhä voimassa oleva ostos on palautettava ja vahvistettava erikseen."
+        ]
+      },
+      {
         "id": "email",
         "title": "Alkuperäiset sähköpostitiedostot",
         "paragraphs": [

@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Cuenta y teléfono activo",
+        "paragraphs": [
+          "Iniciar sesión con Google crea una cuenta de AI Scam Shield. Firebase Authentication procesa los datos de tu perfil de Google y tu email. Nuestro servicio vincula tu identificador de usuario de Firebase a tu cuenta, uso y suscripción.",
+          "¿Eliminar tu cuenta y sus datos en todos los teléfonos vinculados? No se puede deshacer. Las suscripciones de Google Play no se cancelan: gestiónalas por separado para detener los cobros. Se verificará tu identidad con Google.",
+          "Cancelar la renovación mantiene Premium hasta que termine el periodo pagado. Solicitar el borrado cierra de inmediato todas las sesiones vinculadas; no cancela la renovación ni solicita un reembolso.",
+          "Si vuelves, no podrás recuperar los datos eliminados. Cualquier compra que siga vigente deberá restaurarse y verificarse por separado."
+        ]
+      },
+      {
         "id": "email",
         "title": "Archivos de correo originales",
         "paragraphs": [

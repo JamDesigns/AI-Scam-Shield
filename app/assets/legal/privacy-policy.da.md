@@ -1,6 +1,6 @@
 # Privatlivspolitik – AI Scam Shield
 
-Senest opdateret: 2026-12-11
+Senest opdateret: 2026-12-12
 
 AI Scam Shield analyserer tekst, URL'er, billeder og korte videoer for at finde mulige svindelforsøg og tegn på manipulation. Denne politik beskriver de oplysninger, som appen og dens tjenester behandler.
 
@@ -13,6 +13,16 @@ Du vælger det indhold, du vil indsende, ved at indsætte det, vælge en fil ell
 - Brugstællere, tidsstempler, risikovurderinger, tekstvisninger på op til 160 tegn, analyseresultater og metadata om mediebehandling.
 - Abonnementsidentifikatorer, status for adgangsrettigheder samt produkt-, miljø- og udløbsoplysninger, der er nødvendige for at bekræfte køb.
 - Tekniske anmodningsdata og sikkerhedslogfiler. Firebase Analytics behandler også oplysninger om appen/enheden og brugshændelser i den nuværende app.
+
+## Konto og aktiv telefon
+
+Login med Google opretter en AI Scam Shield-konto. Firebase Authentication behandler dine Google-profiloplysninger og din e-mail. Vores tjeneste knytter dit Firebase-bruger-id til din konto, brug og dit abonnement.
+
+Slet konto og data på alle tilknyttede telefoner? Dette kan ikke fortrydes. Google Play-abonnementer opsiges ikke: administrer dem separat for at stoppe betalinger. Google-bekræftelse er påkrævet.
+
+Annullering af fornyelse bevarer Premium indtil den betalte periode udløber. En anmodning om sletning lukker straks alle tilknyttede sessioner; den annullerer ikke fornyelse og anmoder ikke om refusion.
+
+Hvis du vender tilbage, kan slettede data ikke gendannes. Et stadig gyldigt køb skal gendannes og bekræftes separat.
 
 ## Originale e-mailfiler
 

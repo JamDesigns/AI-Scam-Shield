@@ -1,6 +1,6 @@
 # Politika tal-Privatezza – AI Scam Shield
 
-Aġġornat l-aħħar: 2026-12-11
+Aġġornat l-aħħar: 2026-12-12
 
 AI Scam Shield janalizza test, URLs, stampi u vidjows qosra biex jidentifika frodi possibbli u sinjali ta' manipulazzjoni. Din il-politika tiddeskrivi l-informazzjoni pproċessata mill-app u mis-servizzi tagħha.
 
@@ -13,6 +13,16 @@ Int tagħżel il-kontenut li tibgħat billi tippejstjah, tagħżel fajl jew taqs
 - Kontaturi tal-użu, marki tal-ħin, valutazzjonijiet tar-riskju, previżwalizzazzjonijiet tat-test sa 160 karattru, riżultati tal-analiżi u metadejta tal-ipproċessar tal-midja.
 - Identifikaturi tal-abbonament, l-istat tal-intitolament, il-prodott, l-ambjent u informazzjoni dwar l-iskadenza meħtieġa biex jiġi vverifikat ix-xiri.
 - Dejta teknika tat-talbiet u reġistri tas-sigurtà. Firebase Analytics jipproċessa wkoll informazzjoni dwar l-app u l-apparat u avvenimenti tal-użu fl-app attwali.
+
+## Kont u telefon attiv
+
+Meta tidħol b’Google jinħoloq kont ta’ AI Scam Shield. Firebase Authentication jipproċessa l-informazzjoni tal-profil Google tiegħek u l-email tiegħek. Is-servizz tagħna jorbot l-identifikatur tal-utent Firebase tiegħek mal-kont, l-użu u l-abbonament tiegħek.
+
+Tħassar il-kont u d-data fuq it-telefowns kollha marbuta? Dan ma jistax jitreġġa’ lura. L-abbonamenti ta’ Google Play ma jiġux ikkanċellati: immaniġġjahom separatament biex twaqqaf il-ħlasijiet. Hija meħtieġa verifika ma’ Google.
+
+Jekk tikkanċella t-tiġdid, Premium jibqa’ sa tmiem il-perjodu mħallas. Talba għat-tħassir tagħlaq is-sessjonijiet kollha marbuta minnufih; ma tikkanċellax it-tiġdid u ma titlobx rifużjoni.
+
+Jekk terġa’ lura, id-data mħassra ma tistax tiġi rkuprata. Kull xiri li għadu validu jrid jiġi rrestawrat u vverifikat separatament.
 
 ## Fajls oriġinali tal-email
 
