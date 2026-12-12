@@ -1,6 +1,6 @@
 # Privatumo politika – AI Scam Shield
 
-Paskutinį kartą atnaujinta: 2026-12-11
+Paskutinį kartą atnaujinta: 2026-12-12
 
 AI Scam Shield analizuoja tekstą, URL adresus, vaizdus ir trumpus vaizdo įrašus, kad nustatytų galimą sukčiavimą ir manipuliavimo požymius. Šioje politikoje aprašoma informacija, kurią tvarko programėlė ir jos paslaugos.
 
@@ -13,6 +13,16 @@ Pateikiamą turinį pasirenkate jį įklijuodami, pasirinkdami failą arba bendr
 - Naudojimo skaitikliai, laiko žymos, rizikos vertinimai, iki 160 ženklų teksto peržiūros, analizės rezultatai ir medijos apdorojimo metaduomenys.
 - Prenumeratų identifikatoriai, prieigos teisių būsena ir produkto, aplinkos bei galiojimo pabaigos informacija, reikalinga pirkiniams patikrinti.
 - Techniniai užklausų duomenys ir saugumo žurnalai. Dabartinėje programėlėje Firebase Analytics taip pat tvarko informaciją apie programėlę ir įrenginį bei naudojimo įvykius.
+
+## Paskyra ir aktyvus telefonas
+
+Prisijungus per Google sukuriama AI Scam Shield paskyra. Firebase Authentication tvarko jūsų Google profilio informaciją ir el. pašto adresą. Mūsų paslauga susieja jūsų Firebase naudotojo identifikatorių su paskyra, naudojimu ir prenumerata.
+
+Ištrinti paskyrą ir duomenis visuose susietuose telefonuose? Šio veiksmo atšaukti negalima. Google Play prenumeratos neatšaukiamos: norėdami sustabdyti mokėjimus, tvarkykite jas atskirai. Būtinas Google patvirtinimas.
+
+Atšaukus pratęsimą, Premium lieka iki apmokėto laikotarpio pabaigos. Ištrynimo užklausa iš karto uždaro visus susietus seansus; ji neatšaukia pratęsimo ir neprašo grąžinti pinigų.
+
+Jei grįšite, ištrintų duomenų atkurti nepavyks. Kiekvieną dar galiojantį pirkinį reikia atkurti ir patikrinti atskirai.
 
 ## Originalūs el. laiškų failai
 

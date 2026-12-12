@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Konto og aktiv telefon",
+        "paragraphs": [
+          "Login med Google opretter en AI Scam Shield-konto. Firebase Authentication behandler dine Google-profiloplysninger og din e-mail. Vores tjeneste knytter dit Firebase-bruger-id til din konto, brug og dit abonnement.",
+          "Slet konto og data på alle tilknyttede telefoner? Dette kan ikke fortrydes. Google Play-abonnementer opsiges ikke: administrer dem separat for at stoppe betalinger. Google-bekræftelse er påkrævet.",
+          "Annullering af fornyelse bevarer Premium indtil den betalte periode udløber. En anmodning om sletning lukker straks alle tilknyttede sessioner; den annullerer ikke fornyelse og anmoder ikke om refusion.",
+          "Hvis du vender tilbage, kan slettede data ikke gendannes. Et stadig gyldigt køb skal gendannes og bekræftes separat."
+        ]
+      },
+      {
         "id": "email",
         "title": "Originale e-mailfiler",
         "paragraphs": [

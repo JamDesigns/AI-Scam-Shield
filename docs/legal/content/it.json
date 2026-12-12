@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Account e telefono attivo",
+        "paragraphs": [
+          "L’accesso con Google crea un account AI Scam Shield. Firebase Authentication tratta i dati del tuo profilo Google e la tua email. Il nostro servizio collega il tuo identificativo utente Firebase al tuo account, utilizzo e abbonamento.",
+          "Eliminare account e dati su tutti i telefoni collegati? Non è possibile annullare. Gli abbonamenti Google Play non vengono annullati: gestiscili separatamente per interrompere gli addebiti. È richiesta la verifica con Google.",
+          "Annullare il rinnovo mantiene Premium fino al termine del periodo pagato. Richiedere l’eliminazione chiude subito tutte le sessioni collegate; non annulla il rinnovo né richiede un rimborso.",
+          "Se torni, i dati eliminati non potranno essere recuperati. Ogni acquisto ancora valido dovrà essere ripristinato e verificato separatamente."
+        ]
+      },
+      {
         "id": "email",
         "title": "File e-mail originali",
         "paragraphs": [

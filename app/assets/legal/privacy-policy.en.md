@@ -1,6 +1,6 @@
 # Privacy Policy – AI Scam Shield
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 AI Scam Shield analyses text, URLs, images and short videos to identify possible scams and signs of manipulation. This policy describes the information processed by the app and its services.
 
@@ -13,6 +13,16 @@ You choose the content to submit by pasting, selecting a file or sharing with th
 - Usage counters, timestamps, risk assessments, text previews of up to 160 characters, analysis results and media-processing metadata.
 - Subscription identifiers, entitlement status, product, environment and expiry information needed to verify purchases.
 - Technical request data and security logs. Firebase Analytics also processes app/device information and usage events in the current app.
+
+## Account and active phone
+
+Signing in with Google creates an AI Scam Shield account. Firebase Authentication processes your Google profile information and email. Our service links your Firebase user identifier to your account, usage and subscription.
+
+Delete your account and data on all linked phones? This cannot be undone. Google Play subscriptions are not cancelled: manage them separately to stop charges. Google verification is required.
+
+Cancelling renewal keeps Premium until the paid period ends. Requesting account deletion closes all linked sessions immediately; it does not cancel renewal or request a refund.
+
+If you return, deleted data cannot be recovered. Any remaining purchase must be restored and verified separately.
 
 ## Original email files
 

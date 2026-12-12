@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Konto ja aktiivne telefon",
+        "paragraphs": [
+          "Google’iga sisselogimine loob AI Scam Shieldi konto. Firebase Authentication töötleb teie Google’i profiiliandmeid ja e-posti aadressi. Meie teenus seob teie Firebase’i kasutajatunnuse konto, kasutuse ja tellimusega.",
+          "Kas kustutada konto ja andmed kõigis seotud telefonides? Seda ei saa tagasi võtta. Google Play tellimusi ei tühistata: maksete peatamiseks halda neid eraldi. Vajalik on Google’i kinnitus.",
+          "Uuendamise tühistamisel säilib Premium tasutud perioodi lõpuni. Kustutamistaotlus sulgeb kohe kõik seotud seansid; see ei tühista uuendamist ega taotle tagasimakset.",
+          "Kui naased, ei saa kustutatud andmeid taastada. Iga veel kehtiv ost tuleb eraldi taastada ja kinnitada."
+        ]
+      },
+      {
         "id": "email",
         "title": "Algsed e-kirjafailid",
         "paragraphs": [

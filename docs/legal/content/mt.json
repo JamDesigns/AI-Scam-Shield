@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Kont u telefon attiv",
+        "paragraphs": [
+          "Meta tidħol b’Google jinħoloq kont ta’ AI Scam Shield. Firebase Authentication jipproċessa l-informazzjoni tal-profil Google tiegħek u l-email tiegħek. Is-servizz tagħna jorbot l-identifikatur tal-utent Firebase tiegħek mal-kont, l-użu u l-abbonament tiegħek.",
+          "Tħassar il-kont u d-data fuq it-telefowns kollha marbuta? Dan ma jistax jitreġġa’ lura. L-abbonamenti ta’ Google Play ma jiġux ikkanċellati: immaniġġjahom separatament biex twaqqaf il-ħlasijiet. Hija meħtieġa verifika ma’ Google.",
+          "Jekk tikkanċella t-tiġdid, Premium jibqa’ sa tmiem il-perjodu mħallas. Talba għat-tħassir tagħlaq is-sessjonijiet kollha marbuta minnufih; ma tikkanċellax it-tiġdid u ma titlobx rifużjoni.",
+          "Jekk terġa’ lura, id-data mħassra ma tistax tiġi rkuprata. Kull xiri li għadu validu jrid jiġi rrestawrat u vverifikat separatament."
+        ]
+      },
+      {
         "id": "email",
         "title": "Fajls oriġinali tal-email",
         "paragraphs": [

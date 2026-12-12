@@ -1,6 +1,6 @@
 # Tietosuojakäytäntö – AI Scam Shield
 
-Päivitetty viimeksi: 2026-12-11
+Päivitetty viimeksi: 2026-12-12
 
 AI Scam Shield analysoi tekstiä, URL-osoitteita, kuvia ja lyhyitä videoita tunnistaakseen mahdollisia huijauksia ja merkkejä manipuloinnista. Tässä käytännössä kuvataan sovelluksen ja sen palvelujen käsittelemät tiedot.
 
@@ -13,6 +13,16 @@ Valitset lähetettävän sisällön liittämällä sen, valitsemalla tiedoston t
 - Käyttölaskurit, aikaleimat, riskiarviot, enintään 160 merkin tekstiesikatselut, analyysitulokset ja median käsittelyn metatiedot.
 - Tilaustunnisteet, käyttöoikeuden tila sekä ostojen vahvistamiseen tarvittavat tuote-, ympäristö- ja päättymistiedot.
 - Tekniset pyyntötiedot ja tietoturvalokit. Firebase Analytics käsittelee nykyisessä sovelluksessa myös sovellus- ja laitetietoja sekä käyttötapahtumia.
+
+## Tili ja aktiivinen puhelin
+
+Google-kirjautuminen luo AI Scam Shield -tilin. Firebase Authentication käsittelee Google-profiilisi tietoja ja sähköpostiosoitettasi. Palvelumme yhdistää Firebase-käyttäjätunnuksesi tiliisi, käyttöösi ja tilaukseesi.
+
+Poistetaanko tili ja tiedot kaikista liitetyistä puhelimista? Tätä ei voi perua. Google Play -tilauksia ei peruta: hallitse niitä erikseen maksujen lopettamiseksi. Google-vahvistus vaaditaan.
+
+Uusimisen peruminen säilyttää Premiumin maksetun kauden loppuun. Poistopyyntö sulkee kaikki linkitetyt istunnot heti; se ei peru uusimista eikä pyydä hyvitystä.
+
+Jos palaat, poistettuja tietoja ei voi palauttaa. Yhä voimassa oleva ostos on palautettava ja vahvistettava erikseen.
 
 ## Alkuperäiset sähköpostitiedostot
 

@@ -1,6 +1,6 @@
 # Datenschutzerklärung – AI Scam Shield
 
-Zuletzt aktualisiert: 2026-12-11
+Zuletzt aktualisiert: 2026-12-12
 
 AI Scam Shield analysiert Texte, URLs, Bilder und kurze Videos, um mögliche Betrugsversuche und Anzeichen von Manipulation zu erkennen. Diese Erklärung beschreibt die Informationen, die von der App und ihren Diensten verarbeitet werden.
 
@@ -13,6 +13,16 @@ Sie wählen die zu übermittelnden Inhalte aus, indem Sie sie einfügen, eine Da
 - Nutzungszähler, Zeitstempel, Risikobewertungen, Textvorschauen mit bis zu 160 Zeichen, Analyseergebnisse und Metadaten zur Medienverarbeitung.
 - Abonnementkennungen, Berechtigungsstatus sowie Produkt-, Umgebungs- und Ablaufdaten, die zur Überprüfung von Käufen erforderlich sind.
 - Technische Anfragedaten und Sicherheitsprotokolle. Firebase Analytics verarbeitet in der aktuellen App außerdem App- und Geräteinformationen sowie Nutzungsereignisse.
+
+## Konto und aktives Telefon
+
+Die Anmeldung mit Google erstellt ein AI Scam Shield-Konto. Firebase Authentication verarbeitet deine Google-Profildaten und E-Mail-Adresse. Unser Dienst verknüpft deine Firebase-Nutzerkennung mit deinem Konto, deiner Nutzung und deinem Abonnement.
+
+Konto und Daten auf allen verknüpften Telefonen löschen? Dies kann nicht rückgängig gemacht werden. Google-Play-Abonnements werden nicht gekündigt. Verwalten Sie diese separat, um Zahlungen zu beenden. Eine Google-Bestätigung ist erforderlich.
+
+Wenn du die Verlängerung kündigst, bleibt Premium bis zum Ende des bezahlten Zeitraums bestehen. Ein Löschantrag beendet sofort alle verknüpften Sitzungen; er kündigt keine Verlängerung und beantragt keine Erstattung.
+
+Wenn du zurückkehrst, lassen sich gelöschte Daten nicht wiederherstellen. Ein noch gültiger Kauf muss separat wiederhergestellt und geprüft werden.
 
 ## Original-E-Mail-Dateien
 

@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Konts un aktīvais tālrunis",
+        "paragraphs": [
+          "Pierakstoties ar Google, tiek izveidots AI Scam Shield konts. Firebase Authentication apstrādā jūsu Google profila informāciju un e-pasta adresi. Mūsu pakalpojums sasaista jūsu Firebase lietotāja identifikatoru ar kontu, lietojumu un abonementu.",
+          "Dzēst kontu un datus visos saistītajos tālruņos? Šo darbību nevar atsaukt. Google Play abonementi netiek atcelti: pārvaldiet tos atsevišķi, lai apturētu maksājumus. Nepieciešama Google verifikācija.",
+          "Atceļot atjaunošanu, Premium saglabājas līdz apmaksātā perioda beigām. Dzēšanas pieprasījums nekavējoties aizver visas saistītās sesijas; tas neatceļ atjaunošanu un nepieprasa atmaksu.",
+          "Ja atgriezīsieties, dzēstos datus nevarēs atgūt. Katrs vēl spēkā esošs pirkums ir jāatjauno un jāpārbauda atsevišķi."
+        ]
+      },
+      {
         "id": "email",
         "title": "Sākotnējie e-pasta faili",
         "paragraphs": [

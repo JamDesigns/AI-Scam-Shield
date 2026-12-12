@@ -1,6 +1,6 @@
 # Pravila privatnosti – AI Scam Shield
 
-Posljednje ažuriranje: 2026-12-11
+Posljednje ažuriranje: 2026-12-12
 
 AI Scam Shield analizira tekst, URL-ove, slike i kratke videozapise kako bi prepoznao moguće prijevare i znakove manipulacije. Ova pravila opisuju informacije koje obrađuju aplikacija i njezine usluge.
 
@@ -13,6 +13,16 @@ Sadržaj za slanje birate lijepljenjem, odabirom datoteke ili dijeljenjem s apli
 - Brojači korištenja, vremenske oznake, procjene rizika, tekstualni pretpregledi do 160 znakova, rezultati analiza i metapodaci obrade medija.
 - Identifikatori pretplate, status prava pristupa te podaci o proizvodu, okruženju i isteku potrebni za provjeru kupnji.
 - Tehnički podaci zahtjeva i sigurnosni zapisnici. Firebase Analytics u trenutačnoj aplikaciji obrađuje i informacije o aplikaciji/uređaju te događaje korištenja.
+
+## Račun i aktivni telefon
+
+Prijavom putem Googlea stvara se račun AI Scam Shield. Firebase Authentication obrađuje podatke vašeg Google profila i e-adresu. Naša usluga povezuje vaš Firebase korisnički identifikator s računom, upotrebom i pretplatom.
+
+Izbrisati račun i podatke na svim povezanim telefonima? To se ne može poništiti. Pretplate na Google Playu ne otkazuju se: upravljajte njima zasebno kako biste zaustavili naplatu. Potrebna je Googleova provjera.
+
+Otkazivanje obnove zadržava Premium do kraja plaćenog razdoblja. Zahtjev za brisanje odmah zatvara sve povezane sesije; ne otkazuje obnovu niti traži povrat novca.
+
+Ako se vratite, izbrisani podaci ne mogu se vratiti. Svaka još važeća kupnja mora se zasebno obnoviti i provjeriti.
 
 ## Izvorne datoteke e-pošte
 

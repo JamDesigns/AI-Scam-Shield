@@ -1,6 +1,6 @@
 # Polityka prywatności – AI Scam Shield
 
-Ostatnia aktualizacja: 2026-12-11
+Ostatnia aktualizacja: 2026-12-12
 
 AI Scam Shield analizuje teksty, adresy URL, obrazy i krótkie filmy, aby rozpoznawać możliwe oszustwa i oznaki manipulacji. Niniejsza polityka opisuje informacje przetwarzane przez aplikację i jej usługi.
 
@@ -13,6 +13,16 @@ Wybierasz treści do przesłania, wklejając je, wybierając plik lub udostępni
 - Liczniki użycia, znaczniki czasu, oceny ryzyka, podglądy tekstu o długości do 160 znaków, wyniki analiz i metadane przetwarzania multimediów.
 - Identyfikatory subskrypcji, stan uprawnień dostępu, produkt, środowisko i informacje o wygaśnięciu niezbędne do weryfikacji zakupów.
 - Dane techniczne żądań i dzienniki bezpieczeństwa. W obecnej aplikacji Firebase Analytics przetwarza również informacje o aplikacji i urządzeniu oraz zdarzenia dotyczące użytkowania.
+
+## Konto i aktywny telefon
+
+Logowanie przez Google tworzy konto AI Scam Shield. Firebase Authentication przetwarza dane profilu Google i adres e-mail. Nasza usługa łączy identyfikator użytkownika Firebase z kontem, korzystaniem z aplikacji i subskrypcją.
+
+Usunąć konto i dane ze wszystkich powiązanych telefonów? Tej operacji nie można cofnąć. Subskrypcje Google Play nie zostaną anulowane: zarządzaj nimi osobno, aby zatrzymać opłaty. Wymagana jest weryfikacja Google.
+
+Anulowanie odnowienia zachowuje Premium do końca opłaconego okresu. Żądanie usunięcia natychmiast zamyka wszystkie powiązane sesje; nie anuluje odnowienia ani nie występuje o zwrot pieniędzy.
+
+Jeśli wrócisz, usuniętych danych nie będzie można odzyskać. Każdy nadal ważny zakup trzeba osobno przywrócić i zweryfikować.
 
 ## Oryginalne pliki e-mail
 

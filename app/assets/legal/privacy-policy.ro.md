@@ -1,6 +1,6 @@
 # Politica de confidențialitate – AI Scam Shield
 
-Ultima actualizare: 2026-12-11
+Ultima actualizare: 2026-12-12
 
 AI Scam Shield analizează texte, URL-uri, imagini și videoclipuri scurte pentru a identifica posibile înșelătorii și semne de manipulare. Această politică descrie informațiile prelucrate de aplicație și de serviciile sale.
 
@@ -13,6 +13,16 @@ Alegeți conținutul de trimis prin lipire, selectarea unui fișier sau partajar
 - Contoare de utilizare, marcaje temporale, evaluări ale riscului, previzualizări de text de până la 160 de caractere, rezultate ale analizelor și metadate de prelucrare a conținutului media.
 - Identificatori ai abonamentului, starea dreptului de acces și informații despre produs, mediu și expirare necesare verificării achizițiilor.
 - Date tehnice ale solicitărilor și jurnale de securitate. În aplicația actuală, Firebase Analytics prelucrează și informații despre aplicație/dispozitiv și evenimente de utilizare.
+
+## Cont și telefon activ
+
+Autentificarea cu Google creează un cont AI Scam Shield. Firebase Authentication prelucrează datele profilului Google și adresa de e-mail. Serviciul nostru asociază identificatorul de utilizator Firebase cu contul, utilizarea și abonamentul tău.
+
+Ștergi contul și datele de pe toate telefoanele asociate? Acțiunea este ireversibilă. Abonamentele Google Play nu sunt anulate: gestionează-le separat pentru a opri plățile. Este necesară verificarea Google.
+
+Anularea reînnoirii păstrează Premium până la sfârșitul perioadei plătite. Cererea de ștergere închide imediat toate sesiunile asociate; nu anulează reînnoirea și nu solicită rambursarea.
+
+Dacă revii, datele șterse nu pot fi recuperate. Orice achiziție încă valabilă trebuie restabilită și verificată separat.
 
 ## Fișiere e-mail originale
 

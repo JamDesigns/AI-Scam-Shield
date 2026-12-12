@@ -1,6 +1,6 @@
 # Privacybeleid – AI Scam Shield
 
-Laatst bijgewerkt: 2026-12-11
+Laatst bijgewerkt: 2026-12-12
 
 AI Scam Shield analyseert tekst, URL's, afbeeldingen en korte video's om mogelijke oplichting en tekenen van manipulatie te herkennen. Dit beleid beschrijft de informatie die de app en de bijbehorende diensten verwerken.
 
@@ -13,6 +13,16 @@ U kiest de inhoud die u indient door deze te plakken, een bestand te selecteren 
 - Gebruikstellers, tijdstempels, risicobeoordelingen, tekstvoorbeelden van maximaal 160 tekens, analyseresultaten en metagegevens over mediaverwerking.
 - Abonnementsidentificaties, de status van toegangsrechten en informatie over het product, de omgeving en de vervaldatum die nodig is om aankopen te verifiëren.
 - Technische aanvraaggegevens en beveiligingslogboeken. Firebase Analytics verwerkt in de huidige app ook app- en apparaatinformatie en gebruiksgebeurtenissen.
+
+## Account en actieve telefoon
+
+Aanmelden met Google maakt een AI Scam Shield-account aan. Firebase Authentication verwerkt je Google-profielgegevens en e-mailadres. Onze dienst koppelt je Firebase-gebruikersidentificatie aan je account, gebruik en abonnement.
+
+Account en gegevens op alle gekoppelde telefoons verwijderen? Dit kan niet ongedaan worden gemaakt. Google Play-abonnementen worden niet opgezegd: beheer ze apart om betalingen te stoppen. Google-verificatie is vereist.
+
+Als je de verlenging opzegt, blijft Premium tot het einde van de betaalde periode. Een verwijderverzoek sluit alle gekoppelde sessies direct; het stopt geen verlenging en vraagt geen terugbetaling aan.
+
+Als je terugkomt, kunnen verwijderde gegevens niet worden hersteld. Een nog geldige aankoop moet apart worden hersteld en geverifieerd.
 
 ## Oorspronkelijke e-mailbestanden
 

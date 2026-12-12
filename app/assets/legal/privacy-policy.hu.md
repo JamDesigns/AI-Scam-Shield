@@ -1,6 +1,6 @@
 # Adatvédelmi tájékoztató – AI Scam Shield
 
-Utolsó frissítés: 2026-12-11
+Utolsó frissítés: 2026-12-12
 
 Az AI Scam Shield szöveget, URL-címeket, képeket és rövid videókat elemez a lehetséges csalások és manipulációra utaló jelek felismeréséhez. Ez a tájékoztató ismerteti az alkalmazás és szolgáltatásai által kezelt információkat.
 
@@ -13,6 +13,16 @@ A beküldendő tartalmat beillesztéssel, fájl kiválasztásával vagy az alkal
 - Használati számlálók, időbélyegek, kockázatértékelések, legfeljebb 160 karakteres szöveges előnézetek, elemzési eredmények és a médiafeldolgozás metaadatai.
 - Az előfizetés azonosítói, a hozzáférési jogosultság állapota, valamint a termékre, környezetre és lejáratra vonatkozó, a vásárlások ellenőrzéséhez szükséges információk.
 - A kérések technikai adatai és biztonsági naplók. A Firebase Analytics a jelenlegi alkalmazásban az alkalmazásra/eszközre vonatkozó információkat és használati eseményeket is kezel.
+
+## Fiók és aktív telefon
+
+A Google-fiókkal történő bejelentkezés AI Scam Shield-fiókot hoz létre. A Firebase Authentication kezeli a Google-profiladataidat és az e-mail-címedet. Szolgáltatásunk a Firebase-felhasználóazonosítódat a fiókodhoz, használatodhoz és előfizetésedhez kapcsolja.
+
+Törli a fiókot és az adatokat az összes kapcsolt telefonon? Ez nem vonható vissza. A Google Play-előfizetések nem szűnnek meg: a terhelések leállításához külön kezelje őket. Google-ellenőrzés szükséges.
+
+A megújítás lemondásával a Premium a kifizetett időszak végéig megmarad. A törlési kérelem azonnal lezár minden kapcsolt munkamenetet; nem mondja le a megújítást és nem kér visszatérítést.
+
+Ha visszatér, a törölt adatok nem állíthatók vissza. A még érvényes vásárlást külön kell visszaállítani és ellenőrizni.
 
 ## Eredeti e-mail-fájlok
 

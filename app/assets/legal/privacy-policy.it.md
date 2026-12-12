@@ -1,6 +1,6 @@
 # Informativa sulla privacy – AI Scam Shield
 
-Ultimo aggiornamento: 2026-12-11
+Ultimo aggiornamento: 2026-12-12
 
 AI Scam Shield analizza testi, URL, immagini e brevi video per individuare possibili truffe e segni di manipolazione. Questa informativa descrive le informazioni trattate dall'app e dai suoi servizi.
 
@@ -13,6 +13,16 @@ Scegli tu il contenuto da inviare incollandolo, selezionando un file o condivide
 - Contatori di utilizzo, marcature temporali, valutazioni del rischio, anteprime di testo fino a 160 caratteri, risultati delle analisi e metadati di elaborazione dei contenuti multimediali.
 - Identificativi degli abbonamenti, stato dei diritti di accesso, prodotto, ambiente e informazioni sulla scadenza necessari per verificare gli acquisti.
 - Dati tecnici delle richieste e registri di sicurezza. Nell'app attuale, Firebase Analytics tratta anche informazioni sull'app e sul dispositivo ed eventi di utilizzo.
+
+## Account e telefono attivo
+
+L’accesso con Google crea un account AI Scam Shield. Firebase Authentication tratta i dati del tuo profilo Google e la tua email. Il nostro servizio collega il tuo identificativo utente Firebase al tuo account, utilizzo e abbonamento.
+
+Eliminare account e dati su tutti i telefoni collegati? Non è possibile annullare. Gli abbonamenti Google Play non vengono annullati: gestiscili separatamente per interrompere gli addebiti. È richiesta la verifica con Google.
+
+Annullare il rinnovo mantiene Premium fino al termine del periodo pagato. Richiedere l’eliminazione chiude subito tutte le sessioni collegate; non annulla il rinnovo né richiede un rimborso.
+
+Se torni, i dati eliminati non potranno essere recuperati. Ogni acquisto ancora valido dovrà essere ripristinato e verificato separatamente.
 
 ## File e-mail originali
 

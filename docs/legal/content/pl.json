@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Konto i aktywny telefon",
+        "paragraphs": [
+          "Logowanie przez Google tworzy konto AI Scam Shield. Firebase Authentication przetwarza dane profilu Google i adres e-mail. Nasza usługa łączy identyfikator użytkownika Firebase z kontem, korzystaniem z aplikacji i subskrypcją.",
+          "Usunąć konto i dane ze wszystkich powiązanych telefonów? Tej operacji nie można cofnąć. Subskrypcje Google Play nie zostaną anulowane: zarządzaj nimi osobno, aby zatrzymać opłaty. Wymagana jest weryfikacja Google.",
+          "Anulowanie odnowienia zachowuje Premium do końca opłaconego okresu. Żądanie usunięcia natychmiast zamyka wszystkie powiązane sesje; nie anuluje odnowienia ani nie występuje o zwrot pieniędzy.",
+          "Jeśli wrócisz, usuniętych danych nie będzie można odzyskać. Każdy nadal ważny zakup trzeba osobno przywrócić i zweryfikować."
+        ]
+      },
+      {
         "id": "email",
         "title": "Oryginalne pliki e-mail",
         "paragraphs": [

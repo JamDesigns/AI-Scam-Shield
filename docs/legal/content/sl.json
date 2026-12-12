@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Račun in aktivni telefon",
+        "paragraphs": [
+          "Prijava z Googlom ustvari račun AI Scam Shield. Firebase Authentication obdeluje podatke vašega profila Google in e-poštni naslov. Naša storitev poveže vaš uporabniški identifikator Firebase z računom, uporabo in naročnino.",
+          "Izbrišem račun in podatke na vseh povezanih telefonih? Tega ni mogoče razveljaviti. Naročnine Google Play se ne prekličejo: za ustavitev plačil jih upravljajte posebej. Potrebno je preverjanje Google.",
+          "Preklic podaljšanja ohrani Premium do konca plačanega obdobja. Zahteva za brisanje takoj zapre vse povezane seje; ne prekliče podaljšanja in ne zahteva vračila kupnine.",
+          "Če se vrnete, izbrisanih podatkov ni mogoče obnoviti. Vsak še veljaven nakup je treba obnoviti in preveriti ločeno."
+        ]
+      },
+      {
         "id": "email",
         "title": "Izvirne datoteke e-pošte",
         "paragraphs": [

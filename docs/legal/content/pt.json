@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Conta e telemóvel ativo",
+        "paragraphs": [
+          "Iniciar sessão com o Google cria uma conta AI Scam Shield. O Firebase Authentication trata os dados do teu perfil Google e o teu email. O nosso serviço associa o teu identificador de utilizador Firebase à tua conta, utilização e subscrição.",
+          "Eliminar a conta e os dados em todos os telemóveis associados? Esta ação é irreversível. As subscrições do Google Play não são canceladas: gira-as separadamente para parar as cobranças. É necessária verificação com o Google.",
+          "Cancelar a renovação mantém o Premium até ao fim do período pago. Pedir a eliminação fecha de imediato todas as sessões associadas; não cancela a renovação nem pede um reembolso.",
+          "Se voltar, não poderá recuperar os dados eliminados. Qualquer compra ainda válida terá de ser restaurada e verificada separadamente."
+        ]
+      },
+      {
         "id": "email",
         "title": "Ficheiros de e-mail originais",
         "paragraphs": [

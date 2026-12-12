@@ -24,6 +24,16 @@
         ]
       },
       {
+        "id": "account",
+        "title": "Account en actieve telefoon",
+        "paragraphs": [
+          "Aanmelden met Google maakt een AI Scam Shield-account aan. Firebase Authentication verwerkt je Google-profielgegevens en e-mailadres. Onze dienst koppelt je Firebase-gebruikersidentificatie aan je account, gebruik en abonnement.",
+          "Account en gegevens op alle gekoppelde telefoons verwijderen? Dit kan niet ongedaan worden gemaakt. Google Play-abonnementen worden niet opgezegd: beheer ze apart om betalingen te stoppen. Google-verificatie is vereist.",
+          "Als je de verlenging opzegt, blijft Premium tot het einde van de betaalde periode. Een verwijderverzoek sluit alle gekoppelde sessies direct; het stopt geen verlenging en vraagt geen terugbetaling aan.",
+          "Als je terugkomt, kunnen verwijderde gegevens niet worden hersteld. Een nog geldige aankoop moet apart worden hersteld en geverifieerd."
+        ]
+      },
+      {
         "id": "email",
         "title": "Oorspronkelijke e-mailbestanden",
         "paragraphs": [
