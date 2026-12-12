@@ -8,6 +8,13 @@ export type DeletionProviders = {
   deleteFirebaseUser: (uid: string) => Promise<void>;
 };
 
+type DeletionStage = 'revenuecat' | 'firebase' | 'application_data';
+export type DeletionProgress = {
+  stage: DeletionStage;
+  status: 'retry' | 'completed';
+  code?: string;
+};
+
 /** Authorize the exact principal, lock owner then devices and revoke all sessions atomically. */
 export async function requestAccountDeletion(pool: pg.Pool, deviceId: string, identity: VerifiedAccountIdentity) {
   const db = await pool.connect();
@@ -38,7 +45,8 @@ export async function requestAccountDeletion(pool: pg.Pool, deviceId: string, id
 }
 
 /** One bounded external step per lease. Provider operations must be idempotent. */
-export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionProviders, onRetry?: () => void) {
+export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionProviders, onRetry?: (progress: DeletionProgress) => void,
+  onProgress?: (progress: DeletionProgress) => void) {
   let running: Promise<void> | null = null;
   let stopped = false;
   async function run() {
@@ -51,6 +59,8 @@ export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionPr
           attempts=attempts+1 FROM candidate c WHERE j.account_id=c.account_id RETURNING j.*`, [token]);
     const job = claimed.rows[0];
     if (!job) return;
+    const stage: DeletionStage = job.next_customer < job.revenuecat_ids.length
+      ? 'revenuecat' : !job.firebase_deleted ? 'firebase' : 'application_data';
     try {
       if (job.next_customer < job.revenuecat_ids.length) {
         await providers.deleteCustomer(job.revenuecat_ids[job.next_customer]);
@@ -83,6 +93,7 @@ export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionPr
         } catch (error) { await db.query("ROLLBACK").catch(() => {}); throw error; }
         finally { db.release(); }
       }
+      onProgress?.({ stage, status: 'completed' });
     } catch (error) {
       // Persist only our fixed diagnostic codes, never provider bodies or identifiers.
       const message = error instanceof Error ? error.message : '';
@@ -91,7 +102,7 @@ export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionPr
       await pool.query(`UPDATE account_deletion_jobs SET lease_token=NULL,lease_until=NULL,
         available_at=NOW()+INTERVAL '5 minutes',last_error=$3
         WHERE account_id=$1 AND lease_token=$2`, [job.account_id, token, diagnostic]);
-      onRetry?.();
+      onRetry?.({ stage, status: 'retry', code: diagnostic });
     }
   }
   return {

@@ -55,6 +55,38 @@ describe('durable provider cleanup', () => {
     expect(query).toHaveBeenLastCalledWith(expect.any(String), ['owner', expect.any(String), 'deletion_step_unavailable']);
     expect(query.mock.calls.map(([sql]) => sql).join('\n')).not.toContain('confidential');
     expect(onRetry).toHaveBeenCalledOnce();
+    expect(onRetry).toHaveBeenCalledWith({ stage: 'revenuecat', status: 'retry', code: 'deletion_step_unavailable' });
+    await worker.stop();
+  });
+  it.each([
+    ['revenuecat', 0, false, 'customer_deletion_http_403'],
+    ['firebase', 1, false, 'identity_deletion_unavailable'],
+  ] as const)('reports only fixed diagnostics for %s failures', async (stage, nextCustomer, firebaseDeleted, code) => {
+    const query = vi.fn(async (sql: string) => {
+      if (sql.startsWith('WITH candidate')) return { rows: [{ account_id: 'private-owner', revenuecat_ids: ['private-owner'], next_customer: nextCustomer, firebase_deleted: firebaseDeleted }] };
+      if (sql.startsWith('SELECT identity_subject')) return { rows: [{ identity_subject: 'private-subject' }] };
+      return { rows: [], rowCount: 1 };
+    });
+    const fail = async () => { throw Error(code); };
+    const onRetry = vi.fn();
+    const onProgress = vi.fn();
+    const worker = createAccountDeletionWorker({ query } as never, { deleteCustomer: fail, deleteFirebaseUser: fail }, onRetry, onProgress);
+    await worker.tick();
+    expect(onRetry).toHaveBeenCalledWith({ stage, status: 'retry', code });
+    expect(JSON.stringify(onRetry.mock.calls)).not.toContain('private-');
+    expect(onProgress).not.toHaveBeenCalled();
+    await worker.stop();
+  });
+  it('reports provider completion only after recording progress', async () => {
+    const query = vi.fn(async (sql: string) => sql.startsWith('WITH candidate')
+      ? { rows: [{ account_id: 'private-owner', revenuecat_ids: ['private-owner'], next_customer: 0, firebase_deleted: false }] }
+      : { rows: [], rowCount: 1 });
+    const onProgress = vi.fn();
+    const worker = createAccountDeletionWorker({ query } as never, { deleteCustomer: vi.fn(), deleteFirebaseUser: vi.fn() }, undefined, onProgress);
+    await worker.tick();
+    expect(query).toHaveBeenCalledTimes(2);
+    expect(onProgress).toHaveBeenCalledWith({ stage: 'revenuecat', status: 'completed' });
+    expect(JSON.stringify(onProgress.mock.calls)).not.toContain('private-');
     await worker.stop();
   });
   it('does not overlap ticks on the same worker', async () => {
