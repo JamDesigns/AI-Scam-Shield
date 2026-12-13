@@ -245,7 +245,8 @@ const deletionProviders = createDeletionProviders({ enabled: env.ACCOUNT_DELETIO
   revenueCatKey: env.REVENUECAT_API_KEY });
 if (env.ACCOUNT_DELETION_ENABLED === "true" && !deletionProviders) app.log.error("Account deletion disabled: administrative provider configuration unavailable");
 const deletionWorker = deletionProviders ? createAccountDeletionWorker(pool, deletionProviders,
-  () => app.log.warn("Account deletion step pending; retry scheduled")) : null;
+  (progress) => app.log.warn(progress, "Account deletion step pending; retry scheduled"),
+  (progress) => app.log.info(progress, "Account deletion step completed")) : null;
 let deletionTimer: ReturnType<typeof setInterval> | undefined;
 let rateCleanupTimer: ReturnType<typeof setInterval> | undefined;
 app.addHook("onReady", async () => {
