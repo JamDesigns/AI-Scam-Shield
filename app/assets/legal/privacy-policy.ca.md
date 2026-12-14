@@ -1,6 +1,6 @@
 # Política de privacitat – AI Scam Shield
 
-Darrera actualització: 2026-12-12
+Darrera actualització: 2026-12-14
 
 AI Scam Shield analitza text, URL, imatges i vídeos curts per identificar possibles estafes i indicis de manipulació. Aquesta política descriu la informació tractada per l'aplicació i els seus serveis.
 
@@ -57,6 +57,8 @@ La conservació de dades per part dels proveïdors, els llocs de tractament i le
 El servidor emmagatzema registres de sessió i de subscripció, comptadors, previsualitzacions i resultats de les anàlisis per oferir un historial, estadístiques i reintents fiables. El contingut multimèdia pujat es pot processar mitjançant fitxers temporals; els proveïdors externs apliquen les seves pròpies disposicions de conservació.
 
 La versió actual no elimina automàticament l'historial d'anàlisis quan ha transcorregut un termini. Desinstal·lar l'aplicació no suprimeix els registres del servidor. Contacteu amb nosaltres per sol·licitar informació o la supressió de dades; pot ser necessària una verificació per evitar exposar els registres d'una altra persona. La pèrdua de les credencials de sessió pot impedir l'accés a l'historial anterior.
+
+Per evitar que els comptes eliminats reapareguin en restaurar una còpia de seguretat, un registre de recuperació separat i accessible només des del servidor conserva els identificadors del compte i de les instal·lacions vinculades, la data de sol·licitud de supressió i marques de temps tècniques del procés. No conté missatges, noms, adreces electròniques, contrasenyes ni tokens d’accés. Els registres es revisen per suprimir-los després de 30 dies i només se suprimeixen si el compte ja no existeix a la base principal i les comprovacions són satisfactòries. Una supressió pendent, els reintents o un servidor en repòs poden retardar-la. Suprimir el compte actiu no elimina automàticament els fitxers històrics de còpia de seguretat.
 
 ## Seguretat
 

@@ -1,6 +1,6 @@
 # Datenschutzerklärung – AI Scam Shield
 
-Zuletzt aktualisiert: 2026-12-12
+Zuletzt aktualisiert: 2026-12-14
 
 AI Scam Shield analysiert Texte, URLs, Bilder und kurze Videos, um mögliche Betrugsversuche und Anzeichen von Manipulation zu erkennen. Diese Erklärung beschreibt die Informationen, die von der App und ihren Diensten verarbeitet werden.
 
@@ -57,6 +57,8 @@ Die Aufbewahrung durch Anbieter, die Verarbeitungsorte und die Schutzmaßnahmen 
 Der Server speichert Sitzungs- und Abonnementdatensätze, Zähler, Analysevorschauen und Ergebnisse für den Verlauf, Statistiken und zuverlässige Wiederholungsversuche. Hochgeladene Medien können über temporäre Dateien verarbeitet werden; externe Anbieter wenden ihre eigenen Aufbewahrungsregelungen an.
 
 In der aktuellen Version wird der Analyseverlauf nicht automatisch gelöscht. Durch die Deinstallation der App werden keine Serverdatensätze gelöscht. Kontaktieren Sie uns, um Auskunft oder Löschung zu beantragen; eine Überprüfung kann erforderlich sein, damit keine Datensätze einer anderen Person offengelegt werden. Der Verlust der Sitzungszugangsdaten kann den Zugriff auf den bisherigen Verlauf verhindern.
+
+Damit gelöschte Konten nach der Wiederherstellung einer Sicherung nicht erneut erscheinen, speichert ein separates, nur serverseitig zugängliches Wiederherstellungsprotokoll Konto- und verknüpfte Installationskennungen, das Datum des Löschantrags und technische Zeitstempel der Verarbeitung. Es enthält keine Nachrichteninhalte, Namen, E-Mail-Adressen, Passwörter oder Zugriffstoken. Einträge werden nach 30 Tagen zur Löschung geprüft und nur entfernt, wenn das Konto in der Hauptdatenbank nicht mehr vorhanden ist und die Prüfungen erfolgreich sind. Ausstehende Bereinigungen, Wiederholungsversuche oder ein ruhender Server können die Löschung verzögern. Die Löschung des aktiven Kontos entfernt historische Sicherungsdateien nicht automatisch.
 
 ## Sicherheit
 

@@ -1,6 +1,6 @@
 # Adatvédelmi tájékoztató – AI Scam Shield
 
-Utolsó frissítés: 2026-12-12
+Utolsó frissítés: 2026-12-14
 
 Az AI Scam Shield szöveget, URL-címeket, képeket és rövid videókat elemez a lehetséges csalások és manipulációra utaló jelek felismeréséhez. Ez a tájékoztató ismerteti az alkalmazás és szolgáltatásai által kezelt információkat.
 
@@ -57,6 +57,8 @@ A szolgáltatók adatmegőrzése, az adatkezelés helyszínei és a védelmi int
 A szerver az előzményekhez, statisztikákhoz és a kérések megbízható megismétléséhez tárolja a munkamenetek és előfizetések nyilvántartását, a számlálókat, az elemzési előnézeteket és az eredményeket. A feltöltött média ideiglenes fájlokon keresztül is feldolgozható; a külső szolgáltatók saját adatmegőrzési szabályaikat alkalmazzák.
 
 A jelenlegi kiadásban az elemzési előzmények nem törlődnek automatikusan egy adott idő elteltével. Az alkalmazás eltávolítása nem törli a szerveren tárolt adatokat. Információ vagy törlés kéréséhez lépjen kapcsolatba velünk; ellenőrzésre lehet szükség, hogy ne fedjük fel más személy adatait. A munkamenet hitelesítő adatainak elvesztése megakadályozhatja a korábbi előzmények elérését.
+
+Annak megakadályozására, hogy a törölt fiókok egy biztonsági mentés visszaállítása után újra megjelenjenek, egy különálló, csak a kiszolgáló által elérhető helyreállítási napló megőrzi a fiók és a kapcsolt telepítések azonosítóit, a törlési kérelem dátumát és a feldolgozás műszaki időbélyegeit. Nem tartalmaz üzeneteket, neveket, e-mail-címeket, jelszavakat vagy hozzáférési tokeneket. A bejegyzéseket 30 nap elteltével megvizsgáljuk eltávolítás céljából, és csak akkor töröljük, ha a fiók már nincs a fő adatbázisban, és az ellenőrzések sikeresek. Függő feldolgozás, újrapróbálkozás vagy alvó kiszolgáló késleltetheti az eltávolítást. Az aktív fiók törlése nem törli automatikusan a korábbi biztonsági mentési fájlokat.
 
 ## Biztonság
 

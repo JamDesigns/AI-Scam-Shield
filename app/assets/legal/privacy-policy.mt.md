@@ -1,6 +1,6 @@
 # Politika tal-Privatezza – AI Scam Shield
 
-Aġġornat l-aħħar: 2026-12-12
+Aġġornat l-aħħar: 2026-12-14
 
 AI Scam Shield janalizza test, URLs, stampi u vidjows qosra biex jidentifika frodi possibbli u sinjali ta' manipulazzjoni. Din il-politika tiddeskrivi l-informazzjoni pproċessata mill-app u mis-servizzi tagħha.
 
@@ -57,6 +57,8 @@ Iż-żamma tad-dejta mill-fornituri, il-postijiet tal-ipproċessar u s-salvagwar
 Is-server jaħżen ir-reġistri tas-sessjonijiet u tal-abbonamenti, il-kontaturi, il-previżwalizzazzjonijiet u r-riżultati tal-analiżi għall-istorja, l-istatistika u tentattivi ripetuti affidabbli. Il-midja mtellgħa tista' tiġi pproċessata permezz ta' fajls temporanji; il-fornituri esterni japplikaw l-arranġamenti tagħhom stess għaż-żamma tad-dejta.
 
 Il-verżjoni attwali ma tħassarx awtomatikament l-istorja tal-analiżi wara perjodu ta' żmien. Id-diżinstallazzjoni tal-app ma tħassarx ir-reġistri tas-server. Ikkuntattjana biex titlob informazzjoni jew tħassir; tista' tkun meħtieġa verifika biex jiġi evitat li jiġu esposti r-reġistri ta' persuna oħra. It-telf tal-kredenzjali tas-sessjoni jista' jipprevjeni l-aċċess għall-istorja preċedenti.
+
+Biex kontijiet imħassra ma jerġgħux jidhru wara r-restawr ta’ kopja ta’ riżerva, reġistru separat tal-irkupru aċċessibbli biss mis-server iżomm l-identifikaturi tal-kont u tal-installazzjonijiet marbuta, id-data tat-talba għat-tħassir u l-marki tal-ħin tekniċi tal-ipproċessar. Ma fihx messaġġi, ismijiet, indirizzi tal-email, passwords jew tokens ta’ aċċess. Ir-rekords jiġu riveduti għat-tneħħija wara 30 jum u jitneħħew biss jekk il-kont ma jkunx għadu fid-database prinċipali u l-kontrolli jirnexxu. Ipproċessar pendenti, tentattivi mill-ġdid jew server rieqed jistgħu jdewmu t-tneħħija. It-tħassir tal-kont attiv ma jħassarx awtomatikament il-fajls storiċi tal-kopji ta’ riżerva.
 
 ## Sigurtà
 

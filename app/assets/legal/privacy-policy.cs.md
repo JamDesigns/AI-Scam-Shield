@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů – AI Scam Shield
 
-Poslední aktualizace: 2026-12-12
+Poslední aktualizace: 2026-12-14
 
 AI Scam Shield analyzuje text, adresy URL, obrázky a krátká videa s cílem odhalit možné podvody a známky manipulace. Tyto zásady popisují informace zpracovávané aplikací a jejími službami.
 
@@ -57,6 +57,8 @@ Doba uchovávání u poskytovatelů, místa zpracování a ochranná opatření 
 Server ukládá záznamy o relacích a předplatném, počítadla, náhledy analýz a výsledky pro historii, statistiky a spolehlivé opakování požadavků. Nahraná média mohou být zpracovávána prostřednictvím dočasných souborů; externí poskytovatelé uplatňují vlastní pravidla uchovávání.
 
 V současné verzi se historie analýz automaticky nemaže po uplynutí určité doby. Odinstalování aplikace neodstraní záznamy na serveru. Chcete-li požádat o informace nebo výmaz, kontaktujte nás; může být nutné ověření, aby nedošlo ke zpřístupnění záznamů jiné osoby. Ztráta přihlašovacích údajů relace může znemožnit přístup k předchozí historii.
+
+Aby se odstraněné účty po obnovení zálohy znovu neobjevily, uchovává samostatný protokol obnovy přístupný pouze serveru identifikátory účtu a propojených instalací, datum žádosti o odstranění a technické časové údaje zpracování. Neobsahuje zprávy, jména, e-mailové adresy, hesla ani přístupové tokeny. Po 30 dnech se záznamy posuzují k odstranění a odstraní se pouze tehdy, pokud účet již není v hlavní databázi a kontroly proběhnou úspěšně. Čekající zpracování, opakované pokusy nebo neaktivní server mohou odstranění zpozdit. Odstranění aktivního účtu automaticky nemaže historické soubory záloh.
 
 ## Zabezpečení
 

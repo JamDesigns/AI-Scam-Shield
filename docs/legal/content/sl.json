@@ -72,7 +72,8 @@
         "title": "Shranjevanje in brisanje",
         "paragraphs": [
           "Strežnik shranjuje zapise o sejah in naročninah, števce, predoglede analiz in rezultate za zgodovino, statistiko ter zanesljive ponovne poskuse zahtevkov. Naložene predstavnostne vsebine se lahko obdelujejo prek začasnih datotek; zunanji ponudniki uporabljajo lastna pravila hrambe.",
-          "V trenutni različici se zgodovina analiz po preteku določenega časa ne izbriše samodejno. Odstranitev aplikacije ne izbriše zapisov na strežniku. Za informacije ali izbris se obrnite na nas; morda bo potrebno preverjanje, da se prepreči razkritje zapisov druge osebe. Izguba poverilnic seje lahko prepreči dostop do prejšnje zgodovine."
+          "V trenutni različici se zgodovina analiz po preteku določenega časa ne izbriše samodejno. Odstranitev aplikacije ne izbriše zapisov na strežniku. Za informacije ali izbris se obrnite na nas; morda bo potrebno preverjanje, da se prepreči razkritje zapisov druge osebe. Izguba poverilnic seje lahko prepreči dostop do prejšnje zgodovine.",
+          "Da se izbrisani računi po obnovitvi varnostne kopije ne bi znova pojavili, ločen dnevnik obnovitve, dostopen samo strežniku, hrani identifikatorje računa in povezanih namestitev, datum zahteve za izbris in tehnične časovne oznake obdelave. Ne vsebuje sporočil, imen, e-poštnih naslovov, gesel ali žetonov za dostop. Zapisi se po 30 dneh pregledajo za odstranitev in odstranijo le, če računa ni več v glavni zbirki in so preverjanja uspešna. Čakajoča obdelava, ponovni poskusi ali strežnik v mirovanju lahko odložijo odstranitev. Izbris aktivnega računa ne izbriše samodejno zgodovinskih datotek varnostnih kopij."
         ]
       },
       {

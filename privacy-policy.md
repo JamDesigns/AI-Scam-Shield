@@ -1,6 +1,6 @@
 # Privacy Policy – AI Scam Shield
 
-Last updated: 2026-12-12
+Last updated: 2026-12-14
 
 AI Scam Shield analyses text, URLs, images and short videos to identify possible scams and signs of manipulation. This policy describes the information processed by the app and its services.
 
@@ -57,6 +57,8 @@ Provider retention, processing locations and safeguards depend on the services c
 The server stores session and subscription records, counters, analysis previews and results for history, statistics and reliable retries. Uploaded media may be processed through temporary files; external providers apply their own retention arrangements.
 
 The current release does not automatically expire analysis history. Uninstalling the app does not delete server records. Contact us to request information or deletion; verification may be needed to avoid exposing another person's records. Losing the session credentials can prevent access to previous history.
+
+To prevent deleted accounts from reappearing after a backup restore, a separate server-only recovery ledger retains account and linked-installation identifiers, the deletion-request date and technical processing timestamps. It contains no message content, names, email addresses, passwords or access tokens. Records are reviewed for removal after 30 days and removed only when the account is absent from the main database and the checks succeed. Pending cleanup, retries or a sleeping server can delay removal. Live account deletion does not automatically erase historical backup files.
 
 ## Security
 

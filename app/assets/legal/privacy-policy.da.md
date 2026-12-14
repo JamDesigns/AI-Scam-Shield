@@ -1,6 +1,6 @@
 # Privatlivspolitik – AI Scam Shield
 
-Senest opdateret: 2026-12-12
+Senest opdateret: 2026-12-14
 
 AI Scam Shield analyserer tekst, URL'er, billeder og korte videoer for at finde mulige svindelforsøg og tegn på manipulation. Denne politik beskriver de oplysninger, som appen og dens tjenester behandler.
 
@@ -57,6 +57,8 @@ Udbydernes opbevaring, behandlingssteder og beskyttelsesforanstaltninger afhæng
 Serveren gemmer sessions- og abonnementsoplysninger, tællere, analysevisninger og resultater til historik, statistik og pålidelige genforsøg. Uploadede medier kan behandles via midlertidige filer; eksterne udbydere anvender deres egne opbevaringsordninger.
 
 Den nuværende version sletter ikke automatisk analysehistorikken efter en bestemt tid. Afinstallation af appen sletter ikke oplysninger på serveren. Kontakt os for at anmode om oplysninger eller sletning; bekræftelse kan være nødvendig for at undgå at udlevere en anden persons oplysninger. Hvis sessionens legitimationsoplysninger går tabt, kan det forhindre adgang til tidligere historik.
+
+For at forhindre slettede konti i at dukke op igen efter gendannelse af en sikkerhedskopi gemmer en separat gendannelseslog, som kun serveren har adgang til, konto- og tilknyttede installations-id’er, datoen for sletteanmodningen og tekniske tidsstempler for behandlingen. Den indeholder ikke beskeder, navne, e-mailadresser, adgangskoder eller adgangstokens. Poster gennemgås med henblik på sletning efter 30 dage og fjernes kun, når kontoen ikke længere findes i hoveddatabasen, og kontrollerne lykkes. Afventende behandling, nye forsøg eller en server i dvale kan forsinke sletningen. Sletning af den aktive konto sletter ikke automatisk historiske sikkerhedskopifiler.
 
 ## Sikkerhed
 

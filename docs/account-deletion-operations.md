@@ -1,6 +1,9 @@
 # Account deletion rollout
 
-Status: implemented locally; not enabled or verified against production providers.
+Status updated 14 December 2026: enabled on production; QA live cleanup and clean
+registration were verified as detailed in production-launch-readiness.md. Backup
+recovery remains a separate gate; see backup-recovery.md for the completed local
+rehearsal and remaining operational requirements.
 
 ## Paid Premium time and user communication
 
@@ -18,8 +21,9 @@ Accepted deletion closes linked sessions immediately, including when some paid
 time remains. It neither cancels renewal nor requests a refund. The warning also
 states that deleted data cannot be recovered; restoring any still-valid purchase
 requires separate verification and is not promised to recover deleted data.
-Recreation/restoration after real provider cleanup still requires the disposable
-account acceptance checks below before production enablement.
+QA recreation after provider cleanup was verified on 14 December. This does not
+establish that historical backups are safe to restore or that every provider was
+queried independently; the recorded evidence distinguishes these limits.
 
 These warnings and actions are translated into all 25 app languages. Confirmation
 content and buttons scroll together; the two non-destructive actions share a row
@@ -77,7 +81,9 @@ access; never expose the job table or provider secrets publicly.
    content retention and any mandatory billing retention. Historical database
    backups are **not** erased by the live-data worker. Maintain a restricted
    deletion ledger and reapply deletions after a restore before serving traffic;
-   this operational mechanism remains to be configured.
+   the independent production ledger remains to be configured. A guarded local
+   replay tool and a real PostgreSQL dump/restore rehearsal now pass; see
+   backup-recovery.md. This is not a production failover drill.
 5. Review the privacy policy for the deployed Google identity and deletion flow.
    The external help page has 25 localized sections; its detailed operational
    scope is currently English. Native-language review is still required.
@@ -88,3 +94,33 @@ access; never expose the job table or provider secrets publicly.
 Web requests use the published support email and require ownership verification;
 the page does not delete an account merely by opening an email link. Record and
 handle these requests through the same verified cleanup process.
+
+## Backup configuration observed on 14 December 2026
+
+Read-only inspection of Neon project `dark-queen-81508722`, branch
+`br-aged-rain-abetqq9l` (`production`), under **Backup & Restore**, showed:
+
+- **6 hour history window** for point-in-time recovery.
+- **No snapshots, no schedule set**.
+- No restore, snapshot creation, retention-setting change or paid upgrade was made.
+
+This establishes the configured recovery window of this branch, not a guarantee
+that every physical/provider copy is erased within six hours. It does not cover
+local SQL exports, other branches, logs, Firebase, RevenueCat, Google Play or AI
+providers. Those stores must be inventoried separately. The live deletion worker
+does not purge historical recovery data.
+
+Operational rule for a future restore: keep public API traffic and background
+workers stopped while restoring and validating. Do not reconnect production to
+historical data until deletions accepted after the chosen restore point have
+been reapplied and verified. Do not assume Firebase's missing identity prevents
+old app history from being exposed through a restored session. If the set of
+affected deletions cannot be established reliably, that historical restore must
+not be used to serve users. Maintain the deletion ledger outside the database
+being restored, with restricted access and a defined retention period. That
+ledger and a restoration drill are still pending; this document does not claim
+they are implemented.
+
+Recheck the window and inventory whenever the Neon plan, branches, snapshot
+schedule or export process changes. Do not promise a maximum deletion deadline
+based on the current Free hosting worker or this console observation alone.

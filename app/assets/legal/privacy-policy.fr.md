@@ -1,6 +1,6 @@
 # Politique de confidentialité – AI Scam Shield
 
-Dernière mise à jour: 2026-12-12
+Dernière mise à jour: 2026-12-14
 
 AI Scam Shield analyse des textes, des URL, des images et de courtes vidéos afin de repérer d'éventuelles escroqueries et des signes de manipulation. Cette politique décrit les informations traitées par l'application et ses services.
 
@@ -57,6 +57,8 @@ La conservation des données par les prestataires, les lieux de traitement et le
 Le serveur stocke les enregistrements de session et d'abonnement, les compteurs, les aperçus et les résultats d'analyse pour l'historique, les statistiques et la fiabilité des nouvelles tentatives. Les médias téléversés peuvent être traités au moyen de fichiers temporaires ; les prestataires externes appliquent leurs propres modalités de conservation.
 
 La version actuelle ne supprime pas automatiquement l'historique des analyses après un délai donné. Désinstaller l'application ne supprime pas les enregistrements du serveur. Contactez-nous pour demander des informations ou une suppression ; une vérification peut être nécessaire pour éviter de divulguer les enregistrements d'une autre personne. La perte des identifiants de session peut empêcher l'accès à l'historique précédent.
+
+Pour éviter que des comptes supprimés réapparaissent après la restauration d’une sauvegarde, un registre de récupération distinct, accessible uniquement au serveur, conserve les identifiants du compte et des installations liées, la date de demande de suppression et les horodatages techniques du traitement. Il ne contient ni messages, noms, adresses e-mail, mots de passe ni jetons d’accès. Les entrées sont examinées en vue de leur suppression après 30 jours et supprimées uniquement si le compte est absent de la base principale et si les contrôles aboutissent. Un traitement en attente, des tentatives répétées ou un serveur en veille peuvent retarder la suppression. La suppression du compte actif n’efface pas automatiquement les fichiers historiques de sauvegarde.
 
 ## Sécurité
 

@@ -46,6 +46,7 @@ import { createMediaTranscriptionProvider } from "./transcription/media-transcri
 import { getVideoDurationSeconds, extractVideoFrames, MAX_VIDEO_DURATION_SECONDS } from "./video/video-frame-extractor.js";
 import { runMigrations } from "./migrations.js";
 import { createAccountDeletionWorker } from "./account-deletion.js";
+import { createFirestoreDeletionLedger } from './deletion-ledger.js';
 import { createDeletionProviders } from "./account-deletion-providers.js";
 import { ScanPolicyError, validateTimeZone, type ScanKind } from "./scan-policy.js";
 import { getTimeContext, getUsageSnapshot, reserveScanOperation, completeScanOperation, failScanOperation, type ScanReservation } from "./scan-operations.js";
@@ -90,6 +91,7 @@ const envSchema = z.object({
   ACCOUNT_IDENTITY_PROVIDER: z.enum(["disabled", "firebase"]).default("disabled"),
   FIREBASE_AUTH_PROJECT_ID: z.string().optional(),
   ACCOUNT_DELETION_ENABLED: z.enum(["true", "false"]).default("false"),
+  DELETION_LEDGER_REQUIRED: z.enum(["true", "false"]).default("false"),
   REVENUECAT_WEBHOOK_AUTH: z.string().default(""),
   REVENUECAT_API_KEY: z.string().default(""),
   REVENUECAT_ENVIRONMENT: z.enum(["PRODUCTION", "SANDBOX"]).default("PRODUCTION"),
@@ -139,6 +141,7 @@ const env = envSchema.parse({
   ACCOUNT_IDENTITY_PROVIDER: process.env.ACCOUNT_IDENTITY_PROVIDER,
   FIREBASE_AUTH_PROJECT_ID: process.env.FIREBASE_AUTH_PROJECT_ID,
   ACCOUNT_DELETION_ENABLED: process.env.ACCOUNT_DELETION_ENABLED,
+  DELETION_LEDGER_REQUIRED: process.env.DELETION_LEDGER_REQUIRED,
   REVENUECAT_WEBHOOK_AUTH: process.env.REVENUECAT_WEBHOOK_AUTH,
   REVENUECAT_API_KEY: process.env.REVENUECAT_API_KEY,
   REVENUECAT_ENVIRONMENT: process.env.REVENUECAT_ENVIRONMENT,
@@ -244,9 +247,23 @@ const deletionProviders = createDeletionProviders({ enabled: env.ACCOUNT_DELETIO
   projectId: env.FIREBASE_AUTH_PROJECT_ID, credentialPath: process.env.GOOGLE_APPLICATION_CREDENTIALS,
   revenueCatKey: env.REVENUECAT_API_KEY });
 if (env.ACCOUNT_DELETION_ENABLED === "true" && !deletionProviders) app.log.error("Account deletion disabled: administrative provider configuration unavailable");
-const deletionWorker = deletionProviders ? createAccountDeletionWorker(pool, deletionProviders,
+const deletionLedgerRequired = env.DELETION_LEDGER_REQUIRED === 'true';
+const deletionLedger = createFirestoreDeletionLedger({ enabled: deletionLedgerRequired, projectId: env.FIREBASE_AUTH_PROJECT_ID,
+  absentAccounts: async ids => {
+    const present = new Set((await pool.query('SELECT id FROM premium_accounts WHERE id=ANY($1::text[])', [ids])).rows.map(row => String(row.id)));
+    return new Set(ids.filter(id => !present.has(id)));
+  } });
+if (deletionLedger) {
+  try { await deletionLedger.initialize(); }
+  catch { app.log.error('Independent deletion ledger initialization pending; cleanup remains gated and will retry'); }
+}
+const deletionReady = deletionProviders !== null && (!deletionLedgerRequired || deletionLedger !== null);
+if (deletionLedgerRequired && !deletionLedger) app.log.error('Account deletion paused: independent ledger configuration unavailable');
+const deletionWorker = deletionReady ? createAccountDeletionWorker(pool, deletionProviders!,
   (progress) => app.log.warn(progress, "Account deletion step pending; retry scheduled"),
-  (progress) => app.log.info(progress, "Account deletion step completed")) : null;
+  (progress) => app.log.info(progress, "Account deletion step completed"), deletionLedger ?? undefined) : null;
+let ledgerRetentionTimer: ReturnType<typeof setInterval> | undefined;
+let ledgerPruning: Promise<void> | null = null;
 let deletionTimer: ReturnType<typeof setInterval> | undefined;
 let rateCleanupTimer: ReturnType<typeof setInterval> | undefined;
 app.addHook("onReady", async () => {
@@ -256,6 +273,18 @@ app.addHook("onReady", async () => {
     deletionTimer = setInterval(tick, 3000);
     deletionTimer.unref();
     tick();
+  }
+  if (deletionLedger) {
+    const prune = () => {
+      if (ledgerPruning) return;
+      ledgerPruning = (async () => {
+        try { await deletionLedger.prune(); }
+        catch { app.log.warn('Independent deletion ledger retention pending'); }
+      })().finally(() => { ledgerPruning = null; });
+    };
+    ledgerRetentionTimer = setInterval(() => { void prune(); }, 3600000);
+    ledgerRetentionTimer.unref();
+    void prune();
   }
   if (revenueCatConfigured) {
     subscriptionTimer = setInterval(() => { void revenueCatWorker.tick(); }, 3000);
@@ -269,6 +298,8 @@ app.addHook("onReady", async () => {
 app.addHook("onClose", async () => {
   if (deletionTimer) clearInterval(deletionTimer);
   await deletionWorker?.stop();
+  if (ledgerRetentionTimer) clearInterval(ledgerRetentionTimer);
+  await ledgerPruning;
   if (subscriptionTimer) clearInterval(subscriptionTimer);
   if (rateCleanupTimer) clearInterval(rateCleanupTimer);
   await revenueCatWorker.stop();
@@ -314,7 +345,7 @@ app.addHook("onRequest", async (req) => {
 
 registerAccountRoutes(app, {
   pool,
-  deletionAvailable: deletionProviders !== null,
+  deletionAvailable: deletionReady,
   verifier: createAccountIdentityVerifier({ provider: env.ACCOUNT_IDENTITY_PROVIDER, firebaseProjectId: env.FIREBASE_AUTH_PROJECT_ID }),
   revenueCatClient,
   requireDevice,
