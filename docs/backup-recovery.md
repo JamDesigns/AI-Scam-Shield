@@ -132,9 +132,13 @@ not recovery of Neon storage, production provider cleanup or automatic backups.
   deletion evidence is unavailable, keep historical data quarantined.
 
 There is no scheduled off-site export or approved production restoration at this
-stage. The independent database exists; runtime activation and the initial
-server-written baseline still need verification. Do not mark that verification
-complete based on database creation alone.
+stage. The independent database is active. Render deployment `dep-dcg459a6fa4c73annip0`
+(commit `b8bab1c6c765781fd6ff9d31725eecf2379d8176`) went live on 14 December at
+20:26 Madrid with `DELETION_LEDGER_REQUIRED=true`. Firestore shows the server-written
+`recovery_ledger_control/baseline`, schema 1, with both `startedAt` and `lastProbeAt`
+at 20:26:11 UTC+1. This verifies server authentication and read/write access without
+deleting a customer account. Database creation alone was not treated as runtime
+verification; the separate server-written baseline is the evidence.
 
 ## Independent ledger implementation
 
