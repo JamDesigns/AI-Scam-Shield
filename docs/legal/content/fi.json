@@ -72,7 +72,8 @@
         "title": "Säilyttäminen ja poistaminen",
         "paragraphs": [
           "Palvelin tallentaa istunto- ja tilaustiedot, laskurit, analyysien esikatselut ja tulokset historiaa, tilastoja sekä luotettavia uudelleenyrityksiä varten. Ladattua mediaa voidaan käsitellä väliaikaisten tiedostojen kautta; ulkoiset palveluntarjoajat soveltavat omia säilytyskäytäntöjään.",
-          "Nykyisessä versiossa analyysihistoria ei vanhene automaattisesti. Sovelluksen poistaminen ei poista palvelimen tietueita. Ota meihin yhteyttä pyytääksesi tietoja tai poistamista; tietojen varmentaminen voi olla tarpeen, jotta toisen henkilön tietueita ei paljasteta. Istunnon tunnistetietojen menettäminen voi estää pääsyn aiempaan historiaan."
+          "Nykyisessä versiossa analyysihistoria ei vanhene automaattisesti. Sovelluksen poistaminen ei poista palvelimen tietueita. Ota meihin yhteyttä pyytääksesi tietoja tai poistamista; tietojen varmentaminen voi olla tarpeen, jotta toisen henkilön tietueita ei paljasteta. Istunnon tunnistetietojen menettäminen voi estää pääsyn aiempaan historiaan.",
+          "Jotta poistetut tilit eivät palaisi varmuuskopion palauttamisen yhteydessä, erillinen vain palvelimen käytettävissä oleva palautusloki säilyttää tilin ja liitettyjen asennusten tunnisteet, poistopyynnön päivämäärän ja käsittelyn tekniset aikaleimat. Se ei sisällä viestejä, nimiä, sähköpostiosoitteita, salasanoja tai käyttöoikeustunnuksia. Tietueiden poistamista arvioidaan 30 päivän jälkeen, ja ne poistetaan vain, kun tiliä ei enää ole päätietokannassa ja tarkistukset onnistuvat. Keskeneräinen käsittely, uudelleenyritykset tai lepotilassa oleva palvelin voivat viivästyttää poistamista. Aktiivisen tilin poistaminen ei poista historiallisia varmuuskopiotiedostoja automaattisesti."
         ]
       },
       {

@@ -72,7 +72,8 @@
         "title": "Saugojimas ir ištrynimas",
         "paragraphs": [
           "Serveris saugo seansų ir prenumeratų įrašus, skaitiklius, analizių peržiūras ir rezultatus istorijai, statistikai bei patikimiems pakartotiniams bandymams. Įkelta medija gali būti apdorojama naudojant laikinuosius failus; išoriniai teikėjai taiko savo saugojimo tvarką.",
-          "Dabartinėje versijoje analizės istorija automatiškai nenustoja galioti. Pašalinus programėlę serverio įrašai neištrinami. Susisiekite su mumis, jei norite paprašyti informacijos ar ištrynimo; gali prireikti patikrinimo, kad nebūtų atskleisti kito asmens įrašai. Praradus seanso prisijungimo duomenis, gali būti neįmanoma pasiekti ankstesnės istorijos."
+          "Dabartinėje versijoje analizės istorija automatiškai nenustoja galioti. Pašalinus programėlę serverio įrašai neištrinami. Susisiekite su mumis, jei norite paprašyti informacijos ar ištrynimo; gali prireikti patikrinimo, kad nebūtų atskleisti kito asmens įrašai. Praradus seanso prisijungimo duomenis, gali būti neįmanoma pasiekti ankstesnės istorijos.",
+          "Kad ištrintos paskyros neatsirastų iš naujo atkūrus atsarginę kopiją, atskiras, tik serveriui pasiekiamas atkūrimo žurnalas saugo paskyros ir susietų diegimų identifikatorius, ištrynimo prašymo datą ir technines apdorojimo laiko žymas. Jame nėra pranešimų, vardų, el. pašto adresų, slaptažodžių ar prieigos žetonų. Po 30 dienų įrašai peržiūrimi dėl pašalinimo ir pašalinami tik jei paskyros nebėra pagrindinėje duomenų bazėje ir patikros sėkmingos. Laukiantis apdorojimas, pakartotiniai bandymai ar miegantis serveris gali atidėti pašalinimą. Aktyvios paskyros ištrynimas automatiškai neištrina istorinių atsarginių kopijų failų."
         ]
       },
       {

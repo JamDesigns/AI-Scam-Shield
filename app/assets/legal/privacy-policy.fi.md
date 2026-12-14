@@ -1,6 +1,6 @@
 # Tietosuojakäytäntö – AI Scam Shield
 
-Päivitetty viimeksi: 2026-12-12
+Päivitetty viimeksi: 2026-12-14
 
 AI Scam Shield analysoi tekstiä, URL-osoitteita, kuvia ja lyhyitä videoita tunnistaakseen mahdollisia huijauksia ja merkkejä manipuloinnista. Tässä käytännössä kuvataan sovelluksen ja sen palvelujen käsittelemät tiedot.
 
@@ -57,6 +57,8 @@ Palveluntarjoajien säilytysajat, käsittelypaikat ja suojatoimet riippuvat käy
 Palvelin tallentaa istunto- ja tilaustiedot, laskurit, analyysien esikatselut ja tulokset historiaa, tilastoja sekä luotettavia uudelleenyrityksiä varten. Ladattua mediaa voidaan käsitellä väliaikaisten tiedostojen kautta; ulkoiset palveluntarjoajat soveltavat omia säilytyskäytäntöjään.
 
 Nykyisessä versiossa analyysihistoria ei vanhene automaattisesti. Sovelluksen poistaminen ei poista palvelimen tietueita. Ota meihin yhteyttä pyytääksesi tietoja tai poistamista; tietojen varmentaminen voi olla tarpeen, jotta toisen henkilön tietueita ei paljasteta. Istunnon tunnistetietojen menettäminen voi estää pääsyn aiempaan historiaan.
+
+Jotta poistetut tilit eivät palaisi varmuuskopion palauttamisen yhteydessä, erillinen vain palvelimen käytettävissä oleva palautusloki säilyttää tilin ja liitettyjen asennusten tunnisteet, poistopyynnön päivämäärän ja käsittelyn tekniset aikaleimat. Se ei sisällä viestejä, nimiä, sähköpostiosoitteita, salasanoja tai käyttöoikeustunnuksia. Tietueiden poistamista arvioidaan 30 päivän jälkeen, ja ne poistetaan vain, kun tiliä ei enää ole päätietokannassa ja tarkistukset onnistuvat. Keskeneräinen käsittely, uudelleenyritykset tai lepotilassa oleva palvelin voivat viivästyttää poistamista. Aktiivisen tilin poistaminen ei poista historiallisia varmuuskopiotiedostoja automaattisesti.
 
 ## Tietoturva
 

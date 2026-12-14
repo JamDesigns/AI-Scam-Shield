@@ -1,6 +1,6 @@
 # Privacybeleid – AI Scam Shield
 
-Laatst bijgewerkt: 2026-12-12
+Laatst bijgewerkt: 2026-12-14
 
 AI Scam Shield analyseert tekst, URL's, afbeeldingen en korte video's om mogelijke oplichting en tekenen van manipulatie te herkennen. Dit beleid beschrijft de informatie die de app en de bijbehorende diensten verwerken.
 
@@ -57,6 +57,8 @@ Bewaartermijnen bij aanbieders, verwerkingslocaties en waarborgen hangen af van 
 De server bewaart sessie- en abonnementsgegevens, tellers, analysevoorbeelden en resultaten voor geschiedenis, statistieken en betrouwbare herhaalde pogingen. Geüploade media kunnen via tijdelijke bestanden worden verwerkt; externe aanbieders hanteren hun eigen bewaarbeleid.
 
 In de huidige versie verloopt de analysegeschiedenis niet automatisch. Het verwijderen van de app verwijdert geen servergegevens. Neem contact met ons op om informatie of verwijdering aan te vragen; verificatie kan nodig zijn om te voorkomen dat gegevens van iemand anders worden vrijgegeven. Verlies van de sessietoegangsgegevens kan toegang tot de eerdere geschiedenis verhinderen.
+
+Om te voorkomen dat verwijderde accounts na het terugzetten van een back-up opnieuw verschijnen, bewaart een afzonderlijk herstellogboek dat alleen via de server toegankelijk is account- en gekoppelde installatie-ID’s, de datum van het verwijderingsverzoek en technische verwerkingstijdstippen. Het bevat geen berichtinhoud, namen, e-mailadressen, wachtwoorden of toegangstokens. Vermeldingen worden na 30 dagen beoordeeld voor verwijdering en alleen verwijderd als het account niet meer in de hoofddatabase staat en de controles slagen. Openstaande verwerking, herhaalde pogingen of een slapende server kunnen verwijdering vertragen. Het verwijderen van het actieve account wist historische back-upbestanden niet automatisch.
 
 ## Beveiliging
 

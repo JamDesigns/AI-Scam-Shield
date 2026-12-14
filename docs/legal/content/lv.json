@@ -72,7 +72,8 @@
         "title": "Glabāšana un dzēšana",
         "paragraphs": [
           "Serveris glabā sesiju un abonementu ierakstus, skaitītājus, analīžu priekšskatījumus un rezultātus vēsturei, statistikai un uzticamiem atkārtotiem mēģinājumiem. Augšupielādēto multividi var apstrādāt, izmantojot pagaidu failus; ārējie pakalpojumu sniedzēji piemēro savu glabāšanas kārtību.",
-          "Pašreizējā versijā analīžu vēsturei nav automātiska derīguma termiņa. Lietotnes atinstalēšana neizdzēš servera ierakstus. Sazinieties ar mums, lai pieprasītu informāciju vai dzēšanu; var būt nepieciešama pārbaude, lai netiktu atklāti citas personas ieraksti. Sesijas piekļuves datu zaudēšana var liegt piekļuvi iepriekšējai vēsturei."
+          "Pašreizējā versijā analīžu vēsturei nav automātiska derīguma termiņa. Lietotnes atinstalēšana neizdzēš servera ierakstus. Sazinieties ar mums, lai pieprasītu informāciju vai dzēšanu; var būt nepieciešama pārbaude, lai netiktu atklāti citas personas ieraksti. Sesijas piekļuves datu zaudēšana var liegt piekļuvi iepriekšējai vēsturei.",
+          "Lai pēc rezerves kopijas atjaunošanas neatjaunotos izdzēsti konti, atsevišķā atkopšanas žurnālā, kuram piekļūst tikai serveris, glabā konta un saistīto instalāciju identifikatorus, dzēšanas pieprasījuma datumu un apstrādes tehniskās laika atzīmes. Tajā nav ziņojumu, vārdu, e-pasta adrešu, paroļu vai piekļuves pilnvaru. Pēc 30 dienām ierakstus pārskata dzēšanai un dzēš tikai tad, ja konta vairs nav galvenajā datubāzē un pārbaudes ir sekmīgas. Gaidoša apstrāde, atkārtoti mēģinājumi vai serveris miega režīmā var aizkavēt dzēšanu. Aktīvā konta dzēšana automātiski neizdzēš vēsturiskos rezerves kopiju failus."
         ]
       },
       {

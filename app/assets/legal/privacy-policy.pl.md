@@ -1,6 +1,6 @@
 # Polityka prywatności – AI Scam Shield
 
-Ostatnia aktualizacja: 2026-12-12
+Ostatnia aktualizacja: 2026-12-14
 
 AI Scam Shield analizuje teksty, adresy URL, obrazy i krótkie filmy, aby rozpoznawać możliwe oszustwa i oznaki manipulacji. Niniejsza polityka opisuje informacje przetwarzane przez aplikację i jej usługi.
 
@@ -57,6 +57,8 @@ Okresy przechowywania danych przez dostawców, miejsca przetwarzania i zabezpiec
 Serwer przechowuje rekordy sesji i subskrypcji, liczniki, podglądy i wyniki analiz na potrzeby historii, statystyk i niezawodnego ponawiania prób. Przesłane multimedia mogą być przetwarzane z wykorzystaniem plików tymczasowych; zewnętrzni dostawcy stosują własne zasady przechowywania.
 
 Obecna wersja nie usuwa automatycznie historii analiz po upływie określonego czasu. Odinstalowanie aplikacji nie usuwa rekordów z serwera. Skontaktuj się z nami, aby poprosić o informacje lub usunięcie danych; może być wymagana weryfikacja, aby uniknąć ujawnienia rekordów innej osoby. Utrata danych uwierzytelniających sesji może uniemożliwić dostęp do wcześniejszej historii.
+
+Aby usunięte konta nie pojawiały się ponownie po przywróceniu kopii zapasowej, oddzielny rejestr odzyskiwania dostępny wyłącznie dla serwera przechowuje identyfikatory konta i powiązanych instalacji, datę żądania usunięcia oraz techniczne znaczniki czasu przetwarzania. Nie zawiera wiadomości, imion i nazwisk, adresów e-mail, haseł ani tokenów dostępu. Po 30 dniach wpisy są sprawdzane pod kątem usunięcia i usuwane tylko wtedy, gdy konta nie ma już w głównej bazie, a kontrole zakończą się pomyślnie. Oczekujące przetwarzanie, ponowne próby lub uśpiony serwer mogą opóźnić usunięcie. Usunięcie aktywnego konta nie usuwa automatycznie historycznych plików kopii zapasowych.
 
 ## Bezpieczeństwo
 

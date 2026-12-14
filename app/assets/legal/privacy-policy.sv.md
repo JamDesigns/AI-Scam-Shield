@@ -1,6 +1,6 @@
 # Integritetspolicy – AI Scam Shield
 
-Senast uppdaterad: 2026-12-12
+Senast uppdaterad: 2026-12-14
 
 AI Scam Shield analyserar text, webbadresser, bilder och korta videor för att identifiera möjliga bedrägerier och tecken på manipulation. Den här policyn beskriver den information som behandlas av appen och dess tjänster.
 
@@ -57,6 +57,8 @@ Leverantörernas lagring, behandlingsplatser och skyddsåtgärder beror på de t
 Servern lagrar sessions- och prenumerationsposter, räknare, analysförhandsvisningar och resultat för historik, statistik och tillförlitliga återförsök. Uppladdade medier kan behandlas via tillfälliga filer; externa leverantörer tillämpar sina egna lagringsrutiner.
 
 Den nuvarande versionen har ingen automatisk gallring av analyshistoriken. Att avinstallera appen raderar inte serverposter. Kontakta oss för att begära information eller radering; verifiering kan behövas för att undvika att en annan persons poster lämnas ut. Om sessionens inloggningsuppgifter går förlorade kan det förhindra åtkomst till tidigare historik.
+
+För att förhindra att raderade konton återkommer när en säkerhetskopia återställs sparar en separat återställningslogg, som bara servern har tillgång till, konto- och länkade installationsidentifierare, datum för raderingsbegäran och tekniska tidsstämplar för behandlingen. Den innehåller inte meddelanden, namn, e-postadresser, lösenord eller åtkomsttoken. Poster granskas för borttagning efter 30 dagar och tas bara bort om kontot inte längre finns i huvuddatabasen och kontrollerna lyckas. Väntande behandling, nya försök eller en vilande server kan fördröja borttagningen. Att radera det aktiva kontot raderar inte automatiskt historiska säkerhetskopiefiler.
 
 ## Säkerhet
 

@@ -2,13 +2,14 @@ import { randomUUID } from "node:crypto";
 import type pg from "pg";
 import type { VerifiedAccountIdentity } from "./account-identity.js";
 import { ScanPolicyError } from "./scan-policy.js";
+import type { DeletionLedger } from './deletion-ledger.js';
 
 export type DeletionProviders = {
   deleteCustomer: (id: string) => Promise<void>;
   deleteFirebaseUser: (uid: string) => Promise<void>;
 };
 
-type DeletionStage = 'revenuecat' | 'firebase' | 'application_data';
+type DeletionStage = 'recovery_ledger' | 'revenuecat' | 'firebase' | 'application_data';
 export type DeletionProgress = {
   stage: DeletionStage;
   status: 'retry' | 'completed';
@@ -46,7 +47,7 @@ export async function requestAccountDeletion(pool: pg.Pool, deviceId: string, id
 
 /** One bounded external step per lease. Provider operations must be idempotent. */
 export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionProviders, onRetry?: (progress: DeletionProgress) => void,
-  onProgress?: (progress: DeletionProgress) => void) {
+  onProgress?: (progress: DeletionProgress) => void, ledger?: DeletionLedger) {
   let running: Promise<void> | null = null;
   let stopped = false;
   async function run() {
@@ -59,9 +60,16 @@ export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionPr
           attempts=attempts+1 FROM candidate c WHERE j.account_id=c.account_id RETURNING j.*`, [token]);
     const job = claimed.rows[0];
     if (!job) return;
-    const stage: DeletionStage = job.next_customer < job.revenuecat_ids.length
+    let stage: DeletionStage = job.next_customer < job.revenuecat_ids.length
       ? 'revenuecat' : !job.firebase_deleted ? 'firebase' : 'application_data';
     try {
+      if (ledger) {
+        const providerStage = stage;
+        stage = 'recovery_ledger';
+        await ledger.record({ accountId: String(job.account_id),
+          deviceIds: job.revenuecat_ids.filter((id: string) => id !== job.account_id), acceptedAt: new Date(job.created_at) });
+        stage = providerStage;
+      }
       if (job.next_customer < job.revenuecat_ids.length) {
         await providers.deleteCustomer(job.revenuecat_ids[job.next_customer]);
         await pool.query(`UPDATE account_deletion_jobs SET next_customer=next_customer+1,
@@ -89,6 +97,11 @@ export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionPr
           await db.query("DELETE FROM scan_operations WHERE account_id=$1 OR device_id IN (SELECT id FROM devices WHERE account_id=$1)", [job.account_id]);
           await db.query("DELETE FROM devices WHERE account_id=$1", [job.account_id]);
           await db.query("DELETE FROM premium_accounts WHERE id=$1 AND deletion_requested_at IS NOT NULL", [job.account_id]);
+          if (ledger) {
+            stage = 'recovery_ledger';
+            await ledger.prepareCleanup(String(job.account_id));
+            stage = 'application_data';
+          }
           await db.query("COMMIT");
         } catch (error) { await db.query("ROLLBACK").catch(() => {}); throw error; }
         finally { db.release(); }
@@ -97,7 +110,7 @@ export function createAccountDeletionWorker(pool: pg.Pool, providers: DeletionPr
     } catch (error) {
       // Persist only our fixed diagnostic codes, never provider bodies or identifiers.
       const message = error instanceof Error ? error.message : '';
-      const diagnostic = /^(customer_deletion_http_[1-5][0-9]{2}|customer_deletion_not_confirmed|identity_deletion_unavailable)$/.test(message)
+      const diagnostic = stage === 'recovery_ledger' ? 'recovery_ledger_unavailable' : /^(customer_deletion_http_[1-5][0-9]{2}|customer_deletion_not_confirmed|identity_deletion_unavailable)$/.test(message)
         ? message : 'deletion_step_unavailable';
       await pool.query(`UPDATE account_deletion_jobs SET lease_token=NULL,lease_until=NULL,
         available_at=NOW()+INTERVAL '5 minutes',last_error=$3

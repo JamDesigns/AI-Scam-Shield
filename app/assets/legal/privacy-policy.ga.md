@@ -1,6 +1,6 @@
 # Beartas Príobháideachais – AI Scam Shield
 
-Nuashonraithe go deireanach: 2026-12-12
+Nuashonraithe go deireanach: 2026-12-14
 
 Déanann AI Scam Shield anailís ar théacs, URLanna, íomhánna agus físeáin ghearra chun camscéimeanna féideartha agus comharthaí ionramhála a aithint. Déantar cur síos sa bheartas seo ar an bhfaisnéis a phróiseálann an aip agus a seirbhísí.
 
@@ -57,6 +57,8 @@ Braitheann coinneáil sonraí na soláthraithe, suíomhanna próiseála agus coi
 Stórálann an freastalaí taifid seisiúin agus síntiúis, áiritheoirí, réamhamhairc agus torthaí anailíse le haghaidh staire, staitisticí agus athiarrachtaí iontaofa. Féadfar meáin uaslódáilte a phróiseáil trí chomhaid shealadacha; cuireann soláthraithe seachtracha a socruithe coinneála féin i bhfeidhm.
 
 Ní théann stair anailíse in éag go huathoibríoch sa leagan reatha. Ní scriostar taifid an fhreastalaí nuair a dhíshuiteáiltear an aip. Déan teagmháil linn chun faisnéis nó scriosadh a iarraidh; d'fhéadfadh fíorú a bheith riachtanach chun nochtadh thaifid duine eile a sheachaint. D'fhéadfadh cailliúint dhintiúir an tseisiúin cosc a chur ar rochtain ar an stair roimhe sin.
+
+Chun cosc a chur ar chuntais scriosta teacht ar ais tar éis cúltaca a athchóiriú, coinníonn loga athshlánaithe ar leith, nach bhfuil rochtain air ach ag an bhfreastalaí, aitheantóirí an chuntais agus na suiteálacha nasctha, dáta an iarratais scriosta agus stampaí ama teicniúla na próiseála. Ní bhíonn inneachar teachtaireachtaí, ainmneacha, seoltaí ríomhphoist, pasfhocail ná comharthaí rochtana ann. Déantar athbhreithniú ar na taifid lena mbaint tar éis 30 lá agus ní bhaintear iad ach amháin nuair nach bhfuil an cuntas sa phríomhbhunachar sonraí agus nuair a éiríonn leis na seiceálacha. Féadfaidh próiseáil ar feitheamh, atriallta nó freastalaí i mód codlata moill a chur ar an mbaint. Ní scriosann scriosadh an chuntais ghníomhaigh comhaid stairiúla cúltaca go huathoibríoch.
 
 ## Slándáil
 

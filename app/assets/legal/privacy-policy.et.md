@@ -1,6 +1,6 @@
 # Privaatsuspoliitika – AI Scam Shield
 
-Viimati uuendatud: 2026-12-12
+Viimati uuendatud: 2026-12-14
 
 AI Scam Shield analüüsib teksti, URL-e, pilte ja lühivideoid, et tuvastada võimalikke pettusi ning manipuleerimise märke. See poliitika kirjeldab teavet, mida rakendus ja selle teenused töötlevad.
 
@@ -57,6 +57,8 @@ Teenuseosutajate säilitamistingimused, töötlemiskohad ja kaitsemeetmed sõltu
 Server säilitab seansi- ja tellimuskirjeid, loendureid, analüüside eelvaateid ning tulemusi ajaloo, statistika ja töökindlate korduskatsete jaoks. Üleslaaditud meediat võidakse töödelda ajutiste failide kaudu; välised teenuseosutajad rakendavad oma säilitamiskorda.
 
 Praeguses versioonis analüüsiajalugu automaatselt ei aegu. Rakenduse eemaldamine ei kustuta serveri kirjeid. Teabe või kustutamise taotlemiseks võtke meiega ühendust; teise inimese kirjete avaldamise vältimiseks võib olla vaja kontrollimist. Seansi juurdepääsuandmete kaotamine võib takistada varasemale ajaloole juurdepääsu.
+
+Et kustutatud kontod ei ilmuks pärast varukoopia taastamist uuesti, säilitab eraldi, ainult serverile ligipääsetav taastamisregister konto ja seotud installide tunnused, kustutamistaotluse kuupäeva ning töötlemise tehnilised ajatemplid. See ei sisalda sõnumeid, nimesid, e-posti aadresse, paroole ega juurdepääsutokeneid. Kirjete eemaldamine vaadatakse üle 30 päeva pärast ning need eemaldatakse ainult siis, kui kontot enam põhiandmebaasis ei ole ja kontrollid õnnestuvad. Ootel töötlemine, korduskatsed või puhkerežiimis server võivad eemaldamist edasi lükata. Aktiivse konto kustutamine ei kustuta ajaloolisi varukoopiafaile automaatselt.
 
 ## Turvalisus
 

@@ -1,6 +1,6 @@
 # Politica de confidențialitate – AI Scam Shield
 
-Ultima actualizare: 2026-12-12
+Ultima actualizare: 2026-12-14
 
 AI Scam Shield analizează texte, URL-uri, imagini și videoclipuri scurte pentru a identifica posibile înșelătorii și semne de manipulare. Această politică descrie informațiile prelucrate de aplicație și de serviciile sale.
 
@@ -57,6 +57,8 @@ Păstrarea datelor de către furnizori, locurile de prelucrare și măsurile de 
 Serverul stochează înregistrări privind sesiunile și abonamentele, contoare, previzualizări ale analizelor și rezultate pentru istoric, statistici și reîncercări fiabile ale solicitărilor. Conținutul media încărcat poate fi prelucrat prin fișiere temporare; furnizorii externi aplică propriile reguli de păstrare.
 
 În versiunea actuală, istoricul analizelor nu este șters automat după o anumită perioadă. Dezinstalarea aplicației nu șterge înregistrările de pe server. Contactați-ne pentru a solicita informații sau ștergerea datelor; poate fi necesară o verificare pentru a evita dezvăluirea înregistrărilor altei persoane. Pierderea datelor de autentificare ale sesiunii poate împiedica accesul la istoricul anterior.
+
+Pentru a împiedica reapariția conturilor șterse după restaurarea unei copii de siguranță, un registru de recuperare separat, accesibil numai serverului, păstrează identificatorii contului și ai instalărilor asociate, data cererii de ștergere și marcajele temporale tehnice ale procesării. Nu conține mesaje, nume, adrese de e-mail, parole sau tokenuri de acces. Înregistrările sunt examinate pentru eliminare după 30 de zile și eliminate numai dacă contul nu mai există în baza principală și verificările reușesc. Procesarea în așteptare, reîncercările sau un server inactiv pot întârzia eliminarea. Ștergerea contului activ nu șterge automat fișierele istorice de rezervă.
 
 ## Securitate
 

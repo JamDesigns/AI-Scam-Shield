@@ -1,6 +1,6 @@
 # Pravila privatnosti – AI Scam Shield
 
-Posljednje ažuriranje: 2026-12-12
+Posljednje ažuriranje: 2026-12-14
 
 AI Scam Shield analizira tekst, URL-ove, slike i kratke videozapise kako bi prepoznao moguće prijevare i znakove manipulacije. Ova pravila opisuju informacije koje obrađuju aplikacija i njezine usluge.
 
@@ -57,6 +57,8 @@ Zadržavanje podataka kod pružatelja, mjesta obrade i zaštitne mjere ovise o u
 Poslužitelj pohranjuje zapise o sesijama i pretplatama, brojače, pretpreglede analiza i rezultate za povijest, statistiku i pouzdano ponavljanje zahtjeva. Preneseni mediji mogu se obrađivati putem privremenih datoteka; vanjski pružatelji primjenjuju vlastita pravila zadržavanja podataka.
 
 U trenutačnoj verziji povijest analiza ne briše se automatski nakon isteka određenog vremena. Deinstaliranjem aplikacije ne brišu se zapisi na poslužitelju. Obratite nam se kako biste zatražili informacije ili brisanje; provjera može biti potrebna da bi se izbjeglo otkrivanje zapisa druge osobe. Gubitak pristupnih podataka sesije može onemogućiti pristup prethodnoj povijesti.
+
+Kako se izbrisani računi ne bi ponovno pojavili nakon vraćanja sigurnosne kopije, zaseban zapisnik oporavka dostupan samo poslužitelju čuva identifikatore računa i povezanih instalacija, datum zahtjeva za brisanje i tehničke vremenske oznake obrade. Ne sadrži poruke, imena, adrese e-pošte, lozinke ni pristupne tokene. Zapisi se pregledavaju radi uklanjanja nakon 30 dana i uklanjaju se samo ako račun više ne postoji u glavnoj bazi i provjere uspiju. Obrada na čekanju, ponovni pokušaji ili poslužitelj u mirovanju mogu odgoditi uklanjanje. Brisanje aktivnog računa ne briše automatski povijesne datoteke sigurnosnih kopija.
 
 ## Sigurnost
 
